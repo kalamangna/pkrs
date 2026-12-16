@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Materi Edukasi — IKAN LELE')
-@section('meta_description', 'Katalog lengkap leaflet PDF dan video edukasi kesehatan UPT RSUD Sinjai.')
+@section('meta_description', 'Katalog leaflet dan video edukasi kesehatan UPT RSUD Sinjai.')
 
 @section('content')
     <div class="space-y-6">

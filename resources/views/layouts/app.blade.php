@@ -6,9 +6,9 @@
     $logoPath = $siteSettings['logo_path'] ?? '';
     $isPortalPage = request()->routeIs('portal.index');
     $defaultMetaDescription = $isPortalPage
-        ? 'Portal inovasi dan layanan edukasi kesehatan digital Unit PKRS UPT RSUD Sinjai.'
-        : 'Informasi kesehatan melalui leaflet elektronik dan video edukasi resmi UPT RSUD Sinjai.';
-    $defaultOgImage = $isPortalPage ? asset('images/logo-sinjai.png') : asset('images/logo-ikanlele.png');
+        ? 'Portal inovasi layanan dan edukasi kesehatan UPT RSUD Sinjai.'
+        : 'Leaflet dan video edukasi kesehatan UPT RSUD Sinjai.';
+    $defaultOgImage = asset('meta.png');
 @endphp
 <!DOCTYPE html>
 <html lang="id">

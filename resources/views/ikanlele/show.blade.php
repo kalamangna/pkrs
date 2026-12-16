@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $material->title . ' — IKAN LELE')
-@section('meta_description', $material->description ?: 'Materi edukasi ' . $material->title . ' dari Unit PKRS UPT RSUD Sinjai.')
+@section('meta_description', $material->description ?: 'Materi edukasi ' . $material->title . ' UPT RSUD Sinjai.')
 
 @section('content')
     @php

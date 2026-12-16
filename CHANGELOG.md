@@ -2,6 +2,10 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.0.3] - 2026-12-16
+### Diubah
+- Perbaikan: Penyesuaian `og:image` dan `twitter:image` ke `meta.png` serta pemadatan `meta_description` pada halaman publik.
+
 ## [1.0.2] - 2026-12-16
 ### Diubah
 - Konfigurasi: Menyertakan aset terkompilasi `public/build` ke dalam repositori Git untuk deployment produksi.

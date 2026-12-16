@@ -1,8 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Portal PKRS — UPT RSUD Sinjai')
-@section('meta_description', 'Portal inovasi layanan publik dan edukasi kesehatan digital resmi Unit PKRS UPT RSUD Sinjai.')
-@section('og_image', asset('images/logo-sinjai.png'))
+@section('meta_description', 'Portal inovasi layanan dan edukasi kesehatan UPT RSUD Sinjai.')
 
 @section('content')
     <div class="space-y-8">

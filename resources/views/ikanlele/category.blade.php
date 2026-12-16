@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $category->name . ' — IKAN LELE')
-@section('meta_description', $category->description ?: 'Materi edukasi kesehatan ' . $category->name . ' dari Unit PKRS UPT RSUD Sinjai.')
+@section('meta_description', $category->description ?: 'Materi edukasi ' . $category->name . ' UPT RSUD Sinjai.')
 
 @section('content')
     <div class="space-y-6">

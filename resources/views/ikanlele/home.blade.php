@@ -1,8 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'IKAN LELE — Portal Edukasi PKRS UPT RSUD Sinjai')
-@section('meta_description', 'Akses leaflet dan video edukasi kesehatan resmi Unit PKRS UPT RSUD Sinjai melalui inovasi IKAN LELE.')
-@section('og_image', asset('images/logo-ikanlele.png'))
+@section('meta_description', 'Leaflet dan video edukasi kesehatan UPT RSUD Sinjai.')
 
 @section('content')
     <div class="space-y-10">
