@@ -29,8 +29,8 @@
     <meta property="og:description" content="@yield('meta_description', $defaultMetaDescription)">
     <meta property="og:image" content="@yield('og_image', $defaultOgImage)">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="1640">
+    <meta property="og:image:height" content="924">
     <meta property="og:image:alt" content="@yield('og_image_alt', 'Portal PKRS — UPT RSUD Sinjai')">
     <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta name="twitter:card" content="summary_large_image">

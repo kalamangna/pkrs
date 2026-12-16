@@ -2,6 +2,10 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.1.5] - 2026-12-17
+### Diubah
+- Perbaikan: Pemulihan berkas `public/images/meta.png` (`1640x924`) dan penyesuaian dimensi `og:image:width` serta `og:image:height` pada `resources/views/layouts/app.blade.php`.
+
 ## [1.1.4] - 2026-12-17
 ### Diubah
 - Perbaikan: Penyempurnaan komposisi visual `public/images/meta.png` (`1200x630`), penambahan tag `og:image:type`, `og:image:alt`, dan `twitter:image:alt` pada `resources/views/layouts/app.blade.php`.
