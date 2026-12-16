@@ -25,7 +25,7 @@ class ActivityLogController extends Controller
             ->onEachSide(1)
             ->withQueryString();
 
-        $targetTypes = ['Inovasi', 'Kategori', 'Materi', 'Akun', 'Pengaturan', 'Profil'];
+        $targetTypes = ['Autentikasi', 'Inovasi', 'Kategori', 'Materi', 'Akun', 'Pengaturan', 'Profil'];
 
         return view('admin.activity-logs.index', compact('logs', 'search', 'targetType', 'targetTypes'));
     }

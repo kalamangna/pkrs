@@ -6,6 +6,10 @@ Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format K
 ### Diubah
 - Dokumentasi: Standarisasi struktur `README.md` dengan bagian `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi` menggunakan `composer setup`, dan blok `Perintah Operasional Utama`.
 
+## [1.1.1] - 2026-12-16
+### Ditambahkan
+- Perbaikan: Pencatatan aktivitas login dan logout admin dengan objek `Autentikasi` pada **Log Aktivitas**.
+
 ## [1.1.0] - 2026-12-16
 ### Ditambahkan
 - Fitur: Halaman **Profil Akun** (`/admin/profile`) bagi Super Admin dan Admin Inovasi untuk memperbarui nama petugas serta mengganti kata sandi sendiri dengan verifikasi password saat ini.

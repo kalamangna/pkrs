@@ -51,9 +51,9 @@
                             @foreach ($logs as $log)
                                 @php
                                     $badgeVariant = match ($log->action) {
-                                        'created' => 'success',
+                                        'created', 'login' => 'success',
                                         'deleted' => 'danger',
-                                        'toggled' => 'warning',
+                                        'toggled', 'logout' => 'warning',
                                         default => 'info',
                                     };
                                 @endphp
