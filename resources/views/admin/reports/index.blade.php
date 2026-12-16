@@ -11,13 +11,13 @@
                 <div class="space-y-1">
                     <label for="start_date" class="block text-xs font-semibold text-slate-700">Tanggal Mulai</label>
                     <input id="start_date" type="date" name="start_date" value="{{ $startDate->format('Y-m-d') }}"
-                           class="w-full min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                           class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                 </div>
 
                 <div class="space-y-1">
                     <label for="end_date" class="block text-xs font-semibold text-slate-700">Tanggal Selesai</label>
                     <input id="end_date" type="date" name="end_date" value="{{ $endDate->format('Y-m-d') }}"
-                           class="w-full min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                           class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                 </div>
 
                 <div class="sm:col-span-2 lg:col-span-1 flex items-center gap-2">
@@ -40,8 +40,8 @@
                      alt="Logo Kabupaten Sinjai"
                      class="w-14 h-14 object-contain shrink-0">
                 <div class="text-center space-y-0.5">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Pemerintah Kabupaten Sinjai</p>
-                    <h2 class="text-lg font-extrabold uppercase text-slate-900">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-700">Pemerintah Kabupaten Sinjai</p>
+                    <h2 class="text-lg font-semibold uppercase text-slate-900">
                         {{ $settings['institution_name'] ?? 'UPT RSUD Sinjai' }}
                     </h2>
                     <p class="text-xs font-semibold text-slate-700">
@@ -54,7 +54,7 @@
             </div>
 
             <div class="text-center space-y-1">
-                <h3 class="text-base font-extrabold uppercase text-slate-900">
+                <h3 class="text-base font-semibold uppercase text-slate-900">
                     LAPORAN EDUKASI KESEHATAN DIGITAL PKRS
                 </h3>
                 <p class="text-xs font-medium text-slate-600">
@@ -63,35 +63,35 @@
             </div>
 
             <div class="space-y-2">
-                <h4 class="text-sm font-bold text-slate-900">A. Ringkasan Capaian Edukasi Digital</h4>
+                <h4 class="text-sm font-semibold text-slate-900">A. Ringkasan Capaian Edukasi Digital</h4>
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm border border-slate-300">
                         <thead class="bg-slate-100 text-slate-800">
                             <tr>
-                                <th class="border border-slate-300 px-4 py-2.5 text-left">Indikator Capaian</th>
-                                <th class="border border-slate-300 px-4 py-2.5 text-center">Kuantitas</th>
-                                <th class="border border-slate-300 px-4 py-2.5 text-left">Keterangan</th>
+                                <th class="border border-slate-300 px-4 py-2 text-left">Indikator Capaian</th>
+                                <th class="border border-slate-300 px-4 py-2 text-center">Kuantitas</th>
+                                <th class="border border-slate-300 px-4 py-2 text-left">Keterangan</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td class="border border-slate-300 px-4 py-2">Total Pengunjung Portal</td>
-                                <td class="border border-slate-300 px-4 py-2 text-center font-bold">{{ $metrics['total_visits'] }}</td>
+                                <td class="border border-slate-300 px-4 py-2 text-center font-semibold">{{ $metrics['total_visits'] }}</td>
                                 <td class="border border-slate-300 px-4 py-2">Kunjungan tercatat pada periode laporan</td>
                             </tr>
                             <tr>
                                 <td class="border border-slate-300 px-4 py-2">Kunjungan Melalui Scan QR</td>
-                                <td class="border border-slate-300 px-4 py-2 text-center font-bold">{{ $metrics['qr_visits'] }}</td>
+                                <td class="border border-slate-300 px-4 py-2 text-center font-semibold">{{ $metrics['qr_visits'] }}</td>
                                 <td class="border border-slate-300 px-4 py-2">Akses pasien melalui pemindaian QR Code</td>
                             </tr>
                             <tr>
                                 <td class="border border-slate-300 px-4 py-2">Total Akses Materi Periode Ini</td>
-                                <td class="border border-slate-300 px-4 py-2 text-center font-bold">{{ $metrics['period_clicks'] }}</td>
+                                <td class="border border-slate-300 px-4 py-2 text-center font-semibold">{{ $metrics['period_clicks'] }}</td>
                                 <td class="border border-slate-300 px-4 py-2">Frekuensi pembacaan leaflet dan pemutaran video</td>
                             </tr>
                             <tr>
                                 <td class="border border-slate-300 px-4 py-2">Jumlah Materi Edukasi Aktif</td>
-                                <td class="border border-slate-300 px-4 py-2 text-center font-bold">{{ $metrics['active_materials_count'] }}</td>
+                                <td class="border border-slate-300 px-4 py-2 text-center font-semibold">{{ $metrics['active_materials_count'] }}</td>
                                 <td class="border border-slate-300 px-4 py-2">Materi edukasi digital yang tayang</td>
                             </tr>
                         </tbody>
@@ -100,7 +100,7 @@
             </div>
 
             <div class="space-y-2">
-                <h4 class="text-sm font-bold text-slate-900">B. Rekapitulasi Per Kategori Edukasi</h4>
+                <h4 class="text-sm font-semibold text-slate-900">B. Rekapitulasi Per Kategori Edukasi</h4>
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm border border-slate-300">
                         <thead class="bg-slate-100 text-slate-800">
@@ -118,7 +118,7 @@
                                     <td class="border border-slate-300 px-3 py-2 text-center">{{ $index + 1 }}</td>
                                     <td class="border border-slate-300 px-3 py-2 font-medium">{{ $cat->name }}</td>
                                     <td class="border border-slate-300 px-3 py-2 text-center">{{ $cat->active_materials_count }}</td>
-                                    <td class="border border-slate-300 px-3 py-2 text-center font-bold">{{ $cat->period_clicks }}</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-center font-semibold">{{ $cat->period_clicks }}</td>
                                     <td class="border border-slate-300 px-3 py-2 text-center">{{ $cat->total_clicks }}</td>
                                 </tr>
                             @endforeach
@@ -128,7 +128,7 @@
             </div>
 
             <div class="space-y-2">
-                <h4 class="text-sm font-bold text-slate-900">C. Rincian Akses Per Materi Edukasi</h4>
+                <h4 class="text-sm font-semibold text-slate-900">C. Rincian Akses Per Materi Edukasi</h4>
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm border border-slate-300">
                         <thead class="bg-slate-100 text-slate-800">
@@ -148,7 +148,7 @@
                                     <td class="border border-slate-300 px-3 py-2 font-medium">{{ $mat->title }}</td>
                                     <td class="border border-slate-300 px-3 py-2">{{ $mat->category?->name ?? '-' }}</td>
                                     <td class="border border-slate-300 px-3 py-2 text-center">{{ $mat->type === 'video' ? 'Video' : 'Leaflet' }}</td>
-                                    <td class="border border-slate-300 px-3 py-2 text-center font-bold">{{ $mat->period_clicks }}</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-center font-semibold">{{ $mat->period_clicks }}</td>
                                     <td class="border border-slate-300 px-3 py-2 text-center">{{ $mat->clicks_count }}</td>
                                 </tr>
                             @empty

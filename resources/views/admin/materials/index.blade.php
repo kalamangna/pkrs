@@ -7,10 +7,10 @@
     <div class="space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <form action="{{ route('admin.materials.index') }}" method="GET"
-                  class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2.5 flex-1">
+                  class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-3 flex-1">
                 <input type="text" name="q" value="{{ $search }}"
                        placeholder="Cari judul materi"
-                       class="w-full lg:w-56 lg:flex-1 min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+                       class="w-full lg:w-56 lg:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
 
                 <x-select name="category_id" wrapper-class="w-full lg:w-56">
                     <option value="">Semua Kategori</option>
@@ -39,7 +39,7 @@
         </div>
 
         @if ($materials->isEmpty())
-            <x-empty-state message="Belum ada materi edukasi yang ditambahkan."
+            <x-empty-state message="Belum ada materi edukasi yang ditambahkan"
                            actionLabel="Tambah Materi"
                            :actionHref="route('admin.materials.create')" />
         @else
@@ -49,13 +49,13 @@
                     <article class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div class="space-y-1 min-w-0">
-                                <h3 class="text-sm font-bold text-slate-900">{{ $material->title }}</h3>
+                                <h3 class="text-sm font-semibold text-slate-900">{{ $material->title }}</h3>
                                 <p class="text-xs text-slate-600">{{ $material->category?->name ?? '-' }}</p>
-                                <p class="text-xs text-slate-500">
+                                <p class="text-xs text-slate-500 tabular-nums">
                                     {{ $material->items_count }} lampiran &middot; {{ number_format($material->clicks_count, 0, ',', '.') }} akses
                                 </p>
                             </div>
-                            <div class="flex flex-col items-end gap-1.5 shrink-0">
+                            <div class="flex flex-col items-end gap-2 shrink-0">
                                 <x-badge :variant="$material->type === 'video' ? 'info' : 'success'">
                                     {{ $material->type === 'video' ? 'Video' : 'Leaflet' }}
                                 </x-badge>
@@ -99,7 +99,7 @@
             <div class="hidden md:block bg-white border border-slate-200 rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
-                        <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                        <thead class="bg-slate-50 text-slate-600 text-xs font-semibold">
                             <tr>
                                 <th class="px-4 py-3">Judul Materi</th>
                                 <th class="px-4 py-3">Kategori</th>
@@ -120,8 +120,8 @@
                                             {{ $material->type === 'video' ? 'Video' : 'Leaflet' }}
                                         </x-badge>
                                     </td>
-                                    <td class="px-4 py-3 text-slate-700">{{ $material->items_count }}</td>
-                                    <td class="px-4 py-3 font-bold text-slate-900">{{ number_format($material->clicks_count, 0, ',', '.') }}</td>
+                                    <td class="px-4 py-3 text-slate-700 tabular-nums">{{ $material->items_count }}</td>
+                                    <td class="px-4 py-3 font-semibold text-slate-900 tabular-nums">{{ number_format($material->clicks_count, 0, ',', '.') }}</td>
                                     <td class="px-4 py-3">
                                         <form action="{{ route('admin.materials.toggle-status', $material) }}" method="POST">
                                             @csrf

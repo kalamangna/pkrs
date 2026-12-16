@@ -6,8 +6,8 @@
 @section('content')
     <div class="max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 text-center space-y-5">
         <div class="space-y-1">
-            <p class="text-xs font-bold uppercase tracking-wider text-primary">IKAN LELE PKRS UPT RSUD Sinjai</p>
-            <h2 class="text-xl font-extrabold text-slate-900">{{ $title }}</h2>
+            <p class="text-sm font-medium text-primary">IKAN LELE PKRS UPT RSUD Sinjai</p>
+            <h2 class="text-xl font-semibold text-slate-900">{{ $title }}</h2>
             <p class="text-xs text-slate-500 break-all">{{ $targetUrl }}</p>
         </div>
 
@@ -21,7 +21,7 @@
             Pindai QR Code ini untuk membuka materi edukasi kesehatan langsung dari ponsel.
         </p>
 
-        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-2.5 pt-2">
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-3 pt-2">
             <x-button variant="secondary" :href="$downloadPngUrl" class="w-full sm:w-auto">Unduh QR PNG</x-button>
             <x-button variant="primary" :href="$downloadSvgUrl" class="w-full sm:w-auto">Unduh QR SVG</x-button>
             <x-button variant="ghost" :href="route('admin.categories.index')" class="w-full sm:w-auto">Kembali ke Kategori</x-button>

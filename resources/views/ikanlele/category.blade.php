@@ -11,7 +11,7 @@
             </a>
 
             <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $category->name }}</h1>
+                <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900">{{ $category->name }}</h1>
                 @if ($category->description)
                     <p class="text-sm text-slate-600">{{ $category->description }}</p>
                 @endif
@@ -20,9 +20,10 @@
 
         <form action="{{ route('ikanlele.category', $category->slug) }}" method="GET"
               class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col md:flex-row gap-3">
-            <input type="text" name="q" value="{{ $search }}"
+            <label for="category-q" class="sr-only">Kata kunci</label>
+            <input id="category-q" type="text" name="q" value="{{ $search }}"
                    placeholder="Katarak, cuci tangan, gizi bayi"
-                   class="flex-1 min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                   class="flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
 
             <x-select name="type" wrapper-class="w-full md:w-44">
                 <option value="">Semua Tipe</option>
@@ -37,11 +38,11 @@
         </form>
 
         @if ($materials->isEmpty())
-            <x-empty-state message="Belum ada materi pada kategori ini."
+            <x-empty-state message="Belum ada materi pada kategori ini"
                            actionLabel="Lihat Semua Materi"
                            :actionHref="route('ikanlele.catalog')" />
         @else
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($materials as $material)
                     <x-material-card :material="$material" />
                 @endforeach

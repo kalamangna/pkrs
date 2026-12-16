@@ -6,8 +6,8 @@
 @section('content')
     <div class="space-y-6">
         <div class="space-y-1">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Katalog Materi Edukasi</h1>
-            <p class="text-sm text-slate-600">Cari atau saring materi edukasi kesehatan.</p>
+            <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900">Katalog Materi Edukasi</h1>
+            <p class="text-sm text-slate-600">Cari atau saring materi edukasi kesehatan</p>
         </div>
 
         <form action="{{ route('ikanlele.catalog') }}" method="GET"
@@ -16,7 +16,7 @@
                 <label for="catalog-q" class="sr-only">Kata kunci</label>
                 <input id="catalog-q" type="text" name="q" value="{{ $search }}"
                        placeholder="Katarak, cuci tangan, gizi bayi"
-                       class="w-full min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                       class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
             </div>
 
             <div>
@@ -47,17 +47,17 @@
         </form>
 
         @if ($materials->isEmpty())
-            <x-empty-state message="Materi edukasi yang dicari tidak ditemukan."
+            <x-empty-state message="Materi edukasi yang dicari tidak ditemukan"
                            actionLabel="Lihat Semua Materi"
                            :actionHref="route('ikanlele.catalog')" />
         @else
             @if ($search !== '' || $categorySlug !== '' || $type !== '')
-                <p class="text-xs font-semibold text-slate-600">
+                <p class="text-xs font-medium text-slate-600 tabular-nums">
                     {{ number_format($materials->total(), 0, ',', '.') }} materi ditemukan
                 </p>
             @endif
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($materials as $material)
                     <x-material-card :material="$material" />
                 @endforeach

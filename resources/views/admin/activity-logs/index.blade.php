@@ -11,7 +11,7 @@
                 <label for="log-q" class="sr-only">Cari aktivitas</label>
                 <input id="log-q" type="text" name="q" value="{{ $search }}"
                        placeholder="Nama petugas atau keterangan aktivitas"
-                       class="w-full min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                       class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
             </div>
 
             <div>
@@ -33,18 +33,18 @@
         </form>
 
         @if ($logs->isEmpty())
-            <x-empty-state message="Belum ada catatan aktivitas admin." />
+            <x-empty-state message="Belum ada catatan aktivitas admin" />
         @else
             <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
                         <thead class="bg-slate-50 text-xs font-semibold text-slate-600 border-b border-slate-200">
                             <tr>
-                                <th class="px-5 py-3.5">Waktu</th>
-                                <th class="px-5 py-3.5">Petugas</th>
-                                <th class="px-5 py-3.5">Objek</th>
-                                <th class="px-5 py-3.5">Keterangan</th>
-                                <th class="px-5 py-3.5">Alamat IP</th>
+                                <th class="px-5 py-3">Waktu</th>
+                                <th class="px-5 py-3">Petugas</th>
+                                <th class="px-5 py-3">Objek</th>
+                                <th class="px-5 py-3">Keterangan</th>
+                                <th class="px-5 py-3">Alamat IP</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -58,19 +58,19 @@
                                     };
                                 @endphp
                                 <tr class="hover:bg-slate-50/70">
-                                    <td class="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">
+                                    <td class="px-5 py-3 text-xs text-slate-500 whitespace-nowrap">
                                         {{ $log->created_at?->locale('id')->translatedFormat('d M Y, H:i') }}
                                     </td>
-                                    <td class="px-5 py-3.5 font-semibold text-slate-900 whitespace-nowrap">
+                                    <td class="px-5 py-3 font-semibold text-slate-900 whitespace-nowrap">
                                         {{ $log->actor_name }}
                                     </td>
-                                    <td class="px-5 py-3.5 whitespace-nowrap">
+                                    <td class="px-5 py-3 whitespace-nowrap">
                                         <x-badge :variant="$badgeVariant">{{ $log->target_type }}</x-badge>
                                     </td>
-                                    <td class="px-5 py-3.5 text-slate-700">
+                                    <td class="px-5 py-3 text-slate-700">
                                         {{ $log->description }}
                                     </td>
-                                    <td class="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">
+                                    <td class="px-5 py-3 text-xs text-slate-500 whitespace-nowrap">
                                         {{ $log->ip_address ?: '-' }}
                                     </td>
                                 </tr>

@@ -8,14 +8,14 @@
         <!-- Hero & Pencarian Cepat -->
         <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 md:gap-8">
             <div class="space-y-4 flex-1 w-full">
-                <div class="space-y-1.5 max-w-2xl">
-                    <p class="text-xs font-bold uppercase tracking-wider text-primary">
+                <div class="space-y-2 max-w-2xl">
+                    <p class="text-sm font-medium text-primary">
                         Inovasi PKRS UPT RSUD Sinjai
                     </p>
-                    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    <h1 class="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                         IKAN LELE
                     </h1>
-                    <p class="text-sm sm:text-base font-semibold text-primary">
+                    <p class="text-sm sm:text-base font-medium text-primary">
                         Informasi Kesehatan Melalui Leaflet Elektronik
                     </p>
                 </div>
@@ -24,15 +24,15 @@
                     <label for="home-search" class="sr-only">Cari materi edukasi</label>
                     <input id="home-search" type="text" name="q"
                            placeholder="Katarak, cuci tangan, gizi bayi"
-                           class="flex-1 min-h-11 px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary">
+                           class="flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary">
                     <x-button variant="primary" type="submit" class="w-full sm:w-auto">
                         Cari Materi
                     </x-button>
                 </form>
             </div>
 
-            <div class="order-first md:order-last w-36 sm:w-44 md:w-52 lg:w-64 shrink-0">
-                <img src="{{ asset('images/ikanlele.png') }}"
+            <div class="order-first md:order-last w-44 sm:w-52 md:w-64 lg:w-72 shrink-0">
+                <img src="{{ asset('images/ikanlele-hero.svg') }}"
                      alt="Ilustrasi Edukasi IKAN LELE UPT RSUD Sinjai"
                      class="w-full h-auto object-contain">
             </div>
@@ -41,23 +41,23 @@
         <!-- Daftar 26 Kategori Edukasi -->
         <section class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
                     Kategori Edukasi Kesehatan
                 </h2>
-                <a href="{{ route('ikanlele.catalog') }}" class="min-h-10 inline-flex items-center text-sm font-semibold text-primary hover:underline whitespace-nowrap">
+                <a href="{{ route('ikanlele.catalog') }}" class="min-h-10 inline-flex items-center text-sm font-medium text-primary hover:underline whitespace-nowrap">
                     Lihat Semua Materi
                 </a>
             </div>
 
             @if ($categories->isEmpty())
-                <x-empty-state message="Belum ada kategori edukasi yang aktif." />
+                <x-empty-state message="Belum ada kategori edukasi yang aktif" />
             @else
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     @foreach ($categories as $category)
                         <a href="{{ route('ikanlele.category', $category->slug) }}"
-                           class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 hover:border-primary/50 transition-colors flex flex-col justify-between gap-3">
-                            <div class="space-y-1.5">
-                                <h3 class="text-base font-bold text-slate-900 leading-snug">
+                           class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-primary/50 transition-colors flex flex-col justify-between gap-3">
+                            <div class="space-y-2">
+                                <h3 class="text-base font-semibold text-slate-900 leading-snug">
                                     {{ $category->name }}
                                 </h3>
                                 @if ($category->description)
@@ -66,8 +66,8 @@
                                     </p>
                                 @endif
                             </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold">
-                                <span class="text-primary">{{ $category->materials_count }} materi tersedia</span>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-medium">
+                                <span class="text-primary tabular-nums">{{ $category->materials_count }} materi tersedia</span>
                                 <span class="text-slate-400">&rarr;</span>
                             </div>
                         </a>
@@ -79,10 +79,10 @@
         <!-- Materi Populer -->
         @if ($featuredMaterials->isNotEmpty())
             <section class="space-y-4">
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
                     Materi Paling Sering Dibaca
                 </h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach ($featuredMaterials as $material)
                         <x-material-card :material="$material" />
                     @endforeach

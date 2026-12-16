@@ -49,7 +49,7 @@
     }
 }">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="space-y-1.5">
+        <div class="space-y-2">
             <label for="category_id" class="block text-sm font-semibold text-slate-800">Kategori Edukasi</label>
             <x-select id="category_id" name="category_id" required :has-error="$errors->has('category_id')">
                 <option value="">Pilih Kategori</option>
@@ -64,7 +64,7 @@
             @enderror
         </div>
 
-        <div class="space-y-1.5">
+        <div class="space-y-2">
             <label for="type" class="block text-sm font-semibold text-slate-800">Tipe Materi</label>
             <x-select id="type" name="type" x-model="materialType" required :has-error="$errors->has('type')">
                 <option value="leaflet">Leaflet</option>
@@ -76,21 +76,21 @@
         </div>
     </div>
 
-    <div class="space-y-1.5">
+    <div class="space-y-2">
         <label for="title" class="block text-sm font-semibold text-slate-800">Judul Materi</label>
         <input id="title" name="title" type="text" value="{{ old('title', $material->title ?? '') }}" required
                placeholder="Panduan Etika Batuk dan Cuci Tangan"
-               class="w-full min-h-11 px-3.5 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('title') ? 'border-red-500' : 'border-slate-300' }}">
+               class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('title') ? 'border-red-500' : 'border-slate-300' }}">
         @error('title')
             <p class="text-xs font-medium text-red-600">{{ $message }}</p>
         @enderror
     </div>
 
-    <div class="space-y-1.5">
+    <div class="space-y-2">
         <label for="description" class="block text-sm font-semibold text-slate-800">Ringkasan Materi</label>
         <textarea id="description" name="description" rows="3"
                   placeholder="Ringkasan isi materi edukasi"
-                  class="w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('description') ? 'border-red-500' : 'border-slate-300' }}">{{ old('description', $material->description ?? '') }}</textarea>
+                  class="w-full px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('description') ? 'border-red-500' : 'border-slate-300' }}">{{ old('description', $material->description ?? '') }}</textarea>
         @error('description')
             <p class="text-xs font-medium text-red-600">{{ $message }}</p>
         @enderror
@@ -100,7 +100,7 @@
     <div class="space-y-4 pt-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-                <h2 class="text-sm font-bold text-slate-900">Daftar Lampiran Materi</h2>
+                <h2 class="text-sm font-semibold text-slate-900">Daftar Lampiran Materi</h2>
                 <p class="text-xs text-slate-500">Unggah PDF atau gambar maksimal 10 MB, atau tempel tautan Google Drive atau YouTube.</p>
             </div>
             <x-button variant="secondary" type="button" @click="addItem()" class="w-full sm:w-auto">Tambah Lampiran</x-button>
@@ -126,7 +126,7 @@
                     <input type="hidden" :name="'items[' + index + '][existing_id]'" :value="item.existing_id || ''">
 
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-slate-700">
+                        <span class="text-xs font-semibold text-slate-700">
                             Lampiran <span x-text="index + 1"></span>
                         </span>
                         <button type="button" x-show="items.length > 1" @click="removeItem(index)"

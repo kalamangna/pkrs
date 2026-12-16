@@ -1,5 +1,5 @@
 @props([
-    'message' => 'Belum ada data tersedia.',
+    'message' => 'Belum ada data tersedia',
     'actionLabel' => null,
     'actionHref' => null,
 ])

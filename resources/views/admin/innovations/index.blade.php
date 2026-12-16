@@ -10,7 +10,7 @@
                 <form action="{{ route('admin.innovations.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
                     <input type="text" name="q" value="{{ $search }}"
                            placeholder="Cari nama inovasi"
-                           class="w-full sm:flex-1 min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+                           class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                     <div class="flex items-center gap-2">
                         <x-button variant="secondary" type="submit" class="flex-1 sm:flex-none">Filter</x-button>
                         @if ($search !== '')
@@ -24,7 +24,7 @@
         @endif
 
         @if ($innovations->isEmpty())
-            <x-empty-state message="Belum ada inovasi PKRS yang ditambahkan."
+            <x-empty-state message="Belum ada inovasi PKRS yang ditambahkan"
                            actionLabel="Tambah Inovasi"
                            :actionHref="route('admin.innovations.create')" />
         @else
@@ -34,7 +34,7 @@
                     <article class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div class="space-y-1 min-w-0">
-                                <h3 class="text-sm font-bold text-slate-900">{{ $innovation->title }}</h3>
+                                <h3 class="text-sm font-semibold text-slate-900">{{ $innovation->title }}</h3>
                                 <p class="text-xs text-slate-500 break-all">{{ $innovation->target_url }}</p>
                             </div>
                             <form action="{{ route('admin.innovations.toggle-status', $innovation) }}" method="POST">
@@ -74,7 +74,7 @@
             <div class="hidden md:block bg-white border border-slate-200 rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
-                        <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                        <thead class="bg-slate-50 text-slate-600 text-xs font-semibold">
                             <tr>
                                 <th class="px-4 py-3">Urutan</th>
                                 <th class="px-4 py-3">Nama Inovasi</th>

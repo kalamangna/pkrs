@@ -8,7 +8,7 @@
         <!-- Kartu QR Portal Utama -->
         <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
-                <h2 class="text-base font-bold text-slate-900">QR Code Portal Utama IKAN LELE</h2>
+                <h2 class="text-base font-semibold text-slate-900">QR Code Portal Utama IKAN LELE</h2>
                 <p class="text-xs text-slate-600">Tujuan: {{ route('ikanlele.qr', ['code' => 'portal']) }}</p>
             </div>
             <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -23,7 +23,7 @@
             <form action="{{ route('admin.categories.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
                 <input type="text" name="q" value="{{ $search }}"
                        placeholder="Cari nama kategori atau kode QR"
-                       class="w-full sm:flex-1 min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+                       class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                 <div class="flex items-center gap-2">
                     <x-button variant="secondary" type="submit" class="flex-1 sm:flex-none">Filter</x-button>
                     @if ($search !== '')
@@ -37,7 +37,7 @@
 
         <!-- Tabel Kategori -->
         @if ($categories->isEmpty())
-            <x-empty-state message="Belum ada kategori edukasi yang ditemukan."
+            <x-empty-state message="Belum ada kategori edukasi yang ditemukan"
                            actionLabel="Tambah Kategori"
                            :actionHref="route('admin.categories.create')" />
         @else
@@ -47,7 +47,7 @@
                     <article class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div class="space-y-1 min-w-0">
-                                <h3 class="text-sm font-bold text-slate-900">{{ $category->name }}</h3>
+                                <h3 class="text-sm font-semibold text-slate-900">{{ $category->name }}</h3>
                                 <p class="text-xs text-slate-500">
                                     Kode QR: <span class="font-mono text-primary">{{ $category->qr_code }}</span> &middot; {{ $category->materials_count }} materi
                                 </p>
@@ -85,7 +85,7 @@
             <div class="hidden md:block bg-white border border-slate-200 rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
-                        <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                        <thead class="bg-slate-50 text-slate-600 text-xs font-semibold">
                             <tr>
                                 <th class="px-4 py-3">Urutan</th>
                                 <th class="px-4 py-3">Nama Kategori</th>

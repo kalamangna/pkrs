@@ -11,6 +11,31 @@
     --color-primary-dark: #041f14;
     --color-accent: #8cc63f;
     --color-accent-dark: #65a30d;
+
+    /* Permukaan & border netral */
+    --color-surface: #ffffff;
+    --color-canvas: #f8fafc;
+    --color-border: #e2e8f0;
+    --color-border-strong: #cbd5e1;
+
+    /* Teks netral */
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748b;
+
+    /* Status semantik */
+    --color-success-bg: #ecfdf5;
+    --color-success-border: #a7f3d0;
+    --color-success-text: #065f46;
+    --color-danger-bg: #fef2f2;
+    --color-danger-border: #fecaca;
+    --color-danger-text: #991b1b;
+    --color-warning-bg: #fffbeb;
+    --color-warning-border: #fde68a;
+    --color-warning-text: #92400e;
+    --color-info-bg: #f0f9ff;
+    --color-info-border: #bae6fd;
+    --color-info-text: #075985;
 }
 
 @media print {

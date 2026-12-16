@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" fill="none" role="img" aria-label="Ilustrasi Portal Inovasi Layanan dan Edukasi Kesehatan Digital PKRS">
+  <!-- Ground shadow -->
+  <ellipse cx="180" cy="242" rx="138" ry="12" fill="#f1f5f9"/>
+
+  <!-- Main Portal Window / Tablet Frame -->
+  <g transform="translate(46 28)">
+    <rect x="0" y="0" width="244" height="186" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <!-- Top window bar -->
+    <rect x="0" y="0" width="244" height="34" rx="18" fill="#f8fafc"/>
+    <rect x="0" y="20" width="244" height="14" fill="#f8fafc"/>
+    <line x1="0" y1="34" x2="244" y2="34" stroke="#e2e8f0" stroke-width="1.5"/>
+    <!-- Window indicator dots -->
+    <circle cx="18" cy="17" r="4" fill="#cbd5e1"/>
+    <circle cx="32" cy="17" r="4" fill="#cbd5e1"/>
+    <circle cx="46" cy="17" r="4" fill="#8cc63f"/>
+    <!-- Header bar inside portal -->
+    <rect x="16" y="46" width="212" height="32" rx="10" fill="#065f46"/>
+    <!-- Minimal medical cross inside header -->
+    <rect x="28" y="54" width="6" height="16" rx="2" fill="#8cc63f"/>
+    <rect x="23" y="59" width="16" height="6" rx="2" fill="#8cc63f"/>
+    <rect x="48" y="56" width="84" height="6" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+    <rect x="48" y="66" width="52" height="4" rx="2" fill="#ffffff" fill-opacity="0.55"/>
+
+    <!-- Innovation Cards Grid (2x2) -->
+    <!-- Card 1 (Active/Featured) -->
+    <rect x="16" y="88" width="101" height="40" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+    <circle cx="32" cy="108" r="8" fill="#065f46"/>
+    <rect x="46" y="102" width="56" height="5" rx="2.5" fill="#065f46"/>
+    <rect x="46" y="111" width="40" height="4" rx="2" fill="#64748b" fill-opacity="0.5"/>
+
+    <!-- Card 2 -->
+    <rect x="127" y="88" width="101" height="40" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="143" cy="108" r="8" fill="#8cc63f"/>
+    <rect x="157" y="102" width="52" height="5" rx="2.5" fill="#475569"/>
+    <rect x="157" y="111" width="36" height="4" rx="2" fill="#94a3b8"/>
+
+    <!-- Card 3 -->
+    <rect x="16" y="136" width="101" height="40" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="32" cy="156" r="8" fill="#8cc63f"/>
+    <rect x="46" y="150" width="50" height="5" rx="2.5" fill="#475569"/>
+    <rect x="46" y="159" width="38" height="4" rx="2" fill="#94a3b8"/>
+
+    <!-- Card 4 -->
+    <rect x="127" y="136" width="101" height="40" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="143" cy="156" r="8" fill="#065f46"/>
+    <rect x="157" y="150" width="56" height="5" rx="2.5" fill="#475569"/>
+    <rect x="157" y="159" width="32" height="4" rx="2" fill="#94a3b8"/>
+  </g>
+
+  <!-- Overlapping Hospital Health Emblem Badge (Bottom-Right) -->
+  <g transform="translate(242 134)">
+    <rect x="0" y="0" width="76" height="88" rx="16" fill="#041f14"/>
+    <rect x="4" y="4" width="68" height="80" rx="13" fill="#ffffff"/>
+    <!-- Medical cross badge -->
+    <circle cx="38" cy="34" r="18" fill="#ecfdf5"/>
+    <rect x="34" y="24" width="8" height="20" rx="2" fill="#065f46"/>
+    <rect x="28" y="30" width="20" height="8" rx="2" fill="#065f46"/>
+    <!-- Accent bars -->
+    <rect x="18" y="60" width="40" height="5" rx="2.5" fill="#8cc63f"/>
+    <rect x="24" y="69" width="28" height="4" rx="2" fill="#cbd5e1"/>
+  </g>
+
+  <!-- Minimal leaf accent (Top-Right) -->
+  <g transform="translate(288 32)">
+    <path d="M16 32C16 16 28 6 42 6C42 22 30 32 16 32Z" fill="#8cc63f"/>
+    <path d="M16 32C16 21 9 13 0 13C0 24 7 32 16 32Z" fill="#065f46"/>
+  </g>
+</svg>

@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.1.2] - 2026-12-17
+### Diubah
+- Perbaikan: Penyelarasan sistem desain (`@theme` di `resources/css/app.css`), ritme spasi skala 4px, bobot tipografi, `tabular-nums`, penyeragaman *copy* UI/empty state, serta pemolesan konfigurasi Chart.js pada halaman publik, login, komponen Blade, dan panel admin.
+- Diubah: Penggantian ilustrasi hero Portal PKRS (`portal-hero.svg`) dan IKAN LELE (`ikanlele-hero.svg`) ke vektor SVG ringan, pembaruan banner pratinjau `meta.png` (`1200x630`), penghapusan logo pada kartu inovasi portal, form inovasi, dan dasbor inovasi, serta penambahan atribut `autocomplete` pada form login.
+
+### Dihapus
+- Dihapus: Berkas gambar lama `public/images/ikanlele.png` (`1.7 MB`) yang digantikan oleh `public/images/ikanlele-hero.svg`.
+
 ## [1.1.1] - 2026-12-16
 ### Diubah
 - Dokumentasi: Standarisasi struktur `README.md` dengan bagian `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi` menggunakan `composer setup`, dan blok `Perintah Operasional Utama`.

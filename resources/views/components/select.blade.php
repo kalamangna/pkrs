@@ -5,7 +5,7 @@
 
 <div class="relative {{ $wrapperClass }}">
     <select {{ $attributes->merge([
-        'class' => 'w-full min-h-11 appearance-none pl-3.5 pr-10 py-2.5 rounded-xl border bg-white text-sm text-slate-900 truncate focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer ' . ($hasError ? 'border-red-500' : 'border-slate-300'),
+        'class' => 'w-full min-h-11 appearance-none pl-4 pr-10 py-2 rounded-xl border bg-white text-sm text-slate-900 truncate focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer ' . ($hasError ? 'border-red-500' : 'border-slate-300'),
     ]) }}>
         {{ $slot }}
     </select>

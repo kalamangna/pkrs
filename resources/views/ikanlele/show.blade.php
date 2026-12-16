@@ -48,16 +48,16 @@
                     </x-badge>
                     <span class="text-xs font-semibold text-primary">{{ $material->category->name }}</span>
                 </div>
-                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <span class="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
                     <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                     </svg>
-                    <span>{{ number_format($material->clicks_count ?? 0, 0, ',', '.') }} kali dibaca</span>
+                    <span class="tabular-nums">{{ number_format($material->clicks_count ?? 0, 0, ',', '.') }} kali dibaca</span>
                 </span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $material->title }}</h1>
+            <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900">{{ $material->title }}</h1>
 
             @if ($material->description)
                 <p class="text-sm text-slate-600 leading-relaxed">{{ $material->description }}</p>
@@ -66,17 +66,17 @@
 
         <!-- Pembaca Materi -->
         @if ($itemsPayload->isEmpty())
-            <x-empty-state message="Materi ini belum memiliki berkas atau tautan lampiran."
+            <x-empty-state message="Materi ini belum memiliki berkas atau tautan lampiran"
                            actionLabel="Lihat Semua Materi"
                            :actionHref="route('ikanlele.catalog')" />
         @else
             <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                 <!-- Toolbar Pembaca -->
-                <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+                <div class="px-4 sm:px-6 py-3 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
                     <div class="text-sm font-semibold text-slate-800">
                         <span x-text="current ? current.label : ''"></span>
                         <template x-if="items.length > 1">
-                            <span class="text-slate-500 font-medium">
+                            <span class="text-slate-500 font-medium tabular-nums">
                                 &mdash; Bagian <span x-text="activeIndex + 1"></span> dari <span x-text="items.length"></span>
                             </span>
                         </template>
@@ -104,7 +104,7 @@
                 </div>
 
                 <!-- Area Pratinjau -->
-                <div class="p-2.5 sm:p-6 bg-slate-100">
+                <div class="p-3 sm:p-6 bg-slate-100">
                     <template x-if="current && current.is_image">
                         <div class="flex justify-center">
                             <img :src="current.embed_url" :alt="current.label"
@@ -115,10 +115,10 @@
                     <template x-if="current && !current.is_image && current.is_drive_folder">
                         <div class="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-4">
                             <p class="text-sm text-slate-700 font-medium">
-                                Lampiran ini berupa folder dokumen pada Google Drive.
+                                Lampiran ini berupa folder dokumen pada Google Drive
                             </p>
                             <a :href="current.open_url" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary text-white hover:bg-primary-dark transition-colors">
+                               class="inline-flex items-center justify-center min-h-11 px-5 py-2 rounded-xl text-sm font-semibold bg-primary text-white hover:bg-primary-dark transition-colors">
                                 Buka Folder Dokumen
                             </a>
                         </div>
@@ -137,12 +137,12 @@
 
                 <!-- Navigasi Cepat Multi-Lampiran -->
                 <template x-if="items.length > 1">
-                    <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 flex flex-wrap gap-2">
+                    <div class="px-4 sm:px-6 py-3 border-t border-slate-200 flex flex-wrap gap-2">
                         <template x-for="(item, idx) in items" :key="idx">
                             <button type="button"
                                     @click="activeIndex = idx"
                                     :class="activeIndex === idx ? 'bg-primary text-white border-primary' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'"
-                                    class="min-h-10 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer"
+                                    class="min-h-10 px-4 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer"
                                     x-text="item.label">
                             </button>
                         </template>
@@ -153,8 +153,8 @@
 
         @if ($relatedMaterials->isNotEmpty())
             <section class="space-y-4 pt-4">
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Materi Terkait</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <h2 class="text-lg sm:text-xl font-semibold text-slate-900">Materi Terkait</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach ($relatedMaterials as $related)
                         <x-material-card :material="$related" />
                     @endforeach

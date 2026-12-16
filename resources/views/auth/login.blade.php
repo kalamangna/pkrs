@@ -26,11 +26,11 @@
 <body class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex items-center justify-center p-4">
 
     <div class="w-full max-w-sm space-y-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-6">
             <div class="flex items-center gap-3">
                 <img src="{{ asset('images/logo.png') }}" alt="Logo UPT RSUD Sinjai" class="h-10 w-10 object-contain shrink-0">
                 <div>
-                    <h1 class="text-lg font-extrabold text-slate-900">Login PKRS</h1>
+                    <h1 class="text-lg font-semibold text-slate-900">Login PKRS</h1>
                     <p class="text-xs font-medium text-slate-500">UPT RSUD Sinjai</p>
                 </div>
             </div>
@@ -41,22 +41,22 @@
                   class="space-y-4">
                 @csrf
 
-                <div class="space-y-1.5">
-                    <label for="username" class="block text-sm font-semibold text-slate-800">Username</label>
-                    <input id="username" name="username" type="text" value="{{ old('username') }}" required autofocus
+                <div class="space-y-2">
+                    <label for="username" class="block text-sm font-medium text-slate-800">Username</label>
+                    <input id="username" name="username" type="text" value="{{ old('username') }}" required autofocus autocomplete="username"
                            placeholder="admin"
-                           class="w-full min-h-11 px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('username') ? 'border-red-500' : 'border-slate-300' }}">
+                           class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('username') ? 'border-red-500' : 'border-slate-300' }}">
                     @error('username')
                         <p class="text-xs font-medium text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <div class="space-y-1.5" x-data="{ showPassword: false }">
-                    <label for="password" class="block text-sm font-semibold text-slate-800">Password</label>
+                <div class="space-y-2" x-data="{ showPassword: false }">
+                    <label for="password" class="block text-sm font-medium text-slate-800">Password</label>
                     <div class="relative">
-                        <input id="password" name="password" :type="showPassword ? 'text' : 'password'" required
+                        <input id="password" name="password" :type="showPassword ? 'text' : 'password'" required autocomplete="current-password"
                                placeholder="********"
-                               class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
+                               class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
                         <button type="button"
                                 @click="showPassword = !showPassword"
                                 :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
@@ -83,7 +83,7 @@
         </div>
 
         <div class="text-center">
-            <a href="{{ route('portal.index') }}" class="text-xs font-semibold text-slate-600 hover:text-primary">
+            <a href="{{ route('portal.index') }}" class="min-h-10 inline-flex items-center text-xs font-medium text-slate-600 hover:text-primary">
                 &larr; Kembali ke Portal
             </a>
         </div>

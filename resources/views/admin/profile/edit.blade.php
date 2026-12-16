@@ -13,35 +13,35 @@
             @method('PUT')
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="space-y-1.5">
+                <div class="space-y-2">
                     <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas</label>
                     <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required
                            placeholder="Petugas Inovasi PKRS"
-                           class="w-full min-h-11 px-3.5 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('name') ? 'border-red-500' : 'border-slate-300' }}">
+                           class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('name') ? 'border-red-500' : 'border-slate-300' }}">
                     @error('name')
                         <p class="text-xs font-medium text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <div class="space-y-1.5">
+                <div class="space-y-2">
                     <label for="username" class="block text-sm font-semibold text-slate-800">Username</label>
                     <input id="username" type="text" value="{{ $user->username }}" disabled
-                           class="w-full min-h-11 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-500 cursor-not-allowed">
+                           class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-500 cursor-not-allowed">
                 </div>
             </div>
 
             <div class="pt-4 border-t border-slate-200 space-y-4">
                 <div>
-                    <h2 class="text-sm font-bold text-slate-900">Ganti Password</h2>
+                    <h2 class="text-sm font-semibold text-slate-900">Ganti Password</h2>
                     <p class="text-xs text-slate-500">Kosongkan kolom di bawah jika tidak ingin mengganti password.</p>
                 </div>
 
-                <div class="space-y-1.5" x-data="{ showCurrent: false }">
+                <div class="space-y-2" x-data="{ showCurrent: false }">
                     <label for="current_password" class="block text-sm font-semibold text-slate-800">Password Saat Ini</label>
                     <div class="relative">
                         <input id="current_password" name="current_password" :type="showCurrent ? 'text' : 'password'"
                                placeholder="********"
-                               class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('current_password') ? 'border-red-500' : 'border-slate-300' }}">
+                               class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('current_password') ? 'border-red-500' : 'border-slate-300' }}">
                         <button type="button"
                                 @click="showCurrent = !showCurrent"
                                 :aria-label="showCurrent ? 'Sembunyikan password saat ini' : 'Tampilkan password saat ini'"
@@ -61,13 +61,13 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="space-y-1.5" x-data="{ showNew: false }">
+                    <div class="space-y-2" x-data="{ showNew: false }">
                         <label for="password" class="block text-sm font-semibold text-slate-800">Password Baru</label>
                         <div class="relative">
                             <input id="password" name="password" :type="showNew ? 'text' : 'password'"
                                    minlength="8"
                                    placeholder="********"
-                                   class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
+                                   class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
                             <button type="button"
                                     @click="showNew = !showNew"
                                     :aria-label="showNew ? 'Sembunyikan password baru' : 'Tampilkan password baru'"
@@ -86,13 +86,13 @@
                         @enderror
                     </div>
 
-                    <div class="space-y-1.5" x-data="{ showConfirm: false }">
+                    <div class="space-y-2" x-data="{ showConfirm: false }">
                         <label for="password_confirmation" class="block text-sm font-semibold text-slate-800">Konfirmasi Password Baru</label>
                         <div class="relative">
                             <input id="password_confirmation" name="password_confirmation" :type="showConfirm ? 'text' : 'password'"
                                    minlength="8"
                                    placeholder="********"
-                                   class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                                   class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                             <button type="button"
                                     @click="showConfirm = !showConfirm"
                                     :aria-label="showConfirm ? 'Sembunyikan konfirmasi password' : 'Tampilkan konfirmasi password'"

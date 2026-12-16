@@ -3,21 +3,21 @@
     role: '{{ old('role', $user->role ?? 'innovation_admin') }}'
 }">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="space-y-1.5">
+        <div class="space-y-2">
             <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas</label>
             <input id="name" name="name" type="text" value="{{ old('name', $user->name ?? '') }}" required
                    placeholder="Petugas Inovasi PKRS"
-                   class="w-full min-h-11 px-3.5 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('name') ? 'border-red-500' : 'border-slate-300' }}">
+                   class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('name') ? 'border-red-500' : 'border-slate-300' }}">
             @error('name')
                 <p class="text-xs font-medium text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="space-y-1.5">
+        <div class="space-y-2">
             <label for="username" class="block text-sm font-semibold text-slate-800">Username</label>
             <input id="username" name="username" type="text" value="{{ old('username', $user->username ?? '') }}" required
                    placeholder="admin_sapa"
-                   class="w-full min-h-11 px-3.5 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('username') ? 'border-red-500' : 'border-slate-300' }}">
+                   class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('username') ? 'border-red-500' : 'border-slate-300' }}">
             @error('username')
                 <p class="text-xs font-medium text-red-600">{{ $message }}</p>
             @enderror
@@ -25,7 +25,7 @@
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="space-y-1.5">
+        <div class="space-y-2">
             <label for="role" class="block text-sm font-semibold text-slate-800">Peran Akun</label>
             <x-select id="role" name="role" x-model="role" required :has-error="$errors->has('role')">
                 <option value="innovation_admin">Admin Inovasi</option>
@@ -36,7 +36,7 @@
             @enderror
         </div>
 
-        <div class="space-y-1.5" x-show="role === 'innovation_admin'" x-cloak>
+        <div class="space-y-2" x-show="role === 'innovation_admin'" x-cloak>
             <label for="innovation_id" class="block text-sm font-semibold text-slate-800">Inovasi yang Dikelola</label>
             <x-select id="innovation_id" name="innovation_id" :has-error="$errors->has('innovation_id')">
                 <option value="">Pilih Inovasi</option>
@@ -52,7 +52,7 @@
         </div>
     </div>
 
-    <div class="space-y-1.5" x-data="{ showPassword: false }">
+    <div class="space-y-2" x-data="{ showPassword: false }">
         <label for="password" class="block text-sm font-semibold text-slate-800">
             {{ isset($user) ? 'Password Baru' : 'Password' }}
         </label>
@@ -61,7 +61,7 @@
                    {{ isset($user) ? '' : 'required' }}
                    minlength="8"
                    placeholder="********"
-                   class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
+                   class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
             <button type="button"
                     @click="showPassword = !showPassword"
                     :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'"
