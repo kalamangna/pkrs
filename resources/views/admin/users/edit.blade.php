@@ -1,0 +1,14 @@
+@extends('layouts.admin')
+
+@section('title', 'Ubah Akun — Panel Admin')
+@section('heading', 'Ubah Akun Petugas')
+
+@section('content')
+    <div class="bg-white border border-slate-200 rounded-2xl p-6">
+        <form action="{{ route('admin.users.update', $user) }}" method="POST" @submit="submitting = true">
+            @csrf
+            @method('PUT')
+            @include('admin.users._form')
+        </form>
+    </div>
+@endsection

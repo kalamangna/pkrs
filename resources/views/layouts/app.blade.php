@@ -1,0 +1,142 @@
+@php
+    $siteSettings = \App\Models\Setting::allMap();
+    $siteTitle = $siteSettings['site_title'] ?? 'IKAN LELE';
+    $institutionName = $siteSettings['institution_name'] ?? 'UPT RSUD Sinjai';
+    $unitName = $siteSettings['unit_name'] ?? 'Unit Promosi Kesehatan Rumah Sakit';
+    $logoPath = $siteSettings['logo_path'] ?? '';
+    $isPortalPage = request()->routeIs('portal.index');
+    $defaultMetaDescription = $isPortalPage
+        ? 'Portal inovasi dan layanan edukasi kesehatan digital Unit PKRS UPT RSUD Sinjai.'
+        : 'Informasi kesehatan melalui leaflet elektronik dan video edukasi resmi UPT RSUD Sinjai.';
+    $defaultOgImage = $isPortalPage ? asset('images/logo-sinjai.png') : asset('images/logo-ikanlele.png');
+@endphp
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)</title>
+    <meta name="title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
+    <meta name="description" content="@yield('meta_description', $defaultMetaDescription)">
+    <meta name="theme-color" content="#065f46">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
+    <meta property="og:description" content="@yield('meta_description', $defaultMetaDescription)">
+    <meta property="og:image" content="@yield('og_image', $defaultOgImage)">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
+    <meta name="twitter:description" content="@yield('meta_description', $defaultMetaDescription)">
+    <meta name="twitter:image" content="@yield('og_image', $defaultOgImage)">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-sinjai.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-sinjai.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-4">
+            <a href="{{ $isPortalPage ? route('portal.index') : route('ikanlele.home') }}" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                @if ($logoPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($logoPath))
+                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($logoPath) }}"
+                         alt="Logo {{ $institutionName }}"
+                         class="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-lg shrink-0">
+                @else
+                    <img src="{{ asset('images/logo-sinjai.png') }}"
+                         alt="Logo {{ $institutionName }}"
+                         class="h-9 w-9 sm:h-10 sm:w-10 object-contain shrink-0">
+                @endif
+                <div class="min-w-0">
+                    <span class="block text-sm sm:text-base font-extrabold text-primary-dark truncate">
+                        {{ $isPortalPage ? 'Unit PKRS' : $siteTitle }}
+                    </span>
+                    <span class="block text-[11px] sm:text-xs font-medium text-slate-500 truncate">
+                        {{ $institutionName }}
+                    </span>
+                </div>
+            </a>
+
+            <nav class="w-full sm:w-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 sm:pb-0" aria-label="Navigasi utama">
+                @if ($isPortalPage)
+                    <a href="{{ route('portal.index') }}"
+                       class="min-h-10 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center bg-primary text-white">
+                        Beranda
+                    </a>
+                @else
+                    <a href="{{ route('portal.index') }}"
+                       class="min-h-10 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center text-slate-700 hover:bg-slate-100">
+                        Portal PKRS
+                    </a>
+                    <a href="{{ route('ikanlele.home') }}"
+                       class="min-h-10 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center {{ request()->routeIs('ikanlele.home', 'ikanlele.category') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                        Beranda
+                    </a>
+                    <a href="{{ route('ikanlele.catalog') }}"
+                       class="min-h-10 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center {{ request()->routeIs('ikanlele.catalog', 'ikanlele.show') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                        Materi
+                    </a>
+                @endif
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        @yield('content')
+    </main>
+
+    <footer class="bg-primary-dark text-slate-200 mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-1">
+                <p class="text-sm font-bold text-white">{{ $unitName }}</p>
+                <p class="text-xs text-slate-300">{{ $institutionName }}</p>
+                @if (!empty($siteSettings['institution_address']))
+                    <p class="text-xs text-slate-400">{{ $siteSettings['institution_address'] }}</p>
+                @endif
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                @if (!empty($siteSettings['youtube_url']))
+                    <a href="{{ $siteSettings['youtube_url'] }}" target="_blank" rel="noopener noreferrer"
+                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        YouTube
+                    </a>
+                @endif
+                @if (!empty($siteSettings['instagram_url']))
+                    <a href="{{ $siteSettings['instagram_url'] }}" target="_blank" rel="noopener noreferrer"
+                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        Instagram
+                    </a>
+                @endif
+                @if (!empty($siteSettings['facebook_url']))
+                    <a href="{{ $siteSettings['facebook_url'] }}" target="_blank" rel="noopener noreferrer"
+                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        Facebook
+                    </a>
+                @endif
+                @if (!empty($siteSettings['tiktok_url']))
+                    <a href="{{ $siteSettings['tiktok_url'] }}" target="_blank" rel="noopener noreferrer"
+                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        TikTok
+                    </a>
+                @endif
+                @auth
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-accent text-primary-dark hover:bg-accent-dark hover:text-white transition-colors">
+                        Panel Admin
+                    </a>
+                @else
+                    <a href="{{ route('login') }}"
+                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl border border-white/25 hover:bg-white/10 text-white transition-colors">
+                        Login
+                    </a>
+                @endauth
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

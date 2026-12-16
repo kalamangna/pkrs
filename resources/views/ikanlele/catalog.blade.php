@@ -1,0 +1,65 @@
+@extends('layouts.app')
+
+@section('title', 'Materi Edukasi — IKAN LELE')
+@section('meta_description', 'Katalog lengkap leaflet PDF dan video edukasi kesehatan UPT RSUD Sinjai.')
+
+@section('content')
+    <div class="space-y-6">
+        <div class="space-y-1">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Katalog Materi Edukasi</h1>
+            <p class="text-sm text-slate-600">Cari atau saring materi edukasi kesehatan.</p>
+        </div>
+
+        <form action="{{ route('ikanlele.catalog') }}" method="GET"
+              class="bg-white border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+                <label for="catalog-q" class="sr-only">Kata kunci</label>
+                <input id="catalog-q" type="text" name="q" value="{{ $search }}"
+                       placeholder="Katarak, cuci tangan, gizi bayi"
+                       class="w-full min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+
+            <div>
+                <label for="catalog-category" class="sr-only">Kategori</label>
+                <x-select id="catalog-category" name="category">
+                    <option value="">Semua Kategori</option>
+                    @foreach ($categories as $cat)
+                        <option value="{{ $cat->slug }}" @selected($categorySlug === $cat->slug)>
+                            {{ $cat->name }}
+                        </option>
+                    @endforeach
+                </x-select>
+            </div>
+
+            <div>
+                <label for="catalog-type" class="sr-only">Tipe materi</label>
+                <x-select id="catalog-type" name="type">
+                    <option value="">Semua Tipe</option>
+                    <option value="leaflet" @selected($type === 'leaflet')>Leaflet</option>
+                    <option value="video" @selected($type === 'video')>Video</option>
+                </x-select>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <x-button variant="primary" type="submit" class="flex-1">Filter</x-button>
+                <x-button variant="secondary" :href="route('ikanlele.catalog')" class="flex-1 sm:flex-none">Reset</x-button>
+            </div>
+        </form>
+
+        @if ($materials->isEmpty())
+            <x-empty-state message="Materi edukasi yang dicari tidak ditemukan."
+                           actionLabel="Lihat Semua Materi"
+                           :actionHref="route('ikanlele.catalog')" />
+        @else
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                @foreach ($materials as $material)
+                    <x-material-card :material="$material" />
+                @endforeach
+            </div>
+
+            <div class="pt-2">
+                {{ $materials->links() }}
+            </div>
+        @endif
+    </div>
+@endsection
