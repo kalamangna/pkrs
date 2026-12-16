@@ -105,7 +105,7 @@ class UserController extends Controller
 
     protected function validateUser(Request $request, ?User $user = null): array
     {
-        $passwordRules = $user ? ['nullable', 'string', 'min:6'] : ['required', 'string', 'min:6'];
+        $passwordRules = $user ? ['nullable', 'string', 'min:8'] : ['required', 'string', 'min:8'];
 
         return $request->validate([
             'name' => ['required', 'string', 'max:120'],
@@ -119,7 +119,7 @@ class UserController extends Controller
             'username.alpha_dash' => 'Username hanya boleh berisi huruf, angka, tanda hubung, atau garis bawah.',
             'username.unique' => 'Username sudah digunakan akun lain.',
             'password.required' => 'Password wajib diisi.',
-            'password.min' => 'Password minimal 6 karakter.',
+            'password.min' => 'Password minimal 8 karakter.',
             'innovation_id.required_if' => 'Pilih inovasi yang dikelola untuk akun admin inovasi.',
         ]);
     }

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $material->title . ' — IKAN LELE')
-@section('meta_description', $material->description ?: 'Materi edukasi ' . $material->title . ' UPT RSUD Sinjai.')
+@section('title', $material->title . ' — IKAN LELE RSUD Sinjai')
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($material->description ?: 'Materi edukasi ' . $material->title . ' UPT RSUD Sinjai.'), 155))
 
 @section('content')
     @php
@@ -40,12 +40,21 @@
         </div>
 
         <!-- Informasi Materi -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-                <x-badge :variant="$material->type === 'video' ? 'info' : 'success'">
-                    {{ $material->type === 'video' ? 'Video' : 'Leaflet' }}
-                </x-badge>
-                <span class="text-xs font-semibold text-primary">{{ $material->category->name }}</span>
+        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <x-badge :variant="$material->type === 'video' ? 'info' : 'success'">
+                        {{ $material->type === 'video' ? 'Video' : 'Leaflet' }}
+                    </x-badge>
+                    <span class="text-xs font-semibold text-primary">{{ $material->category->name }}</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                    </svg>
+                    <span>{{ number_format($material->clicks_count ?? 0, 0, ',', '.') }} kali dibaca</span>
+                </span>
             </div>
 
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $material->title }}</h1>
@@ -145,7 +154,7 @@
         @if ($relatedMaterials->isNotEmpty())
             <section class="space-y-4 pt-4">
                 <h2 class="text-lg sm:text-xl font-bold text-slate-900">Materi Terkait</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     @foreach ($relatedMaterials as $related)
                         <x-material-card :material="$related" />
                     @endforeach

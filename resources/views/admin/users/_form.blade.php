@@ -59,6 +59,7 @@
         <div class="relative">
             <input id="password" name="password" :type="showPassword ? 'text' : 'password'"
                    {{ isset($user) ? '' : 'required' }}
+                   minlength="8"
                    placeholder="********"
                    class="w-full min-h-11 pl-3.5 pr-12 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
             <button type="button"

@@ -32,7 +32,7 @@ class ReportController extends Controller
         [$startDate, $endDate] = $this->resolvePeriod($request);
         $data = $this->buildReportData($startDate, $endDate);
 
-        $logoFile = public_path('images/logo-sinjai.png');
+        $logoFile = public_path('images/logo.png');
         $data['logoBase64'] = is_file($logoFile)
             ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($logoFile))
             : null;

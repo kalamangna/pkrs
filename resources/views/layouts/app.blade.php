@@ -8,10 +8,12 @@
     $defaultMetaDescription = $isPortalPage
         ? 'Portal inovasi layanan dan edukasi kesehatan UPT RSUD Sinjai.'
         : 'Leaflet dan video edukasi kesehatan UPT RSUD Sinjai.';
-    $defaultOgImage = asset('meta.png');
+    $footerTodayVisits = \App\Models\VisitLog::where('visited_at', '>=', now()->startOfDay())->count();
+    $footerTotalVisits = \App\Models\VisitLog::count();
+    $defaultOgImage = asset('images/meta.png');
 @endphp
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="bg-primary-dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,15 +30,15 @@
     <meta name="twitter:title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
     <meta name="twitter:description" content="@yield('meta_description', $defaultMetaDescription)">
     <meta name="twitter:image" content="@yield('og_image', $defaultOgImage)">
-    <link rel="icon" type="image/png" href="{{ asset('images/logo-sinjai.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo-sinjai.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak] { display: none !important; }</style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
+<body class="min-h-screen min-h-dvh flex flex-col bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
 
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print"
             x-data="{ menuOpen: false }"
@@ -49,13 +51,13 @@
                          alt="Logo {{ $institutionName }}"
                          class="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-lg shrink-0">
                 @else
-                    <img src="{{ asset('images/logo-sinjai.png') }}"
+                    <img src="{{ asset('images/logo.png') }}"
                          alt="Logo {{ $institutionName }}"
                          class="h-9 w-9 sm:h-10 sm:w-10 object-contain shrink-0">
                 @endif
                 <div class="min-w-0">
                     <span class="block text-sm sm:text-base font-extrabold text-primary-dark truncate">
-                        {{ $isPortalPage ? 'Unit PKRS' : $siteTitle }}
+                        {{ $isPortalPage ? 'Portal PKRS' : $siteTitle }}
                     </span>
                     <span class="block text-[11px] sm:text-xs font-medium text-slate-500 truncate">
                         {{ $institutionName }}
@@ -129,49 +131,62 @@
         @yield('content')
     </main>
 
-    <footer class="bg-primary-dark text-slate-200 mt-12 no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div class="space-y-1">
-                <p class="text-sm font-bold text-white">{{ $unitName }}</p>
-                <p class="text-xs text-slate-300">{{ $institutionName }}</p>
-                @if (!empty($siteSettings['institution_address']))
-                    <p class="text-xs text-slate-400">{{ $siteSettings['institution_address'] }}</p>
+    <footer class="bg-primary-dark text-slate-200 mt-8 sm:mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
+                <div class="space-y-1">
+                    <p class="text-sm font-bold text-white">Portal PKRS</p>
+                    <p class="text-xs text-slate-300">{{ $unitName }} &bull; {{ $institutionName }}</p>
+                    @if (!empty($siteSettings['institution_address']))
+                        <p class="text-xs text-slate-400">{{ $siteSettings['institution_address'] }}</p>
+                    @endif
+                </div>
+
+                @if (!empty($siteSettings['youtube_url']) || !empty($siteSettings['instagram_url']) || !empty($siteSettings['facebook_url']) || !empty($siteSettings['tiktok_url']))
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold w-full md:w-auto">
+                        @if (!empty($siteSettings['youtube_url']))
+                            <a href="{{ $siteSettings['youtube_url'] }}" target="_blank" rel="noopener noreferrer"
+                               class="min-h-10 inline-flex items-center px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                                YouTube
+                            </a>
+                        @endif
+                        @if (!empty($siteSettings['instagram_url']))
+                            <a href="{{ $siteSettings['instagram_url'] }}" target="_blank" rel="noopener noreferrer"
+                               class="min-h-10 inline-flex items-center px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                                Instagram
+                            </a>
+                        @endif
+                        @if (!empty($siteSettings['facebook_url']))
+                            <a href="{{ $siteSettings['facebook_url'] }}" target="_blank" rel="noopener noreferrer"
+                               class="min-h-10 inline-flex items-center px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                                Facebook
+                            </a>
+                        @endif
+                        @if (!empty($siteSettings['tiktok_url']))
+                            <a href="{{ $siteSettings['tiktok_url'] }}" target="_blank" rel="noopener noreferrer"
+                               class="min-h-10 inline-flex items-center px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                                TikTok
+                            </a>
+                        @endif
+                    </div>
                 @endif
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-                @if (!empty($siteSettings['youtube_url']))
-                    <a href="{{ $siteSettings['youtube_url'] }}" target="_blank" rel="noopener noreferrer"
-                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
-                        YouTube
-                    </a>
-                @endif
-                @if (!empty($siteSettings['instagram_url']))
-                    <a href="{{ $siteSettings['instagram_url'] }}" target="_blank" rel="noopener noreferrer"
-                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
-                        Instagram
-                    </a>
-                @endif
-                @if (!empty($siteSettings['facebook_url']))
-                    <a href="{{ $siteSettings['facebook_url'] }}" target="_blank" rel="noopener noreferrer"
-                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
-                        Facebook
-                    </a>
-                @endif
-                @if (!empty($siteSettings['tiktok_url']))
-                    <a href="{{ $siteSettings['tiktok_url'] }}" target="_blank" rel="noopener noreferrer"
-                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
-                        TikTok
-                    </a>
-                @endif
+            <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>Kunjungan hari ini: <strong class="text-white font-semibold">{{ number_format($footerTodayVisits, 0, ',', '.') }}</strong></span>
+                    <span class="text-white/30" aria-hidden="true">&bull;</span>
+                    <span>Total kunjungan: <strong class="text-white font-semibold">{{ number_format($footerTotalVisits, 0, ',', '.') }}</strong></span>
+                </div>
+
                 @auth
                     <a href="{{ route('admin.dashboard') }}"
-                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl bg-accent text-primary-dark hover:bg-accent-dark hover:text-white transition-colors">
+                       class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-accent text-primary-dark hover:bg-accent-dark hover:text-white transition-colors">
                         Panel Admin
                     </a>
                 @else
                     <a href="{{ route('login') }}"
-                       class="min-h-10 inline-flex items-center px-3.5 py-2 rounded-xl border border-white/25 hover:bg-white/10 text-white transition-colors">
+                       class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium border border-white/20 text-slate-200 hover:bg-white/10 hover:text-white transition-colors">
                         Login
                     </a>
                 @endauth

@@ -78,7 +78,7 @@ class MaterialController extends Controller
 
     public function update(Request $request, Material $material): RedirectResponse
     {
-        $validated = $this->validateMaterial($request);
+        $validated = $this->validateMaterial($request, $material);
 
         DB::transaction(function () use ($request, $validated, $material) {
             $slug = $material->title !== $validated['title']
@@ -126,7 +126,7 @@ class MaterialController extends Controller
             ->with('success', 'Materi edukasi berhasil dihapus.');
     }
 
-    protected function validateMaterial(Request $request): array
+    protected function validateMaterial(Request $request, ?Material $material = null): array
     {
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
@@ -137,7 +137,7 @@ class MaterialController extends Controller
             'items.*.existing_id' => ['nullable', 'integer'],
             'items.*.label' => ['nullable', 'string', 'max:120'],
             'items.*.input_mode' => ['required', Rule::in(['upload', 'external'])],
-            'items.*.external_url' => ['nullable', 'url', 'max:1000'],
+            'items.*.external_url' => ['nullable', 'url:http,https', 'max:1000'],
             'items.*.aspect_ratio' => ['nullable', Rule::in(['auto', 'landscape', 'portrait'])],
             'items.*.file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
         ], [
@@ -153,7 +153,11 @@ class MaterialController extends Controller
             $mode = $row['input_mode'] ?? 'external';
             $hasFile = $request->hasFile("items.{$index}.file");
             $existingId = $row['existing_id'] ?? null;
-            $hasExistingFile = $existingId && MaterialItem::query()->where('id', $existingId)->whereNotNull('file_path')->exists();
+            $hasExistingFile = $existingId && $material && MaterialItem::query()
+                ->where('id', $existingId)
+                ->where('material_id', $material->id)
+                ->whereNotNull('file_path')
+                ->exists();
 
             if ($mode === 'upload' && ! $hasFile && ! $hasExistingFile) {
                 throw ValidationException::withMessages([

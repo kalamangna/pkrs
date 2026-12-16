@@ -143,7 +143,7 @@ class InnovationController extends Controller
             'title' => ['required', 'string', 'max:120'],
             'subtitle' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:500'],
-            'target_url' => ['required', 'string', 'max:500', 'regex:#^(https?://|/)#'],
+            'target_url' => ['required', 'string', 'max:500', 'regex:#^(https?://|/(?!/))#'],
             'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
         ], [

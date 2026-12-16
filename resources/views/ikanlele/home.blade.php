@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'IKAN LELE — Portal Edukasi PKRS UPT RSUD Sinjai')
+@section('title', 'IKAN LELE — PKRS RSUD Sinjai')
 @section('meta_description', 'Leaflet dan video edukasi kesehatan UPT RSUD Sinjai.')
 
 @section('content')
     <div class="space-y-10">
         <!-- Hero & Pencarian Cepat -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
-            <div class="space-y-5 flex-1 w-full">
-                <div class="space-y-2 max-w-2xl">
+        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 md:gap-8">
+            <div class="space-y-4 flex-1 w-full">
+                <div class="space-y-1.5 max-w-2xl">
                     <p class="text-xs font-bold uppercase tracking-wider text-primary">
                         Inovasi PKRS UPT RSUD Sinjai
                     </p>
@@ -17,9 +17,6 @@
                     </h1>
                     <p class="text-sm sm:text-base font-semibold text-primary">
                         Informasi Kesehatan Melalui Leaflet Elektronik
-                    </p>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Leaflet dan video edukasi kesehatan resmi UPT RSUD Sinjai.
                     </p>
                 </div>
 
@@ -34,8 +31,8 @@
                 </form>
             </div>
 
-            <div class="w-36 sm:w-44 md:w-48 lg:w-56 shrink-0">
-                <img src="{{ asset('images/logo-ikanlele.png') }}"
+            <div class="order-first md:order-last w-36 sm:w-44 md:w-52 lg:w-64 shrink-0">
+                <img src="{{ asset('images/ikanlele.png') }}"
                      alt="Ilustrasi Edukasi IKAN LELE UPT RSUD Sinjai"
                      class="w-full h-auto object-contain">
             </div>
@@ -58,7 +55,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     @foreach ($categories as $category)
                         <a href="{{ route('ikanlele.category', $category->slug) }}"
-                           class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-primary/50 transition-colors flex flex-col justify-between gap-3">
+                           class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 hover:border-primary/50 transition-colors flex flex-col justify-between gap-3">
                             <div class="space-y-1.5">
                                 <h3 class="text-base font-bold text-slate-900 leading-snug">
                                     {{ $category->name }}

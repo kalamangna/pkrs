@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $category->name . ' — IKAN LELE')
-@section('meta_description', $category->description ?: 'Materi edukasi ' . $category->name . ' UPT RSUD Sinjai.')
+@section('title', $category->name . ' — IKAN LELE RSUD Sinjai')
+@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($category->description ?: 'Materi edukasi ' . $category->name . ' UPT RSUD Sinjai.'), 155))
 
 @section('content')
     <div class="space-y-6">

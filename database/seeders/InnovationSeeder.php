@@ -15,7 +15,7 @@ class InnovationSeeder extends Seeder
                 'title' => 'IKAN LELE',
                 'subtitle' => 'Informasi Kesehatan Melalui Leaflet Elektronik',
                 'description' => 'Leaflet dan video edukasi kesehatan berbasis scan QR Code.',
-                'logo_path' => 'images/logo-ikanlele.png',
+                'logo_path' => 'images/ikanlele.png',
                 'target_url' => '/ikanlele',
                 'is_external' => false,
                 'is_active' => true,

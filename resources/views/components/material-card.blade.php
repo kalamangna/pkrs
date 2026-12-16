@@ -1,6 +1,6 @@
 @props(['material'])
 
-<article class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors">
+<article class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors">
     <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2">
             <x-badge :variant="$material->type === 'video' ? 'info' : 'success'">
@@ -15,7 +15,7 @@
             </span>
         </div>
 
-        <h3 class="text-base font-bold text-slate-900 leading-snug">
+        <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2">
             {{ $material->title }}
         </h3>
 

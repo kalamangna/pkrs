@@ -2,6 +2,13 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.0.5] - 2026-12-16
+### Keamanan
+- Keamanan: Penambahan middleware `SecurityHeaders` (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS), pembatasan skema `url:http,https` pada tautan eksternal/media sosial, penolakan URL *protocol-relative* pada inovasi, pembatasan scope `existing_id` lampiran materi, dan panjang minimal kata sandi 8 karakter.
+
+### Diubah
+- Diubah: Perapian footer mobile (statistik kunjungan, tombol login ringkas, `min-h-dvh`), penyederhanaan halaman login beserta meta tag, penyelarasan judul/meta publik, perapian kartu inovasi, hero/kartu IKAN LELE, katalog, detail materi, serta penyesuaian aset `public/images/` (`logo.png`, `ikanlele.png`, `meta.png`).
+
 ## [1.0.4] - 2026-12-16
 ### Ditambahkan
 - Fitur: Tombol hamburger navigasi pada header publik untuk tampilan ponsel agar header tetap satu baris ringkas.

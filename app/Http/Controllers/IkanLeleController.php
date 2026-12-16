@@ -27,8 +27,8 @@ class IkanLeleController extends Controller
         $featuredMaterials = Material::query()
             ->active()
             ->with('category')
-            ->withCount('items')
             ->orderByDesc('clicks_count')
+            ->latest('id')
             ->limit(6)
             ->get();
 
@@ -46,7 +46,6 @@ class IkanLeleController extends Controller
         $materials = Material::query()
             ->active()
             ->with('category')
-            ->withCount('items')
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
                     $sub->where('title', 'like', "%{$search}%")
@@ -77,7 +76,6 @@ class IkanLeleController extends Controller
         $materials = $category->materials()
             ->active()
             ->with('category')
-            ->withCount('items')
             ->when($search !== '', fn ($q) => $q->where('title', 'like', "%{$search}%"))
             ->when(in_array($type, ['leaflet', 'video'], true), fn ($q) => $q->where('type', $type))
             ->orderByDesc('clicks_count')
@@ -101,8 +99,10 @@ class IkanLeleController extends Controller
             ->active()
             ->where('category_id', $material->category_id)
             ->where('id', '!=', $material->id)
-            ->withCount('items')
-            ->limit(4)
+            ->with('category')
+            ->orderByDesc('clicks_count')
+            ->latest('id')
+            ->limit(3)
             ->get();
 
         [$backUrl, $backLabel] = $this->resolveBackNavigation($request, $material);

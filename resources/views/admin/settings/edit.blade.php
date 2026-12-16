@@ -74,7 +74,7 @@
                 @php
                     $currentLogo = !empty($settings['logo_path']) && \Illuminate\Support\Facades\Storage::disk('public')->exists($settings['logo_path'])
                         ? \Illuminate\Support\Facades\Storage::disk('public')->url($settings['logo_path'])
-                        : asset('images/logo-sinjai.png');
+                        : asset('images/logo.png');
                 @endphp
                 <div class="flex items-center gap-3 pb-1">
                     <img src="{{ $currentLogo }}" alt="Logo Portal"

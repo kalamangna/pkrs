@@ -12,7 +12,7 @@
     <title>@yield('title', 'Panel Admin — ' . (auth()->user()?->isSuperAdmin() ? $institutionName : (auth()->user()?->innovation?->title ?? $institutionName)))</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#065f46">
-    <link rel="icon" type="image/png" href="{{ asset('images/logo-sinjai.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
                                  alt="Logo {{ $institutionName }}"
                                  class="h-9 w-9 object-contain rounded-lg shrink-0">
                         @else
-                            <img src="{{ asset('images/logo-sinjai.png') }}"
+                            <img src="{{ asset('images/logo.png') }}"
                                  alt="Logo {{ $institutionName }}"
                                  class="h-9 w-9 object-contain shrink-0">
                         @endif

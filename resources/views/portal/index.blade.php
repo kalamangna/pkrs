@@ -7,41 +7,36 @@
     <div class="space-y-8">
         <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-4">
             <p class="text-xs font-bold uppercase tracking-wider text-primary">
-                Unit Promosi Kesehatan Rumah Sakit
+                Promosi Kesehatan Rumah Sakit
             </p>
             <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Portal Inovasi PKRS UPT RSUD Sinjai
+                Portal PKRS UPT RSUD Sinjai
             </h1>
             <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                Edukasi kesehatan digital resmi UPT RSUD Sinjai.
+                Inovasi layanan dan edukasi kesehatan digital UPT RSUD Sinjai.
             </p>
         </section>
 
         <section class="space-y-4">
             <h2 class="text-lg sm:text-xl font-bold text-slate-900">
-                Inovasi Layanan Aktif
+                Inovasi Layanan
             </h2>
 
             @if ($innovations->isEmpty())
                 <x-empty-state message="Belum ada inovasi layanan yang dipublikasikan." />
             @else
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     @foreach ($innovations as $innovation)
-                        <article class="bg-white border-2 border-primary/20 rounded-2xl p-6 flex flex-col justify-between gap-6">
-                            <div class="space-y-4">
-                                <div class="flex flex-col sm:flex-row items-start gap-4">
+                        <article class="bg-white border border-slate-200 hover:border-primary/40 transition-colors rounded-2xl p-6 flex flex-col justify-between gap-5">
+                            <div class="space-y-3.5">
+                                <div class="flex items-start gap-4">
                                     @if ($innovation->logo_url)
                                         <img src="{{ $innovation->logo_url }}"
                                              alt="Logo {{ $innovation->title }}"
-                                             class="w-16 h-16 object-contain shrink-0">
+                                             class="w-14 h-14 object-contain shrink-0">
                                     @endif
-                                    <div class="space-y-2 flex-1 w-full">
-                                        @if ($innovation->slug === 'ikan-lele')
-                                            <span class="inline-block text-xs font-semibold text-slate-500">
-                                                {{ $categoriesCount }} kategori tersedia
-                                            </span>
-                                        @endif
-                                        <h3 class="text-xl font-extrabold text-primary-dark">
+                                    <div class="space-y-1 flex-1 min-w-0">
+                                        <h3 class="text-lg sm:text-xl font-extrabold text-primary-dark leading-snug">
                                             {{ $innovation->title }}
                                         </h3>
                                         @if ($innovation->subtitle)
@@ -58,21 +53,29 @@
                                     </p>
                                 @elseif ($innovation->slug === 'ikan-lele')
                                     <p class="text-sm text-slate-600 leading-relaxed">
-                                        Leaflet dan video edukasi berbasis scan QR Code dengan {{ $materialsCount }} materi aktif.
+                                        Leaflet dan video edukasi berbasis scan QR Code.
                                     </p>
                                 @endif
                             </div>
 
-                            <div>
-                                @if ($innovation->is_external)
-                                    <x-button variant="primary" :href="$innovation->resolved_url" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto">
-                                        Buka {{ $innovation->title }}
-                                    </x-button>
-                                @else
-                                    <x-button variant="primary" :href="$innovation->resolved_url" class="w-full sm:w-auto">
-                                        Buka {{ $innovation->title }}
-                                    </x-button>
+                            <div class="space-y-3 pt-2 border-t border-slate-100">
+                                @if ($innovation->slug === 'ikan-lele')
+                                    <p class="text-xs font-semibold text-primary">
+                                        {{ $categoriesCount }} kategori &bull; {{ $materialsCount }} materi
+                                    </p>
                                 @endif
+
+                                <div>
+                                    @if ($innovation->is_external)
+                                        <x-button variant="primary" :href="$innovation->resolved_url" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto">
+                                            Buka Inovasi
+                                        </x-button>
+                                    @else
+                                        <x-button variant="primary" :href="$innovation->resolved_url" class="w-full sm:w-auto">
+                                            Buka Inovasi
+                                        </x-button>
+                                    @endif
+                                </div>
                             </div>
                         </article>
                     @endforeach

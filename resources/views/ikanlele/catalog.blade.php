@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Materi Edukasi — IKAN LELE')
+@section('title', 'Materi Edukasi — IKAN LELE RSUD Sinjai')
 @section('meta_description', 'Katalog leaflet dan video edukasi kesehatan UPT RSUD Sinjai.')
 
 @section('content')
@@ -51,6 +51,12 @@
                            actionLabel="Lihat Semua Materi"
                            :actionHref="route('ikanlele.catalog')" />
         @else
+            @if ($search !== '' || $categorySlug !== '' || $type !== '')
+                <p class="text-xs font-semibold text-slate-600">
+                    {{ number_format($materials->total(), 0, ',', '.') }} materi ditemukan
+                </p>
+            @endif
+
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 @foreach ($materials as $material)
                     <x-material-card :material="$material" />
