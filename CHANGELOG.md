@@ -2,6 +2,10 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.0.1] - 2026-12-16
+### Diubah
+- Dokumentasi: Penghapusan kredensial awal admin serta penyesuaian judul dan deskripsi umum Portal PKRS UPT RSUD Sinjai pada `README.md`.
+
 ## [1.0.0] - 2026-12-16
 ### Ditambahkan
 - Fitur: Halaman depan Portal PKRS UPT RSUD Sinjai pada rute utama dengan daftar inovasi RSUD Sinjai serta modul IKAN LELE pada awalan rute `/ikanlele`.
