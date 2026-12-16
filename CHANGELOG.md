@@ -2,6 +2,10 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.1.3] - 2026-12-17
+### Diubah
+- Perbaikan: Penambahan tag `<link rel="canonical">`, `og:locale`, `og:site_name`, dimensi `og:image` (`1200x630`), penyelarasan `og:url`, serta penetapan `og:type` menjadi `article` pada halaman detail materi edukasi.
+
 ## [1.1.2] - 2026-12-17
 ### Diubah
 - Perbaikan: Penyelarasan sistem desain (`@theme` di `resources/css/app.css`), ritme spasi skala 4px, bobot tipografi, `tabular-nums`, penyeragaman *copy* UI/empty state, serta pemolesan konfigurasi Chart.js pada halaman publik, login, komponen Blade, dan panel admin.

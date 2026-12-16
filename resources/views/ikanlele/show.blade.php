@@ -2,6 +2,7 @@
 
 @section('title', $material->title . ' — IKAN LELE RSUD Sinjai')
 @section('meta_description', \Illuminate\Support\Str::limit(strip_tags($material->description ?: 'Materi edukasi ' . $material->title . ' UPT RSUD Sinjai.'), 155))
+@section('og_type', 'article')
 
 @section('content')
     @php

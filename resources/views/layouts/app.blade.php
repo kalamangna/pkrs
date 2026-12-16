@@ -20,12 +20,17 @@
     <title>@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)</title>
     <meta name="title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
     <meta name="description" content="@yield('meta_description', $defaultMetaDescription)">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta name="theme-color" content="#065f46">
-    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="{{ $institutionName }}">
+    <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
     <meta property="og:description" content="@yield('meta_description', $defaultMetaDescription)">
     <meta property="og:image" content="@yield('og_image', $defaultOgImage)">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
     <meta name="twitter:description" content="@yield('meta_description', $defaultMetaDescription)">
