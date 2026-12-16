@@ -2,6 +2,10 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.0.4] - 2026-12-16
+### Ditambahkan
+- Fitur: Tombol hamburger navigasi pada header publik untuk tampilan ponsel agar header tetap satu baris ringkas.
+
 ## [1.0.3] - 2026-12-16
 ### Diubah
 - Perbaikan: Penyesuaian `og:image` dan `twitter:image` ke `meta.png` serta pemadatan `meta_description` pada halaman publik.

@@ -38,8 +38,11 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
 
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-4">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print"
+            x-data="{ menuOpen: false }"
+            @click.outside="menuOpen = false"
+            @keydown.escape.window="menuOpen = false">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <a href="{{ $isPortalPage ? route('portal.index') : route('ikanlele.home') }}" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 @if ($logoPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($logoPath))
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($logoPath) }}"
@@ -60,28 +63,66 @@
                 </div>
             </a>
 
-            <nav class="w-full sm:w-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 sm:pb-0" aria-label="Navigasi utama">
+            <button type="button"
+                    @click="menuOpen = !menuOpen"
+                    :aria-expanded="menuOpen.toString()"
+                    :aria-label="menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'"
+                    class="sm:hidden h-10 w-10 inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary shrink-0 cursor-pointer">
+                <svg x-show="!menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg x-show="menuOpen" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <nav class="hidden sm:flex items-center gap-2" aria-label="Navigasi utama">
                 @if ($isPortalPage)
                     <a href="{{ route('portal.index') }}"
-                       class="min-h-10 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center bg-primary text-white">
+                       class="min-h-10 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors flex items-center bg-primary text-white">
                         Beranda
                     </a>
                 @else
                     <a href="{{ route('portal.index') }}"
-                       class="min-h-10 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center text-slate-700 hover:bg-slate-100">
+                       class="min-h-10 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors flex items-center text-slate-700 hover:bg-slate-100">
                         Portal PKRS
                     </a>
                     <a href="{{ route('ikanlele.home') }}"
-                       class="min-h-10 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center {{ request()->routeIs('ikanlele.home', 'ikanlele.category') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                       class="min-h-10 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors flex items-center {{ request()->routeIs('ikanlele.home', 'ikanlele.category') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
                         Beranda
                     </a>
                     <a href="{{ route('ikanlele.catalog') }}"
-                       class="min-h-10 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center {{ request()->routeIs('ikanlele.catalog', 'ikanlele.show') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                       class="min-h-10 px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors flex items-center {{ request()->routeIs('ikanlele.catalog', 'ikanlele.show') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
                         Materi
                     </a>
                 @endif
             </nav>
         </div>
+
+        <nav x-show="menuOpen"
+             x-cloak
+             aria-label="Navigasi ponsel"
+             class="sm:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5">
+            @if ($isPortalPage)
+                <a href="{{ route('portal.index') }}"
+                   class="min-h-11 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center bg-primary text-white">
+                    Beranda
+                </a>
+            @else
+                <a href="{{ route('portal.index') }}"
+                   class="min-h-11 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center text-slate-700 hover:bg-slate-100">
+                    Portal PKRS
+                </a>
+                <a href="{{ route('ikanlele.home') }}"
+                   class="min-h-11 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center {{ request()->routeIs('ikanlele.home', 'ikanlele.category') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                    Beranda
+                </a>
+                <a href="{{ route('ikanlele.catalog') }}"
+                   class="min-h-11 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center {{ request()->routeIs('ikanlele.catalog', 'ikanlele.show') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                    Materi
+                </a>
+            @endif
+        </nav>
     </header>
 
     <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
