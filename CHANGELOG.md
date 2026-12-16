@@ -2,6 +2,13 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.1.4] - 2026-12-17
+### Diubah
+- Perbaikan: Penyempurnaan komposisi visual `public/images/meta.png` (`1200x630`), penambahan tag `og:image:type`, `og:image:alt`, dan `twitter:image:alt` pada `resources/views/layouts/app.blade.php`.
+
+### Dihapus
+- Dihapus: View bawaan `resources/views/welcome.blade.php` yang tidak digunakan.
+
 ## [1.1.3] - 2026-12-17
 ### Diubah
 - Perbaikan: Penambahan tag `<link rel="canonical">`, `og:locale`, `og:site_name`, dimensi `og:image` (`1200x630`), penyelarasan `og:url`, serta penetapan `og:type` menjadi `article` pada halaman detail materi edukasi.

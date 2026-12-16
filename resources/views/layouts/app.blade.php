@@ -28,13 +28,16 @@
     <meta property="og:title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
     <meta property="og:description" content="@yield('meta_description', $defaultMetaDescription)">
     <meta property="og:image" content="@yield('og_image', $defaultOgImage)">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="@yield('og_image_alt', 'Portal PKRS — UPT RSUD Sinjai')">
     <meta property="og:url" content="@yield('canonical', url()->current())">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
     <meta name="twitter:description" content="@yield('meta_description', $defaultMetaDescription)">
     <meta name="twitter:image" content="@yield('og_image', $defaultOgImage)">
+    <meta name="twitter:image:alt" content="@yield('og_image_alt', 'Portal PKRS — UPT RSUD Sinjai')">
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
