@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -53,6 +54,8 @@ class SettingController extends Controller
             $logoPath = $request->file('logo')->store('settings', 'public');
             Setting::setValue('logo_path', $logoPath);
         }
+
+        ActivityLog::record('updated', 'Pengaturan', 'Memperbarui pengaturan portal');
 
         return redirect()
             ->route('admin.settings.edit')

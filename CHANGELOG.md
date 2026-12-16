@@ -2,6 +2,14 @@
 
 Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
 
+## [1.1.0] - 2026-12-16
+### Ditambahkan
+- Fitur: Halaman **Profil Akun** (`/admin/profile`) bagi Super Admin dan Admin Inovasi untuk memperbarui nama petugas serta mengganti kata sandi sendiri dengan verifikasi password saat ini.
+- Fitur: Modul **Log Aktivitas** (`/admin/activity-logs`) khusus Super Admin beserta tabel `activity_logs` yang mencatat penambahan, pembaruan, perubahan status, dan penghapusan data oleh seluruh admin.
+
+### Diubah
+- Perbaikan: Menambahkan `sticky top-0 z-20` dan `min-w-0` pada topbar panel admin agar tombol menu dan judul halaman tetap rapi di ponsel dan tablet.
+
 ## [1.0.5] - 2026-12-16
 ### Keamanan
 - Keamanan: Penambahan middleware `SecurityHeaders` (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS), pembatasan skema `url:http,https` pada tautan eksternal/media sosial, penolakan URL *protocol-relative* pada inovasi, pembatasan scope `existing_id` lampiran materi, dan panjang minimal kata sandi 8 karakter.

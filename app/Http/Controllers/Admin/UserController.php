@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Innovation;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -42,13 +43,15 @@ class UserController extends Controller
     {
         $validated = $this->validateUser($request);
 
-        User::query()->create([
+        $created = User::query()->create([
             'name' => $validated['name'],
             'username' => $validated['username'],
             'password' => Hash::make($validated['password']),
             'role' => $validated['role'],
             'innovation_id' => $validated['role'] === 'innovation_admin' ? (int) $validated['innovation_id'] : null,
         ]);
+
+        ActivityLog::record('created', 'Akun', 'Menambahkan akun '.$created->username);
 
         return redirect()
             ->route('admin.users.index')
@@ -84,6 +87,7 @@ class UserController extends Controller
         }
 
         $user->update($payload);
+        ActivityLog::record('updated', 'Akun', 'Memperbarui akun '.$user->username);
 
         return redirect()
             ->route('admin.users.index')
@@ -96,7 +100,9 @@ class UserController extends Controller
             return back()->with('error', 'Akun yang sedang login tidak dapat dihapus.');
         }
 
+        $username = $user->username;
         $user->delete();
+        ActivityLog::record('deleted', 'Akun', 'Menghapus akun '.$username);
 
         return redirect()
             ->route('admin.users.index')

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Category;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,7 +51,7 @@ class CategoryController extends Controller
 
         $slug = $this->generateUniqueSlug($validated['name']);
 
-        Category::query()->create([
+        $category = Category::query()->create([
             'name' => $validated['name'],
             'slug' => $slug,
             'qr_code' => Str::lower($validated['qr_code']),
@@ -58,6 +59,8 @@ class CategoryController extends Controller
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'is_active' => $request->boolean('is_active', true),
         ]);
+
+        ActivityLog::record('created', 'Kategori', 'Menambahkan kategori '.$category->name);
 
         return redirect()
             ->route('admin.categories.index')
@@ -98,6 +101,8 @@ class CategoryController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
+        ActivityLog::record('updated', 'Kategori', 'Memperbarui kategori '.$category->name);
+
         return redirect()
             ->route('admin.categories.index')
             ->with('success', 'Kategori edukasi berhasil diperbarui.');
@@ -109,7 +114,9 @@ class CategoryController extends Controller
             return back()->with('error', 'Kategori tidak dapat dihapus karena masih memiliki materi edukasi di dalamnya.');
         }
 
+        $name = $category->name;
         $category->delete();
+        ActivityLog::record('deleted', 'Kategori', 'Menghapus kategori '.$name);
 
         return redirect()
             ->route('admin.categories.index')

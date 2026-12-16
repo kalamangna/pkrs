@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InnovationController;
 use App\Http\Controllers\Admin\MaterialController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\QrCodeController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SettingController;
@@ -36,6 +38,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 // Panel admin PKRS
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     Route::resource('innovations', InnovationController::class)->except(['show']);
     Route::patch('/innovations/{innovation}/toggle-status', [InnovationController::class, 'toggleStatus'])->name('innovations.toggle-status');
@@ -54,6 +58,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware(EnsureSuperAdmin::class)->group(function () {
         Route::resource('users', UserController::class)->except(['show']);
+        Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
         Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
     });

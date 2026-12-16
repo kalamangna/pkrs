@@ -104,11 +104,23 @@
                            class="min-h-11 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition-colors {{ request()->routeIs('admin.users.*') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
                             Akun Petugas
                         </a>
+                        <a href="{{ route('admin.activity-logs.index') }}"
+                           class="min-h-11 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition-colors {{ request()->routeIs('admin.activity-logs.*') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                            Log Aktivitas
+                        </a>
                         <a href="{{ route('admin.settings.edit') }}"
                            class="min-h-11 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition-colors {{ request()->routeIs('admin.settings.*') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
                             Pengaturan Portal
                         </a>
                     @endif
+
+                    <p class="px-3.5 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        Akun Saya
+                    </p>
+                    <a href="{{ route('admin.profile.edit') }}"
+                       class="min-h-11 px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition-colors {{ request()->routeIs('admin.profile.*') ? 'bg-primary text-white' : 'text-slate-700 hover:bg-slate-100' }}">
+                        Profil Akun
+                    </a>
                 </nav>
             </div>
 
@@ -137,8 +149,8 @@
 
         <!-- Main Area -->
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
-                <div class="flex items-center gap-3">
+            <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
+                <div class="flex items-center gap-3 min-w-0">
                     <button type="button" @click="sidebarOpen = true" aria-label="Buka menu"
                             class="lg:hidden min-h-10 min-w-10 p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

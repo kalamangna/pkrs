@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Category;
 use App\Models\Material;
 use App\Models\MaterialItem;
@@ -61,6 +62,7 @@ class MaterialController extends Controller
             ]);
 
             $this->syncItems($material, $request);
+            ActivityLog::record('created', 'Materi', 'Menambahkan materi '.$material->title);
         });
 
         return redirect()
@@ -95,6 +97,7 @@ class MaterialController extends Controller
             ]);
 
             $this->syncItems($material, $request);
+            ActivityLog::record('updated', 'Materi', 'Memperbarui materi '.$material->title);
         });
 
         return redirect()
@@ -107,6 +110,7 @@ class MaterialController extends Controller
         $material->update(['is_active' => ! $material->is_active]);
 
         $statusText = $material->is_active ? 'diaktifkan' : 'dinonaktifkan';
+        ActivityLog::record('toggled', 'Materi', "Materi {$material->title} {$statusText}");
 
         return back()->with('success', "Materi edukasi berhasil {$statusText}.");
     }
@@ -119,7 +123,9 @@ class MaterialController extends Controller
             }
         }
 
+        $title = $material->title;
         $material->delete();
+        ActivityLog::record('deleted', 'Materi', 'Menghapus materi '.$title);
 
         return redirect()
             ->route('admin.materials.index')

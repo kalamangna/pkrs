@@ -1,0 +1,88 @@
+@extends('layouts.admin')
+
+@section('title', 'Log Aktivitas — Panel Admin')
+@section('heading', 'Log Aktivitas')
+
+@section('content')
+    <div class="space-y-6">
+        <form action="{{ route('admin.activity-logs.index') }}" method="GET"
+              class="bg-white border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="lg:col-span-2">
+                <label for="log-q" class="sr-only">Cari aktivitas</label>
+                <input id="log-q" type="text" name="q" value="{{ $search }}"
+                       placeholder="Nama petugas atau keterangan aktivitas"
+                       class="w-full min-h-11 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+
+            <div>
+                <label for="log-type" class="sr-only">Objek aktivitas</label>
+                <x-select id="log-type" name="target_type">
+                    <option value="">Semua Objek</option>
+                    @foreach ($targetTypes as $typeOption)
+                        <option value="{{ $typeOption }}" @selected($targetType === $typeOption)>
+                            {{ $typeOption }}
+                        </option>
+                    @endforeach
+                </x-select>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <x-button variant="primary" type="submit" class="flex-1">Filter</x-button>
+                <x-button variant="secondary" :href="route('admin.activity-logs.index')" class="flex-1 sm:flex-none">Reset</x-button>
+            </div>
+        </form>
+
+        @if ($logs->isEmpty())
+            <x-empty-state message="Belum ada catatan aktivitas admin." />
+        @else
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-xs font-semibold text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="px-5 py-3.5">Waktu</th>
+                                <th class="px-5 py-3.5">Petugas</th>
+                                <th class="px-5 py-3.5">Objek</th>
+                                <th class="px-5 py-3.5">Keterangan</th>
+                                <th class="px-5 py-3.5">Alamat IP</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            @foreach ($logs as $log)
+                                @php
+                                    $badgeVariant = match ($log->action) {
+                                        'created' => 'success',
+                                        'deleted' => 'danger',
+                                        'toggled' => 'warning',
+                                        default => 'info',
+                                    };
+                                @endphp
+                                <tr class="hover:bg-slate-50/70">
+                                    <td class="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">
+                                        {{ $log->created_at?->locale('id')->translatedFormat('d M Y, H:i') }}
+                                    </td>
+                                    <td class="px-5 py-3.5 font-semibold text-slate-900 whitespace-nowrap">
+                                        {{ $log->actor_name }}
+                                    </td>
+                                    <td class="px-5 py-3.5 whitespace-nowrap">
+                                        <x-badge :variant="$badgeVariant">{{ $log->target_type }}</x-badge>
+                                    </td>
+                                    <td class="px-5 py-3.5 text-slate-700">
+                                        {{ $log->description }}
+                                    </td>
+                                    <td class="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">
+                                        {{ $log->ip_address ?: '-' }}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                {{ $logs->links() }}
+            </div>
+        @endif
+    </div>
+@endsection

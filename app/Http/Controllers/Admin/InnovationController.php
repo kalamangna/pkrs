@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Innovation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,7 +45,7 @@ class InnovationController extends Controller
             ? $request->file('logo')->store('innovations', 'public')
             : null;
 
-        Innovation::query()->create([
+        $innovation = Innovation::query()->create([
             'title' => $validated['title'],
             'slug' => $this->generateUniqueSlug($validated['title']),
             'subtitle' => $validated['subtitle'] ?? null,
@@ -55,6 +56,8 @@ class InnovationController extends Controller
             'is_active' => $request->boolean('is_active', true),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
         ]);
+
+        ActivityLog::record('created', 'Inovasi', 'Menambahkan inovasi '.$innovation->title);
 
         return redirect()
             ->route('admin.innovations.index')
@@ -100,6 +103,8 @@ class InnovationController extends Controller
             'sort_order' => $isSuperAdmin ? (int) ($validated['sort_order'] ?? 0) : $innovation->sort_order,
         ]);
 
+        ActivityLog::record('updated', 'Inovasi', 'Memperbarui inovasi '.$innovation->title);
+
         if (! $request->user()->isSuperAdmin()) {
             return redirect()
                 ->route('admin.dashboard')
@@ -118,6 +123,7 @@ class InnovationController extends Controller
         $innovation->update(['is_active' => ! $innovation->is_active]);
 
         $statusText = $innovation->is_active ? 'diaktifkan' : 'dinonaktifkan';
+        ActivityLog::record('toggled', 'Inovasi', "Inovasi {$innovation->title} {$statusText}");
 
         return back()->with('success', "Inovasi PKRS berhasil {$statusText}.");
     }
@@ -130,7 +136,9 @@ class InnovationController extends Controller
             Storage::disk('public')->delete($innovation->logo_path);
         }
 
+        $title = $innovation->title;
         $innovation->delete();
+        ActivityLog::record('deleted', 'Inovasi', 'Menghapus inovasi '.$title);
 
         return redirect()
             ->route('admin.innovations.index')
