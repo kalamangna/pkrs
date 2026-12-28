@@ -7,7 +7,8 @@
     <div class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <form action="{{ route('admin.users.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
-                <input type="text" name="q" value="{{ $search }}"
+                <label for="user-search" class="sr-only">Cari nama atau username</label>
+                <input id="user-search" type="text" name="q" value="{{ $search }}"
                        placeholder="Cari nama atau username"
                        class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                 <div class="flex items-center gap-2">
@@ -22,9 +23,15 @@
         </div>
 
         @if ($users->isEmpty())
-            <x-empty-state message="Belum ada akun petugas yang ditemukan"
-                           actionLabel="Tambah Akun"
-                           :actionHref="route('admin.users.create')" />
+            @if ($search !== '')
+                <x-empty-state :message="'Tidak ada akun yang cocok dengan \"' . $search . '\"'"
+                               actionLabel="Reset Pencarian"
+                               :actionHref="route('admin.users.index')" />
+            @else
+                <x-empty-state message="Belum ada akun petugas yang ditambahkan"
+                               actionLabel="Tambah Akun"
+                               :actionHref="route('admin.users.create')" />
+            @endif
         @else
             <!-- Tampilan Mobile Ringkas -->
             <div class="md:hidden space-y-3">
@@ -51,8 +58,8 @@
                             @if (auth()->id() !== $account->id)
                                 <button type="button"
                                         @click="$dispatch('open-confirm', {
-                                            title: 'Hapus akun ini?',
-                                            message: 'Petugas tidak akan bisa login lagi menggunakan akun ini.',
+                                            title: {{ \Illuminate\Support\Js::from('Hapus akun "' . $account->name . '"?') }},
+                                            message: 'Petugas tidak bisa login lagi dengan akun ini. Tindakan ini permanen.',
                                             actionUrl: '{{ route('admin.users.destroy', $account) }}',
                                             confirmLabel: 'Hapus Akun'
                                         })"
@@ -100,8 +107,8 @@
                                             @if (auth()->id() !== $account->id)
                                                 <button type="button"
                                                         @click="$dispatch('open-confirm', {
-                                                            title: 'Hapus akun ini?',
-                                                            message: 'Petugas tidak akan bisa login lagi menggunakan akun ini.',
+                                                            title: {{ \Illuminate\Support\Js::from('Hapus akun "' . $account->name . '"?') }},
+                                                            message: 'Petugas tidak bisa login lagi dengan akun ini. Tindakan ini permanen.',
                                                             actionUrl: '{{ route('admin.users.destroy', $account) }}',
                                                             confirmLabel: 'Hapus Akun'
                                                         })"

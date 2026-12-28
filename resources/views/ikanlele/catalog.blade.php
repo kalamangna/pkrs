@@ -47,9 +47,13 @@
         </form>
 
         @if ($materials->isEmpty())
-            <x-empty-state message="Materi edukasi yang dicari tidak ditemukan"
-                           actionLabel="Lihat Semua Materi"
-                           :actionHref="route('ikanlele.catalog')" />
+            @if ($search !== '' || $categorySlug !== '' || $type !== '')
+                <x-empty-state message="Tidak ada materi yang sesuai pencarian atau filter"
+                               actionLabel="Lihat Semua Materi"
+                               :actionHref="route('ikanlele.catalog')" />
+            @else
+                <x-empty-state message="Belum ada materi edukasi yang tersedia" />
+            @endif
         @else
             @if ($search !== '' || $categorySlug !== '' || $type !== '')
                 <p class="text-xs font-medium text-slate-600 tabular-nums">

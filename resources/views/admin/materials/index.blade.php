@@ -8,7 +8,8 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <form action="{{ route('admin.materials.index') }}" method="GET"
                   class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-3 flex-1">
-                <input type="text" name="q" value="{{ $search }}"
+                <label for="material-search" class="sr-only">Cari judul materi</label>
+                <input id="material-search" type="text" name="q" value="{{ $search }}"
                        placeholder="Cari judul materi"
                        class="w-full lg:w-56 lg:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
 
@@ -39,9 +40,15 @@
         </div>
 
         @if ($materials->isEmpty())
-            <x-empty-state message="Belum ada materi edukasi yang ditambahkan"
-                           actionLabel="Tambah Materi"
-                           :actionHref="route('admin.materials.create')" />
+            @if ($search !== '' || $categoryId !== '' || $type !== '')
+                <x-empty-state message="Tidak ada materi yang sesuai pencarian atau filter"
+                               actionLabel="Reset Filter"
+                               :actionHref="route('admin.materials.index')" />
+            @else
+                <x-empty-state message="Belum ada materi edukasi yang ditambahkan"
+                               actionLabel="Tambah Materi"
+                               :actionHref="route('admin.materials.create')" />
+            @endif
         @else
             <!-- Tampilan Mobile Ringkas -->
             <div class="md:hidden space-y-3">
@@ -62,7 +69,9 @@
                                 <form action="{{ route('admin.materials.toggle-status', $material) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="cursor-pointer">
+                                    <button type="submit"
+                                            aria-label="{{ ($material->is_active ? 'Nonaktifkan' : 'Aktifkan') . ' materi ' . $material->title }}"
+                                            class="min-h-10 inline-flex items-center cursor-pointer">
                                         <x-badge :variant="$material->is_active ? 'success' : 'neutral'">
                                             {{ $material->is_active ? 'Aktif' : 'Nonaktif' }}
                                         </x-badge>
@@ -82,8 +91,8 @@
                             </a>
                             <button type="button"
                                     @click="$dispatch('open-confirm', {
-                                        title: 'Hapus materi ini?',
-                                        message: 'Seluruh lampiran dan riwayat klik materi akan ikut terhapus.',
+                                        title: {{ \Illuminate\Support\Js::from('Hapus materi "' . $material->title . '"?') }},
+                                        message: 'Seluruh lampiran dan riwayat akses materi akan dihapus permanen.',
                                         actionUrl: '{{ route('admin.materials.destroy', $material) }}',
                                         confirmLabel: 'Hapus Materi'
                                     })"
@@ -126,7 +135,9 @@
                                         <form action="{{ route('admin.materials.toggle-status', $material) }}" method="POST">
                                             @csrf
                                             @method('PATCH')
-                                            <button type="submit" class="cursor-pointer">
+                                            <button type="submit"
+                                                    aria-label="{{ ($material->is_active ? 'Nonaktifkan' : 'Aktifkan') . ' materi ' . $material->title }}"
+                                                    class="min-h-10 inline-flex items-center cursor-pointer">
                                                 <x-badge :variant="$material->is_active ? 'success' : 'neutral'">
                                                     {{ $material->is_active ? 'Aktif' : 'Nonaktif' }}
                                                 </x-badge>
@@ -145,8 +156,8 @@
                                             </a>
                                             <button type="button"
                                                     @click="$dispatch('open-confirm', {
-                                                        title: 'Hapus materi ini?',
-                                                        message: 'Seluruh lampiran dan riwayat klik materi akan ikut terhapus.',
+                                                        title: {{ \Illuminate\Support\Js::from('Hapus materi "' . $material->title . '"?') }},
+                                                        message: 'Seluruh lampiran dan riwayat akses materi akan dihapus permanen.',
                                                         actionUrl: '{{ route('admin.materials.destroy', $material) }}',
                                                         confirmLabel: 'Hapus Materi'
                                                     })"

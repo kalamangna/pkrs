@@ -16,10 +16,12 @@
                 <div class="space-y-2">
                     <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas</label>
                     <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required
+                           aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
+                           @error('name') aria-describedby="name-error" @enderror
                            placeholder="Petugas Inovasi PKRS"
                            class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('name') ? 'border-red-500' : 'border-slate-300' }}">
                     @error('name')
-                        <p class="text-xs font-medium text-red-600">{{ $message }}</p>
+                        <p id="name-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -40,23 +42,25 @@
                     <label for="current_password" class="block text-sm font-semibold text-slate-800">Password Saat Ini</label>
                     <div class="relative">
                         <input id="current_password" name="current_password" :type="showCurrent ? 'text' : 'password'"
+                               aria-invalid="{{ $errors->has('current_password') ? 'true' : 'false' }}"
+                               @error('current_password') aria-describedby="current-password-error" @enderror
                                placeholder="********"
                                class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('current_password') ? 'border-red-500' : 'border-slate-300' }}">
                         <button type="button"
                                 @click="showCurrent = !showCurrent"
                                 :aria-label="showCurrent ? 'Sembunyikan password saat ini' : 'Tampilkan password saat ini'"
-                                class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 cursor-pointer">
-                            <svg x-show="!showCurrent" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                class="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary rounded-r-xl cursor-pointer">
+                            <svg x-show="!showCurrent" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                             </svg>
-                            <svg x-show="showCurrent" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg x-show="showCurrent" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
                             </svg>
                         </button>
                     </div>
                     @error('current_password')
-                        <p class="text-xs font-medium text-red-600">{{ $message }}</p>
+                        <p id="current-password-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -66,23 +70,25 @@
                         <div class="relative">
                             <input id="password" name="password" :type="showNew ? 'text' : 'password'"
                                    minlength="8"
+                                   aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
+                                   @error('password') aria-describedby="password-error" @enderror
                                    placeholder="********"
                                    class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
                             <button type="button"
                                     @click="showNew = !showNew"
                                     :aria-label="showNew ? 'Sembunyikan password baru' : 'Tampilkan password baru'"
-                                    class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 cursor-pointer">
-                                <svg x-show="!showNew" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    class="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary rounded-r-xl cursor-pointer">
+                                <svg x-show="!showNew" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                                 </svg>
-                                <svg x-show="showNew" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg x-show="showNew" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
                                 </svg>
                             </button>
                         </div>
                         @error('password')
-                            <p class="text-xs font-medium text-red-600">{{ $message }}</p>
+                            <p id="password-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
@@ -96,12 +102,12 @@
                             <button type="button"
                                     @click="showConfirm = !showConfirm"
                                     :aria-label="showConfirm ? 'Sembunyikan konfirmasi password' : 'Tampilkan konfirmasi password'"
-                                    class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-800 cursor-pointer">
-                                <svg x-show="!showConfirm" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    class="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary rounded-r-xl cursor-pointer">
+                                <svg x-show="!showConfirm" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                                 </svg>
-                                <svg x-show="showConfirm" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg x-show="showConfirm" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
                                 </svg>
                             </button>
@@ -111,7 +117,7 @@
             </div>
 
             <div class="pt-2">
-                <x-button variant="primary" type="submit" x-bind:disabled="submitting" class="w-full sm:w-auto">
+                <x-button variant="primary" type="submit" x-bind:disabled="submitting" x-bind:aria-busy="submitting.toString()" class="w-full sm:w-auto">
                     <span x-show="!submitting">Simpan Perubahan</span>
                     <span x-show="submitting" x-cloak>Menyimpan...</span>
                 </x-button>

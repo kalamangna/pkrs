@@ -129,6 +129,7 @@
                         <div :class="current.is_portrait ? 'w-full max-w-sm mx-auto aspect-[9/16]' : (current.is_youtube ? 'w-full aspect-video' : 'w-full aspect-[3/4] sm:aspect-[4/3] lg:aspect-[16/10]')"
                              class="rounded-xl overflow-hidden border border-slate-200 bg-white">
                             <iframe :src="current.embed_url"
+                                    :title="current.label"
                                     class="w-full h-full border-0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                                     allowfullscreen></iframe>

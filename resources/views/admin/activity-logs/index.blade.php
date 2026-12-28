@@ -33,9 +33,41 @@
         </form>
 
         @if ($logs->isEmpty())
-            <x-empty-state message="Belum ada catatan aktivitas admin" />
+            @if ($search !== '' || $targetType !== '')
+                <x-empty-state message="Tidak ada catatan aktivitas yang sesuai filter"
+                               actionLabel="Reset Filter"
+                               :actionHref="route('admin.activity-logs.index')" />
+            @else
+                <x-empty-state message="Belum ada catatan aktivitas admin" />
+            @endif
         @else
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <!-- Tampilan Mobile Ringkas -->
+            <div class="md:hidden space-y-3">
+                @foreach ($logs as $log)
+                    @php
+                        $badgeVariant = match ($log->action) {
+                            'created', 'login' => 'success',
+                            'deleted' => 'danger',
+                            'toggled', 'logout' => 'warning',
+                            default => 'info',
+                        };
+                    @endphp
+                    <article class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-sm font-semibold text-slate-900 min-w-0 truncate">{{ $log->actor_name }}</p>
+                            <x-badge :variant="$badgeVariant" class="shrink-0">{{ $log->target_type }}</x-badge>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">{{ $log->description }}</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500 tabular-nums">
+                            <span>{{ $log->created_at?->locale('id')->translatedFormat('d M Y, H:i') }}</span>
+                            <span>{{ $log->ip_address ?: '-' }}</span>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+
+            <!-- Tabel Tablet & Desktop -->
+            <div class="hidden md:block bg-white border border-slate-200 rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
                         <thead class="bg-slate-50 text-xs font-semibold text-slate-600 border-b border-slate-200">

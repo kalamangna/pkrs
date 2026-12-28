@@ -8,7 +8,8 @@
         @if (auth()->user()->isSuperAdmin())
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <form action="{{ route('admin.innovations.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
-                    <input type="text" name="q" value="{{ $search }}"
+                    <label for="innovation-search" class="sr-only">Cari nama inovasi</label>
+                    <input id="innovation-search" type="text" name="q" value="{{ $search }}"
                            placeholder="Cari nama inovasi"
                            class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                     <div class="flex items-center gap-2">
@@ -24,9 +25,15 @@
         @endif
 
         @if ($innovations->isEmpty())
-            <x-empty-state message="Belum ada inovasi PKRS yang ditambahkan"
-                           actionLabel="Tambah Inovasi"
-                           :actionHref="route('admin.innovations.create')" />
+            @if ($search !== '')
+                <x-empty-state :message="'Tidak ada inovasi yang cocok dengan \"' . $search . '\"'"
+                               actionLabel="Reset Pencarian"
+                               :actionHref="route('admin.innovations.index')" />
+            @else
+                <x-empty-state message="Belum ada inovasi PKRS yang ditambahkan"
+                               actionLabel="Tambah Inovasi"
+                               :actionHref="route('admin.innovations.create')" />
+            @endif
         @else
             <!-- Tampilan Mobile Ringkas -->
             <div class="md:hidden space-y-3">
@@ -40,7 +47,9 @@
                             <form action="{{ route('admin.innovations.toggle-status', $innovation) }}" method="POST">
                                 @csrf
                                 @method('PATCH')
-                                <button type="submit" class="cursor-pointer">
+                                <button type="submit"
+                                        aria-label="{{ ($innovation->is_active ? 'Nonaktifkan' : 'Aktifkan') . ' inovasi ' . $innovation->title }}"
+                                        class="min-h-10 inline-flex items-center cursor-pointer">
                                     <x-badge :variant="$innovation->is_active ? 'success' : 'neutral'">
                                         {{ $innovation->is_active ? 'Aktif' : 'Nonaktif' }}
                                     </x-badge>
@@ -56,8 +65,8 @@
                             @if (auth()->user()->isSuperAdmin())
                                 <button type="button"
                                         @click="$dispatch('open-confirm', {
-                                            title: 'Hapus inovasi ini?',
-                                            message: 'Kartu inovasi akan dihapus dari halaman depan Portal PKRS.',
+                                            title: {{ \Illuminate\Support\Js::from('Hapus inovasi "' . $innovation->title . '"?') }},
+                                            message: 'Kartu inovasi akan dihapus permanen dari halaman depan Portal PKRS.',
                                             actionUrl: '{{ route('admin.innovations.destroy', $innovation) }}',
                                             confirmLabel: 'Hapus Inovasi'
                                         })"
@@ -93,7 +102,9 @@
                                         <form action="{{ route('admin.innovations.toggle-status', $innovation) }}" method="POST">
                                             @csrf
                                             @method('PATCH')
-                                            <button type="submit" class="cursor-pointer">
+                                            <button type="submit"
+                                                    aria-label="{{ ($innovation->is_active ? 'Nonaktifkan' : 'Aktifkan') . ' inovasi ' . $innovation->title }}"
+                                                    class="min-h-10 inline-flex items-center cursor-pointer">
                                                 <x-badge :variant="$innovation->is_active ? 'success' : 'neutral'">
                                                     {{ $innovation->is_active ? 'Aktif' : 'Nonaktif' }}
                                                 </x-badge>
@@ -109,8 +120,8 @@
                                             @if (auth()->user()->isSuperAdmin())
                                                 <button type="button"
                                                         @click="$dispatch('open-confirm', {
-                                                            title: 'Hapus inovasi ini?',
-                                                            message: 'Kartu inovasi akan dihapus dari halaman depan Portal PKRS.',
+                                                            title: {{ \Illuminate\Support\Js::from('Hapus inovasi "' . $innovation->title . '"?') }},
+                                                            message: 'Kartu inovasi akan dihapus permanen dari halaman depan Portal PKRS.',
                                                             actionUrl: '{{ route('admin.innovations.destroy', $innovation) }}',
                                                             confirmLabel: 'Hapus Inovasi'
                                                         })"

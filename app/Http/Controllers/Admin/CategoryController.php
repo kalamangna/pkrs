@@ -111,7 +111,7 @@ class CategoryController extends Controller
     public function destroy(Category $category): RedirectResponse
     {
         if ($category->materials()->exists()) {
-            return back()->with('error', 'Kategori tidak dapat dihapus karena masih memiliki materi edukasi di dalamnya.');
+            return back()->with('error', 'Kategori tidak dapat dihapus karena masih memiliki materi edukasi. Pindahkan atau hapus materi di dalamnya terlebih dahulu.');
         }
 
         $name = $category->name;

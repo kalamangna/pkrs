@@ -34,7 +34,7 @@
         </div>
 
         <!-- Pratinjau Laporan Resmi -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-6 print:border-0 print:rounded-none print:p-0">
             <div class="border-b-2 border-slate-900 pb-4 flex items-center justify-center gap-4">
                 <img src="{{ asset('images/logo.png') }}"
                      alt="Logo Kabupaten Sinjai"

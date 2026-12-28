@@ -1,37 +1,50 @@
 # Catatan Perubahan
 
-Semua perubahan penting pada proyek ini dicatat dalam berkas ini dengan format Keep a Changelog.
+Catatan perubahan versi proyek dalam format Keep a Changelog.
+
+## [1.1.6] - 2026-12-28
+### Ditambahkan
+- Menambah focus trap, fokus awal ke tombol `Batal`, `aria-labelledby`, dan restore focus pada `resources/views/components/confirm-modal.blade.php`.
+- Menambah header `Content-Security-Policy-Report-Only` pada `app/Http/Middleware/SecurityHeaders.php` dan memperluas uji otorisasi `innovation_admin` pada `tests/Feature/PortalAndAdminTest.php`.
+- Menambah tampilan kartu ponsel (`md:hidden`) untuk `resources/views/admin/activity-logs/index.blade.php` dan aturan `prefers-reduced-motion: reduce` pada `resources/css/app.css`.
+
+### Diubah
+- Memisahkan `chart.js/auto` ke entry Vite `resources/js/admin-charts.js` yang membaca token `@theme` sehingga bundle JS publik turun dari `270.69 kB` ke `54.34 kB`.
+- Menghapus bundel font `Instrument Sans` tak terpakai di `vite.config.js`, memangkas Google Fonts ke bobot `400;500;600`, dan meng-cache hitungan `VisitLog` footer selama 60 detik.
+- Melengkapi `:title` pada `iframe` pembaca materi, `<label class="sr-only">` pencarian admin, `:id`/`:for` dinamis lampiran materi, `aria-invalid`/`aria-describedby`/`role="alert"` error form, `aria-controls` menu mobile, `aria-hidden="true"` pada 16 ikon SVG, serta fokus/ukuran sentuh toggle password dan status badge.
+- Menyesuaikan `viewport-fit=cover`, `min-h-dvh`, safe-area inset, paginasi `320px`, kartu Super Admin dashboard, dan `print:border-0` laporan STARKES.
+- Memperjelas modal konfirmasi hapus dengan nama objek, langkah pemulihan error kategori, empty state kosong vs hasil filter, helper text form, dan prosa `README.md` serta `CHANGELOG.md`.
+- Menyelaraskan komponen `alert` dan `badge` ke token `@theme`, menghapus `<meta name="title">` duplikat, menghapus tag sosial pada halaman login `noindex`, dan menghapus logika upload `logo` mati di `InnovationController`.
 
 ## [1.1.5] - 2026-12-17
 ### Diubah
-- Perbaikan: Pemulihan berkas `public/images/meta.png` (`1640x924`) dan penyesuaian dimensi `og:image:width` serta `og:image:height` pada `resources/views/layouts/app.blade.php`.
+- Memulihkan `public/images/meta.png` (`1640x924`) dan menyesuaikan `og:image:width` serta `og:image:height` di `resources/views/layouts/app.blade.php`.
 
 ## [1.1.4] - 2026-12-17
 ### Diubah
-- Perbaikan: Penyempurnaan komposisi visual `public/images/meta.png` (`1200x630`), penambahan tag `og:image:type`, `og:image:alt`, dan `twitter:image:alt` pada `resources/views/layouts/app.blade.php`.
+- Memperbarui komposisi `public/images/meta.png` (`1200x630`) serta menambah `og:image:type`, `og:image:alt`, dan `twitter:image:alt` di `resources/views/layouts/app.blade.php`.
 
 ### Dihapus
-- Dihapus: View bawaan `resources/views/welcome.blade.php` yang tidak digunakan.
+- Menghapus `resources/views/welcome.blade.php` yang tidak terpakai.
 
 ## [1.1.3] - 2026-12-17
 ### Diubah
-- Perbaikan: Penambahan tag `<link rel="canonical">`, `og:locale`, `og:site_name`, dimensi `og:image` (`1200x630`), penyelarasan `og:url`, serta penetapan `og:type` menjadi `article` pada halaman detail materi edukasi.
+- Menambah `<link rel="canonical">`, `og:locale`, `og:site_name`, dan dimensi `og:image` (`1200x630`) di layout publik, menyelaraskan `og:url`, serta menetapkan `og:type` `article` pada detail materi.
 
 ## [1.1.2] - 2026-12-17
 ### Diubah
-- Perbaikan: Penyelarasan sistem desain (`@theme` di `resources/css/app.css`), ritme spasi skala 4px, bobot tipografi, `tabular-nums`, penyeragaman *copy* UI/empty state, serta pemolesan konfigurasi Chart.js pada halaman publik, login, komponen Blade, dan panel admin.
-- Diubah: Penggantian ilustrasi hero Portal PKRS (`portal-hero.svg`) dan IKAN LELE (`ikanlele-hero.svg`) ke vektor SVG ringan, pembaruan banner pratinjau `meta.png` (`1200x630`), penghapusan logo pada kartu inovasi portal, form inovasi, dan dasbor inovasi, serta penambahan atribut `autocomplete` pada form login.
+- Menyelaraskan token `@theme` di `resources/css/app.css`, spasi 4px, bobot tipografi, `tabular-nums`, teks UI, dan konfigurasi Chart.js pada halaman publik, login, komponen Blade, serta panel admin.
+- Mengganti hero Portal PKRS (`portal-hero.svg`) dan IKAN LELE (`ikanlele-hero.svg`) ke SVG, memperbarui `meta.png` (`1200x630`), menghapus logo pada kartu, form, dan dasbor inovasi, serta menambah `autocomplete` di form login.
 
 ### Dihapus
-- Dihapus: Berkas gambar lama `public/images/ikanlele.png` (`1.7 MB`) yang digantikan oleh `public/images/ikanlele-hero.svg`.
-
-## [1.1.1] - 2026-12-16
-### Diubah
-- Dokumentasi: Standarisasi struktur `README.md` dengan bagian `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi` menggunakan `composer setup`, dan blok `Perintah Operasional Utama`.
+- Menghapus `public/images/ikanlele.png` (`1.7 MB`) setelah `public/images/ikanlele-hero.svg` menggantikannya.
 
 ## [1.1.1] - 2026-12-16
 ### Ditambahkan
-- Perbaikan: Pencatatan aktivitas login dan logout admin dengan objek `Autentikasi` pada **Log Aktivitas**.
+- Mencatat aktivitas login dan logout admin dengan objek `Autentikasi` pada Log Aktivitas.
+
+### Diubah
+- Menstandarkan `README.md` menjadi empat bagian: `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
 
 ## [1.1.0] - 2026-12-16
 ### Ditambahkan

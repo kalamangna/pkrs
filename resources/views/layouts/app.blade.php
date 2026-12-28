@@ -8,17 +8,24 @@
     $defaultMetaDescription = $isPortalPage
         ? 'Portal inovasi layanan dan edukasi kesehatan UPT RSUD Sinjai.'
         : 'Leaflet dan video edukasi kesehatan UPT RSUD Sinjai.';
-    $footerTodayVisits = \App\Models\VisitLog::where('visited_at', '>=', now()->startOfDay())->count();
-    $footerTotalVisits = \App\Models\VisitLog::count();
+    $footerTodayVisits = \Illuminate\Support\Facades\Cache::remember(
+        'pkrs_footer_today_visits',
+        60,
+        fn () => \App\Models\VisitLog::where('visited_at', '>=', now()->startOfDay())->count()
+    );
+    $footerTotalVisits = \Illuminate\Support\Facades\Cache::remember(
+        'pkrs_footer_total_visits',
+        60,
+        fn () => \App\Models\VisitLog::count()
+    );
     $defaultOgImage = asset('images/meta.png');
 @endphp
 <!DOCTYPE html>
 <html lang="id" class="bg-primary-dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)</title>
-    <meta name="title" content="@yield('title', ($isPortalPage ? 'Portal PKRS' : $siteTitle) . ' — ' . $institutionName)">
     <meta name="description" content="@yield('meta_description', $defaultMetaDescription)">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta name="theme-color" content="#065f46">
@@ -42,7 +49,7 @@
     <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak] { display: none !important; }</style>
 </head>
@@ -75,13 +82,14 @@
 
             <button type="button"
                     @click="menuOpen = !menuOpen"
+                    aria-controls="mobile-navigation"
                     :aria-expanded="menuOpen.toString()"
                     :aria-label="menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'"
                     class="sm:hidden h-10 w-10 inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary shrink-0 cursor-pointer">
-                <svg x-show="!menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg x-show="!menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
-                <svg x-show="menuOpen" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg x-show="menuOpen" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
@@ -109,7 +117,8 @@
             </nav>
         </div>
 
-        <nav x-show="menuOpen"
+        <nav id="mobile-navigation"
+             x-show="menuOpen"
              x-cloak
              aria-label="Navigasi ponsel"
              class="sm:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
@@ -139,7 +148,7 @@
         @yield('content')
     </main>
 
-    <footer class="bg-primary-dark text-slate-200 mt-8 sm:mt-12 no-print">
+    <footer class="bg-primary-dark text-slate-200 mt-8 sm:mt-12 pb-[env(safe-area-inset-bottom)] no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
                 <div class="space-y-1">

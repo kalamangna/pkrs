@@ -38,6 +38,15 @@
     --color-info-text: #075985;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.08s !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 @media print {
     .no-print {
         display: none !important;

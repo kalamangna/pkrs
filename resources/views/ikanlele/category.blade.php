@@ -38,9 +38,15 @@
         </form>
 
         @if ($materials->isEmpty())
-            <x-empty-state message="Belum ada materi pada kategori ini"
-                           actionLabel="Lihat Semua Materi"
-                           :actionHref="route('ikanlele.catalog')" />
+            @if ($search !== '' || $type !== '')
+                <x-empty-state message="Tidak ada materi di kategori ini yang sesuai pencarian"
+                               actionLabel="Reset Pencarian"
+                               :actionHref="route('ikanlele.category', $category->slug)" />
+            @else
+                <x-empty-state message="Belum ada materi pada kategori ini"
+                               actionLabel="Lihat Semua Materi"
+                               :actionHref="route('ikanlele.catalog')" />
+            @endif
         @else
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($materials as $material)

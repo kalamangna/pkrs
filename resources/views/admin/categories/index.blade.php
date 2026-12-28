@@ -21,7 +21,8 @@
         <!-- Filter & Aksi -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <form action="{{ route('admin.categories.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
-                <input type="text" name="q" value="{{ $search }}"
+                <label for="category-search" class="sr-only">Cari nama kategori atau kode QR</label>
+                <input id="category-search" type="text" name="q" value="{{ $search }}"
                        placeholder="Cari nama kategori atau kode QR"
                        class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                 <div class="flex items-center gap-2">
@@ -37,9 +38,15 @@
 
         <!-- Tabel Kategori -->
         @if ($categories->isEmpty())
-            <x-empty-state message="Belum ada kategori edukasi yang ditemukan"
-                           actionLabel="Tambah Kategori"
-                           :actionHref="route('admin.categories.create')" />
+            @if ($search !== '')
+                <x-empty-state :message="'Tidak ada kategori yang cocok dengan \"' . $search . '\"'"
+                               actionLabel="Reset Pencarian"
+                               :actionHref="route('admin.categories.index')" />
+            @else
+                <x-empty-state message="Belum ada kategori edukasi yang ditambahkan"
+                               actionLabel="Tambah Kategori"
+                               :actionHref="route('admin.categories.create')" />
+            @endif
         @else
             <!-- Tampilan Mobile Ringkas -->
             <div class="md:hidden space-y-3">
@@ -68,8 +75,8 @@
                             </a>
                             <button type="button"
                                     @click="$dispatch('open-confirm', {
-                                        title: 'Hapus kategori ini?',
-                                        message: 'Kategori hanya dapat dihapus jika tidak memiliki materi edukasi di dalamnya.',
+                                        title: {{ \Illuminate\Support\Js::from('Hapus kategori "' . $category->name . '"?') }},
+                                        message: 'Kategori yang masih berisi materi tidak dapat dihapus. Pindahkan atau hapus materinya terlebih dahulu.',
                                         actionUrl: '{{ route('admin.categories.destroy', $category) }}',
                                         confirmLabel: 'Hapus Kategori'
                                     })"
@@ -119,8 +126,8 @@
                                             </a>
                                             <button type="button"
                                                     @click="$dispatch('open-confirm', {
-                                                        title: 'Hapus kategori ini?',
-                                                        message: 'Kategori hanya dapat dihapus jika tidak memiliki materi edukasi di dalamnya.',
+                                                        title: {{ \Illuminate\Support\Js::from('Hapus kategori "' . $category->name . '"?') }},
+                                                        message: 'Kategori yang masih berisi materi tidak dapat dihapus. Pindahkan atau hapus materinya terlebih dahulu.',
                                                         actionUrl: '{{ route('admin.categories.destroy', $category) }}',
                                                         confirmLabel: 'Hapus Kategori'
                                                     })"

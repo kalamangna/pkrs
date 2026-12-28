@@ -41,16 +41,11 @@ class InnovationController extends Controller
 
         $validated = $this->validateInnovation($request);
 
-        $logoPath = $request->hasFile('logo')
-            ? $request->file('logo')->store('innovations', 'public')
-            : null;
-
         $innovation = Innovation::query()->create([
             'title' => $validated['title'],
             'slug' => $this->generateUniqueSlug($validated['title']),
             'subtitle' => $validated['subtitle'] ?? null,
             'description' => $validated['description'] ?? null,
-            'logo_path' => $logoPath,
             'target_url' => $validated['target_url'],
             'is_external' => $request->boolean('is_external'),
             'is_active' => $request->boolean('is_active', true),
@@ -77,14 +72,6 @@ class InnovationController extends Controller
 
         $validated = $this->validateInnovation($request);
 
-        $logoPath = $innovation->logo_path;
-        if ($request->hasFile('logo')) {
-            if ($logoPath && ! str_starts_with($logoPath, 'images/') && Storage::disk('public')->exists($logoPath)) {
-                Storage::disk('public')->delete($logoPath);
-            }
-            $logoPath = $request->file('logo')->store('innovations', 'public');
-        }
-
         $slug = $innovation->title !== $validated['title']
             ? $this->generateUniqueSlug($validated['title'], $innovation->id)
             : $innovation->slug;
@@ -96,7 +83,6 @@ class InnovationController extends Controller
             'slug' => $slug,
             'subtitle' => $validated['subtitle'] ?? null,
             'description' => $validated['description'] ?? null,
-            'logo_path' => $logoPath,
             'target_url' => (! $isSuperAdmin && $innovation->slug === 'ikan-lele') ? $innovation->target_url : $validated['target_url'],
             'is_external' => $isSuperAdmin ? $request->boolean('is_external') : $innovation->is_external,
             'is_active' => $isSuperAdmin ? $request->boolean('is_active') : $innovation->is_active,
@@ -152,14 +138,11 @@ class InnovationController extends Controller
             'subtitle' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:500'],
             'target_url' => ['required', 'string', 'max:500', 'regex:#^(https?://|/(?!/))#'],
-            'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
         ], [
             'title.required' => 'Nama inovasi wajib diisi.',
             'target_url.required' => 'Tautan tujuan inovasi wajib diisi.',
-            'target_url.regex' => 'Tautan tujuan harus diawali tanda garis miring atau https.',
-            'logo.image' => 'Logo inovasi harus berupa berkas gambar.',
-            'logo.max' => 'Logo gagal diunggah. Ukuran maksimal 2 MB.',
+            'target_url.regex' => 'Tautan tujuan harus diawali /, http://, atau https://.',
         ]);
     }
 

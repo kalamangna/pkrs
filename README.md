@@ -1,6 +1,6 @@
 # Portal PKRS UPT RSUD Sinjai
 
-Aplikasi web Portal Inovasi dan Promosi Kesehatan Rumah Sakit UPT RSUD Sinjai berbasis Laravel untuk mengelola publikasi inovasi layanan, materi edukasi kesehatan, serta pelaporan kegiatan PKRS.
+Aplikasi web Laravel untuk mempublikasikan inovasi layanan, mengelola materi edukasi kesehatan, dan menyusun laporan PKRS UPT RSUD Sinjai.
 
 ## Fitur Utama
 
@@ -26,7 +26,7 @@ php artisan migrate --seed
 ## Perintah Operasional Utama
 
 ```bash
-# Jalankan server pengembangan lokal dan Vite secara bersamaan
+# Jalankan server lokal dan Vite
 composer dev
 
 # Jalankan pengujian otomatis

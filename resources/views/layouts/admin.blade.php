@@ -8,27 +8,28 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>@yield('title', 'Panel Admin — ' . (auth()->user()?->isSuperAdmin() ? $institutionName : (auth()->user()?->innovation?->title ?? $institutionName)))</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#065f46">
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak] { display: none !important; }</style>
 </head>
-<body x-data="{ sidebarOpen: false }" class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
+<body x-data="{ sidebarOpen: false }" class="min-h-screen min-h-dvh bg-slate-50 text-slate-900 font-sans antialiased">
 
-    <div class="min-h-screen flex">
+    <div class="min-h-screen min-h-dvh flex">
         <!-- Mobile Drawer Backdrop -->
         <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
              class="fixed inset-0 z-40 bg-slate-900/50 lg:hidden no-print"></div>
 
         <!-- Sidebar -->
-        <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-               class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 text-slate-900 flex flex-col justify-between transition-transform lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen shrink-0 overflow-hidden no-print">
+        <aside id="admin-sidebar"
+               :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+               class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 text-slate-900 flex flex-col justify-between transition-transform lg:translate-x-0 lg:sticky lg:top-0 lg:h-dvh shrink-0 overflow-hidden pb-[env(safe-area-inset-bottom)] no-print">
             <div class="flex-1 flex flex-col min-h-0">
                 <div class="h-16 px-5 shrink-0 flex items-center justify-between border-b border-slate-200">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
@@ -48,7 +49,7 @@
                     </a>
                     <button type="button" @click="sidebarOpen = false" aria-label="Tutup menu"
                             class="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                         </svg>
                     </button>
@@ -152,8 +153,10 @@
             <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
                 <div class="flex items-center gap-3 min-w-0">
                     <button type="button" @click="sidebarOpen = true" aria-label="Buka menu"
+                            aria-controls="admin-sidebar"
+                            :aria-expanded="sidebarOpen.toString()"
                             class="lg:hidden min-h-10 min-w-10 p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>

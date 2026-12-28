@@ -5,10 +5,10 @@
 
 @php
     $variants = [
-        'success' => 'bg-emerald-50 border-emerald-200 text-emerald-900',
-        'danger' => 'bg-red-50 border-red-200 text-red-900',
-        'warning' => 'bg-amber-50 border-amber-200 text-amber-900',
-        'info' => 'bg-sky-50 border-sky-200 text-sky-900',
+        'success' => 'bg-success-bg border-success-border text-success-text',
+        'danger' => 'bg-danger-bg border-danger-border text-danger-text',
+        'warning' => 'bg-warning-bg border-warning-border text-warning-text',
+        'info' => 'bg-info-bg border-info-border text-info-text',
     ];
     $style = $variants[$variant] ?? $variants['info'];
 @endphp
@@ -21,7 +21,7 @@
         <button type="button" @click="open = false"
                 aria-label="Tutup notifikasi"
                 class="shrink-0 h-10 w-10 inline-flex items-center justify-center rounded-lg hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-slate-500 cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
         </button>

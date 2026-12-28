@@ -7,19 +7,19 @@
     <div class="space-y-6">
         @if (auth()->user()->isSuperAdmin())
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-center justify-between gap-4">
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-1">
                         <p class="text-xs font-semibold text-slate-500">Inovasi PKRS Aktif</p>
                         <p class="text-2xl font-semibold text-primary-dark tabular-nums">{{ number_format($innovationsCount, 0, ',', '.') }}</p>
                     </div>
-                    <x-button variant="secondary" :href="route('admin.innovations.index')">Kelola Inovasi</x-button>
+                    <x-button variant="secondary" :href="route('admin.innovations.index')" class="w-full sm:w-auto">Kelola Inovasi</x-button>
                 </div>
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 flex items-center justify-between gap-4">
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-1">
                         <p class="text-xs font-semibold text-slate-500">Akun Petugas Terdaftar</p>
                         <p class="text-2xl font-semibold text-slate-900 tabular-nums">{{ number_format($usersCount, 0, ',', '.') }}</p>
                     </div>
-                    <x-button variant="secondary" :href="route('admin.users.index')">Kelola Akun</x-button>
+                    <x-button variant="secondary" :href="route('admin.users.index')" class="w-full sm:w-auto">Kelola Akun</x-button>
                 </div>
             </div>
         @endif
@@ -49,14 +49,22 @@
             <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
                 <h2 class="text-base font-semibold text-slate-900">Tren Kunjungan dan Akses Materi</h2>
                 <div class="h-64">
-                    <canvas id="trendChart"></canvas>
+                    <canvas id="trendChart"
+                            role="img"
+                            aria-label="Grafik tren kunjungan portal dan akses materi 14 hari terakhir"
+                            data-labels="{{ json_encode($metrics['daily_labels']) }}"
+                            data-visits="{{ json_encode($metrics['daily_visits']) }}"
+                            data-clicks="{{ json_encode($metrics['daily_clicks']) }}"></canvas>
                 </div>
             </div>
 
             <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
                 <h2 class="text-base font-semibold text-slate-900">Sumber Akses Pengunjung</h2>
                 <div class="h-64 flex items-center justify-center">
-                    <canvas id="sourceChart"></canvas>
+                    <canvas id="sourceChart"
+                            role="img"
+                            aria-label="Diagram perbandingan sumber akses Scan QR Code dan akses langsung"
+                            data-values="{{ json_encode([$metrics['qr_visits'], $metrics['direct_visits']]) }}"></canvas>
                 </div>
             </div>
         </div>
@@ -64,9 +72,9 @@
         <!-- Tabel Materi Terpopuler & Sebaran Wilayah -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden">
-                <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+                <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-base font-semibold text-slate-900">Materi Paling Banyak Dibaca</h2>
-                    <a href="{{ route('admin.materials.index') }}" class="text-xs font-medium text-primary hover:underline">
+                    <a href="{{ route('admin.materials.index') }}" class="min-h-10 inline-flex items-center text-xs font-medium text-primary hover:underline whitespace-nowrap">
                         Kelola Materi
                     </a>
                 </div>
@@ -122,97 +130,5 @@
 @endsection
 
 @push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const trendCtx = document.getElementById('trendChart');
-        if (trendCtx && window.Chart) {
-            new window.Chart(trendCtx, {
-                type: 'line',
-                data: {
-                    labels: {{ \Illuminate\Support\Js::from($metrics['daily_labels']) }},
-                    datasets: [
-                        {
-                            label: 'Kunjungan Portal',
-                            data: {{ \Illuminate\Support\Js::from($metrics['daily_visits']) }},
-                            borderColor: '#065f46',
-                            backgroundColor: 'rgba(6, 95, 70, 0.08)',
-                            borderWidth: 2,
-                            pointRadius: 2,
-                            pointHoverRadius: 4,
-                            tension: 0.3,
-                            fill: true
-                        },
-                        {
-                            label: 'Akses Materi',
-                            data: {{ \Illuminate\Support\Js::from($metrics['daily_clicks']) }},
-                            borderColor: '#8cc63f',
-                            backgroundColor: 'rgba(140, 198, 63, 0.1)',
-                            borderWidth: 2,
-                            pointRadius: 2,
-                            pointHoverRadius: 4,
-                            tension: 0.3,
-                            fill: true
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            labels: {
-                                usePointStyle: true,
-                                boxWidth: 8,
-                                color: '#475569'
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            ticks: { color: '#64748b' }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: 'rgba(15, 23, 42, 0.06)' },
-                            border: { display: false },
-                            ticks: { precision: 0, color: '#64748b' }
-                        }
-                    }
-                }
-            });
-        }
-
-        const sourceCtx = document.getElementById('sourceChart');
-        if (sourceCtx && window.Chart) {
-            new window.Chart(sourceCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Scan QR Code', 'Akses Langsung'],
-                    datasets: [{
-                        data: [{{ $metrics['qr_visits'] }}, {{ $metrics['direct_visits'] }}],
-                        backgroundColor: ['#065f46', '#8cc63f'],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '68%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                usePointStyle: true,
-                                boxWidth: 8,
-                                padding: 16,
-                                color: '#475569'
-                            }
-                        }
-                    }
-                }
-            });
-        }
-    });
-</script>
+    @vite(['resources/js/admin-charts.js'])
 @endpush

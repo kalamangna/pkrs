@@ -152,8 +152,15 @@ class PortalAndAdminTest extends TestCase
         $this->actingAs($sapaAdmin)->get('/admin/innovations/'.$sapa->id.'/edit')->assertOk();
         $this->actingAs($sapaAdmin)->get('/admin/categories')->assertForbidden();
         $this->actingAs($sapaAdmin)->get('/admin/materials')->assertForbidden();
+        $this->actingAs($sapaAdmin)->get('/admin/reports')->assertForbidden();
+        $this->actingAs($sapaAdmin)->get('/admin/activity-logs')->assertForbidden();
         $this->actingAs($sapaAdmin)->get('/admin/users')->assertForbidden();
         $this->actingAs($sapaAdmin)->get('/admin/settings')->assertForbidden();
+
+        $ikanLele = Innovation::query()->where('slug', 'ikan-lele')->firstOrFail();
+        $this->actingAs($sapaAdmin)->get('/admin/innovations/'.$ikanLele->id.'/edit')->assertForbidden();
+        $this->actingAs($sapaAdmin)->patch('/admin/innovations/'.$ikanLele->id.'/toggle-status')->assertForbidden();
+        $this->actingAs($sapaAdmin)->delete('/admin/innovations/'.$sapa->id)->assertForbidden();
 
         $this->actingAs($admin)
             ->get('/admin/reports/pdf')
