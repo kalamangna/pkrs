@@ -90,10 +90,10 @@
                 <input id="logo" name="logo" type="file" accept=".png,.jpg,.jpeg,.webp"
                        @error('logo') aria-invalid="true" @enderror
                        aria-describedby="logo-help{{ $errors->has('logo') ? ' logo-error' : '' }}"
-                       class="w-full text-sm text-slate-700 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary file:mr-3 file:min-h-11 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark">
+                       class="w-full text-sm text-slate-700 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary file:mr-3 file:min-h-11 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark file:cursor-pointer">
                 <p id="logo-help" class="text-xs text-slate-500">Format PNG, JPG, atau WEBP maksimal 2 MB.</p>
                 @if ($errors->any() && ! $errors->has('logo'))
-                    <p class="text-xs text-amber-700">Pilih ulang berkas logo jika sebelumnya sudah memilih logo baru sebelum menyimpan.</p>
+                    <p class="text-xs text-warning-text">Pilih ulang berkas logo jika sebelumnya sudah memilih logo baru sebelum menyimpan.</p>
                 @endif
                 @error('logo')
                     <p id="logo-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>

@@ -30,7 +30,7 @@
         })->values()->toArray();
     } else {
         $initialItems = [
-            ['existing_id' => '', 'label' => '', 'input_mode' => 'external', 'external_url' => '', 'aspect_ratio' => 'auto', 'existing_file' => ''],
+            ['existing_id' => '', 'label' => '', 'input_mode' => old('type', $material->type ?? 'leaflet') === 'video' ? 'external' : 'upload', 'external_url' => '', 'aspect_ratio' => 'auto', 'existing_file' => ''],
         ];
     }
 
@@ -70,21 +70,8 @@
             delete this.itemErrors[uid][field];
         }
     },
-    isYoutubeUrl(url) {
-        if (!url) return false;
-        try {
-            const host = new URL(url).hostname.toLowerCase();
-            return host === 'youtu.be'
-                || host === 'youtube.com'
-                || host.endsWith('.youtube.com')
-                || host === 'youtube-nocookie.com'
-                || host.endsWith('.youtube-nocookie.com');
-        } catch {
-            return false;
-        }
-    },
     addItem() {
-        this.items.push({ _uid: this.nextUid++, existing_id: '', label: '', input_mode: 'external', external_url: '', aspect_ratio: 'auto', existing_file: '' });
+        this.items.push({ _uid: this.nextUid++, existing_id: '', label: '', input_mode: this.materialType === 'video' ? 'external' : 'upload', external_url: '', aspect_ratio: 'auto', existing_file: '' });
     },
     removeItem(index) {
         if (this.items.length > 1) {
@@ -95,7 +82,11 @@
             this.$nextTick(() => this.$refs.addItemBtn?.focus());
         }
     }
-}">
+}" x-init="$watch('materialType', value => {
+    if (value === 'video') {
+        items.forEach(item => { item.input_mode = 'external'; });
+    }
+})">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-2">
             <label for="category_id" class="block text-sm font-semibold text-slate-800">Kategori Edukasi <span aria-hidden="true" class="text-red-600">*</span></label>
@@ -155,7 +146,12 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h2 class="text-sm font-semibold text-slate-900">Daftar Lampiran Materi</h2>
-                <p id="items-helper" class="text-xs text-slate-500">Unggah PDF, JPG, atau PNG maksimal 10 MB, atau tempel tautan Google Drive atau YouTube.</p>
+                <p id="items-helper" class="text-xs text-slate-500"
+                   x-text="materialType === 'video'
+                       ? 'Tempel tautan YouTube (mendukung video mendatar 16:9 dan Shorts vertikal 9:16).'
+                       : 'Unggah PDF, JPG, atau PNG maksimal 10 MB, atau tempel tautan Google Drive.'">
+                    Unggah PDF, JPG, atau PNG maksimal 10 MB, atau tempel tautan Google Drive.
+                </p>
             </div>
             <x-button variant="secondary" type="button" x-ref="addItemBtn" @click="addItem()" class="w-full sm:w-auto">Tambah Lampiran</x-button>
         </div>
@@ -165,7 +161,7 @@
         @enderror
 
         @if (! empty($unmappedItemErrors))
-            <div role="alert" class="rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700 space-y-1">
+            <div role="alert" class="rounded-xl bg-danger-bg border border-danger-border p-3 text-xs text-danger-text space-y-1">
                 @foreach ($unmappedItemErrors as $msg)
                     <p>{{ $msg }}</p>
                 @endforeach
@@ -195,7 +191,7 @@
                                    @input="clearItemError(item._uid, 'label')"
                                    :aria-invalid="itemError(item._uid, 'label') ? 'true' : null"
                                    :aria-describedby="itemError(item._uid, 'label') ? 'item-label-error-' + item._uid : null"
-                                   placeholder="Halaman 1 atau Video Penjelasan"
+                                   :placeholder="materialType === 'video' ? 'Contoh: Video Penjelasan' : 'Contoh: Halaman 1'"
                                    :class="itemError(item._uid, 'label') ? 'border-red-500' : 'border-slate-300'"
                                    class="w-full min-h-11 px-3 py-2 rounded-xl border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                             <p x-show="itemError(item._uid, 'label')" x-cloak :id="'item-label-error-' + item._uid" role="alert"
@@ -204,29 +200,41 @@
 
                         <div class="space-y-1">
                             <label :for="'item-mode-' + item._uid" class="block text-xs font-semibold text-slate-700">Sumber Lampiran</label>
-                            <x-select x-bind:id="'item-mode-' + item._uid" x-bind:name="'items[' + index + '][input_mode]'" x-model="item.input_mode">
-                                <option value="external">Tautan Google Drive atau YouTube</option>
-                                <option value="upload">Unggah Berkas PDF atau Gambar</option>
-                            </x-select>
+                            <template x-if="materialType === 'video'">
+                                <div>
+                                    <input type="hidden" :name="'items[' + index + '][input_mode]'" value="external">
+                                    <input :id="'item-mode-' + item._uid" type="text" value="Tautan YouTube" readonly tabindex="-1"
+                                           class="w-full min-h-11 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-600 cursor-default focus:outline-none">
+                                </div>
+                            </template>
+                            <template x-if="materialType !== 'video'">
+                                <x-select x-bind:id="'item-mode-' + item._uid" x-bind:name="'items[' + index + '][input_mode]'" x-model="item.input_mode">
+                                    <option value="upload">Unggah Berkas PDF atau Gambar</option>
+                                    <option value="external">Tautan Google Drive</option>
+                                </x-select>
+                            </template>
                         </div>
                     </div>
 
-                    <div x-show="item.input_mode === 'external'"
-                         :class="(materialType === 'video' || isYoutubeUrl(item.external_url)) ? 'grid grid-cols-1 sm:grid-cols-3 gap-3' : 'space-y-1'">
-                        <div :class="(materialType === 'video' || isYoutubeUrl(item.external_url)) ? 'sm:col-span-2 space-y-1' : 'space-y-1'">
-                            <label :for="'item-url-' + item._uid" class="block text-xs font-semibold text-slate-700">Tautan Eksternal <span aria-hidden="true" class="text-red-600">*</span></label>
+                    <div x-show="materialType === 'video' || item.input_mode === 'external'"
+                         :class="materialType === 'video' ? 'grid grid-cols-1 sm:grid-cols-3 gap-3' : 'space-y-1'">
+                        <div :class="materialType === 'video' ? 'sm:col-span-2 space-y-1' : 'space-y-1'">
+                            <label :for="'item-url-' + item._uid" class="block text-xs font-semibold text-slate-700">
+                                <span x-text="materialType === 'video' ? 'Tautan YouTube' : 'Tautan Google Drive'">Tautan Google Drive</span>
+                                <span aria-hidden="true" class="text-red-600">*</span>
+                            </label>
                             <input :id="'item-url-' + item._uid" type="url" :name="'items[' + index + '][external_url]'" x-model="item.external_url"
                                    @input="clearItemError(item._uid, 'external_url')"
                                    aria-required="true"
                                    :aria-invalid="itemError(item._uid, 'external_url') ? 'true' : null"
                                    :aria-describedby="itemError(item._uid, 'external_url') ? 'items-helper item-url-error-' + item._uid : 'items-helper'"
-                                   placeholder="https://drive.google.com/file/d/... atau https://youtu.be/..."
+                                   :placeholder="materialType === 'video' ? 'https://youtu.be/... atau https://youtube.com/watch?v=...' : 'https://drive.google.com/file/d/...'"
                                    :class="itemError(item._uid, 'external_url') ? 'border-red-500' : 'border-slate-300'"
                                    class="w-full min-h-11 px-3 py-2 rounded-xl border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                             <p x-show="itemError(item._uid, 'external_url')" x-cloak :id="'item-url-error-' + item._uid" role="alert"
                                class="text-xs font-medium text-red-600" x-text="itemError(item._uid, 'external_url')"></p>
                         </div>
-                        <div x-show="materialType === 'video' || isYoutubeUrl(item.external_url)" class="space-y-1">
+                        <div x-show="materialType === 'video'" class="space-y-1">
                             <label :for="'item-ratio-' + item._uid" class="block text-xs font-semibold text-slate-700">Rasio Video</label>
                             <x-select x-bind:id="'item-ratio-' + item._uid" x-bind:name="'items[' + index + '][aspect_ratio]'" x-model="item.aspect_ratio">
                                 <option value="auto">Otomatis</option>
@@ -236,21 +244,18 @@
                         </div>
                     </div>
 
-                    <div x-show="item.input_mode === 'upload'" class="space-y-1">
+                    <div x-show="materialType !== 'video' && item.input_mode === 'upload'" class="space-y-1">
                         <label :for="'item-file-' + item._uid" class="block text-xs font-semibold text-slate-700">Berkas PDF atau Gambar <span aria-hidden="true" class="text-red-600">*</span></label>
                         <input :id="'item-file-' + item._uid" type="file" :name="'items[' + index + '][file]'" accept=".pdf,.jpg,.jpeg,.png"
                                @change="clearItemError(item._uid, 'file')"
                                :aria-required="item.existing_file ? 'false' : 'true'"
                                :aria-invalid="itemError(item._uid, 'file') ? 'true' : null"
                                :aria-describedby="itemError(item._uid, 'file') ? 'items-helper item-file-error-' + item._uid : 'items-helper'"
-                               class="w-full text-sm text-slate-700 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary file:mr-3 file:min-h-11 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark">
-                        <p x-show="materialType === 'video'" x-cloak class="text-xs text-amber-700">
-                            Unggah berkas video tidak didukung. Gunakan tautan YouTube pada pilihan Sumber Lampiran.
-                        </p>
+                               class="w-full text-sm text-slate-700 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary file:mr-3 file:min-h-11 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark file:cursor-pointer">
                         <p x-show="item.existing_file" class="text-xs text-slate-600">
                             Berkas saat ini: <span class="font-semibold" x-text="item.existing_file"></span>
                         </p>
-                        <p x-show="hadValidationErrors && !item.existing_file && !itemError(item._uid, 'file')" x-cloak class="text-xs text-amber-700">
+                        <p x-show="hadValidationErrors && !item.existing_file && !itemError(item._uid, 'file')" x-cloak class="text-xs text-warning-text">
                             Pilih ulang berkas jika sebelumnya sudah memilih berkas sebelum menyimpan.
                         </p>
                         <p x-show="itemError(item._uid, 'file')" x-cloak :id="'item-file-error-' + item._uid" role="alert"

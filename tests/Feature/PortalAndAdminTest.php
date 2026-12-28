@@ -192,6 +192,50 @@ class PortalAndAdminTest extends TestCase
         $this->actingAs($admin)
             ->post('/admin/materials', [
                 'category_id' => $category->id,
+                'title' => 'Uji Silang Video',
+                'type' => 'video',
+                'items' => [
+                    ['input_mode' => 'external', 'external_url' => 'https://drive.google.com/file/d/12345/view'],
+                    ['input_mode' => 'upload'],
+                ],
+            ])
+            ->assertSessionHasErrors(['items.0.external_url', 'items.1.input_mode']);
+
+        $this->actingAs($admin)
+            ->post('/admin/materials', [
+                'category_id' => $category->id,
+                'title' => 'Uji Silang Leaflet',
+                'type' => 'leaflet',
+                'items' => [
+                    ['input_mode' => 'external', 'external_url' => 'https://youtu.be/ZrcfjOwk1-4'],
+                ],
+            ])
+            ->assertSessionHasErrors(['items.0.external_url']);
+
+        $this->actingAs($admin)
+            ->post('/admin/materials', [
+                'category_id' => $category->id,
+                'title' => 'Video YouTube Uji',
+                'type' => 'video',
+                'is_active' => 1,
+                'items' => [
+                    [
+                        'label' => 'Video 1',
+                        'input_mode' => 'external',
+                        'external_url' => 'https://youtu.be/ZrcfjOwk1-4',
+                        'aspect_ratio' => 'portrait',
+                    ],
+                ],
+            ])
+            ->assertRedirect(route('admin.materials.index'));
+
+        $video = Material::query()->where('title', 'Video YouTube Uji')->with('items')->firstOrFail();
+        $this->assertSame('youtube', $video->items->first()->source_type);
+        $this->assertSame('portrait', $video->items->first()->aspect_ratio);
+
+        $this->actingAs($admin)
+            ->post('/admin/materials', [
+                'category_id' => $category->id,
                 'title' => 'Leaflet PDF Uji',
                 'type' => 'leaflet',
                 'is_active' => 1,

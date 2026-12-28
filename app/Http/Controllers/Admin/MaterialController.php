@@ -168,6 +168,7 @@ class MaterialController extends Controller
             'items.*.file.max' => 'Berkas gagal diunggah. Ukuran maksimal 10 MB.',
         ]);
 
+        $type = $validated['type'];
         $itemErrors = [];
 
         foreach ($request->input('items', []) as $index => $row) {
@@ -180,6 +181,12 @@ class MaterialController extends Controller
                 ->whereNotNull('file_path')
                 ->exists();
 
+            if ($type === 'video' && $mode === 'upload') {
+                $itemErrors["items.{$index}.input_mode"] = 'Materi video tidak mendukung unggah berkas. Gunakan tautan YouTube.';
+
+                continue;
+            }
+
             if ($mode === 'upload' && ! $hasFile && ! $hasExistingFile) {
                 $itemErrors["items.{$index}.file"] = 'Pilih berkas PDF atau gambar untuk diunggah.';
             }
@@ -187,9 +194,13 @@ class MaterialController extends Controller
             if ($mode === 'external') {
                 $externalUrl = trim((string) ($row['external_url'] ?? ''));
                 if ($externalUrl === '') {
-                    $itemErrors["items.{$index}.external_url"] = 'Masukkan tautan Google Drive atau YouTube.';
-                } elseif (! MaterialItem::isAllowedExternalUrl($externalUrl)) {
-                    $itemErrors["items.{$index}.external_url"] = 'Tautan eksternal harus berasal dari Google Drive atau YouTube.';
+                    $itemErrors["items.{$index}.external_url"] = $type === 'video'
+                        ? 'Masukkan tautan YouTube.'
+                        : 'Masukkan tautan Google Drive.';
+                } elseif ($type === 'video' && ! MaterialItem::isYoutubeUrl($externalUrl)) {
+                    $itemErrors["items.{$index}.external_url"] = 'Materi video harus memakai tautan YouTube.';
+                } elseif ($type === 'leaflet' && ! MaterialItem::isDriveUrl($externalUrl)) {
+                    $itemErrors["items.{$index}.external_url"] = 'Materi leaflet harus memakai tautan Google Drive. Untuk YouTube, ubah Tipe Materi ke Video.';
                 }
             }
         }

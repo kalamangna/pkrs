@@ -143,11 +143,27 @@ class MaterialItem extends Model
     }
 
     /**
+     * Cek apakah tautan berasal dari domain YouTube yang diizinkan.
+     */
+    public static function isYoutubeUrl(string $url): bool
+    {
+        return self::hasHost($url, ['youtube.com', 'youtu.be', 'youtube-nocookie.com']);
+    }
+
+    /**
+     * Cek apakah tautan berasal dari domain Google Drive yang diizinkan.
+     */
+    public static function isDriveUrl(string $url): bool
+    {
+        return self::hasHost($url, ['drive.google.com']);
+    }
+
+    /**
      * Izinkan hanya tautan Google Drive dan YouTube untuk mencegah embed host sembarang.
      */
     public static function isAllowedExternalUrl(string $url): bool
     {
-        return self::hasHost($url, ['drive.google.com', 'youtube.com', 'youtu.be', 'youtube-nocookie.com']);
+        return self::isDriveUrl($url) || self::isYoutubeUrl($url);
     }
 
     /**

@@ -2,6 +2,14 @@
 
 Catatan perubahan versi proyek dalam format Keep a Changelog.
 
+## [1.1.10] - 2026-12-28
+### Diubah
+- Memisahkan validasi domain sumber lampiran berdasarkan tipe materi pada `MaterialItem` (`isYoutubeUrl()`, `isDriveUrl()`) dan `MaterialController`: `video` menerima tautan YouTube saja (menolak `upload` dan Google Drive), sedangkan `leaflet` menerima unggah PDF/JPG/PNG atau tautan Google Drive (menolak YouTube).
+- Menyesuaikan `materials/_form.blade.php` dengan aturan tipe materi: `video` otomatis memindahkan lampiran ke `input_mode = external` dengan input baca-saja `Tautan YouTube`, `leaflet` menempatkan `Unggah Berkas PDF atau Gambar` sebagai default dan opsi pertama, serta placeholder judul, label tautan, teks bantuan `#items-helper`, dan dropdown `Rasio Video` mengikuti tipe materi.
+- Menyelaraskan warna peringatan pilih ulang berkas ke token `text-warning-text` pada `materials/_form.blade.php` dan `settings/edit.blade.php`, banner `unmappedItemErrors` ke `bg-danger-bg border-danger-border text-danger-text`, warna teks input baca-saja ke `text-slate-600`, dan `file:cursor-pointer` pada input berkas.
+- Merapikan kalimat butir aksesibilitas dan UX pada catatan perubahan versi `1.1.9`.
+- Memperbarui pengujian `test_material_store_validates_external_hosts_and_uploads()` pada `tests/Feature/PortalAndAdminTest.php` untuk memeriksa penolakan kombinasi silang `video`+Drive, `video`+`upload`, `leaflet`+YouTube, serta penerimaan `video`+YouTube (`aspect_ratio = portrait`).
+
 ## [1.1.9] - 2026-12-28
 ### Diperbaiki
 - Menolak URL eksternal di luar Google Drive dan YouTube pada `MaterialController`, memblokir embed host sembarang di `MaterialItem::getEmbedUrlAttribute()`, serta menambah `referrerpolicy="strict-origin-when-cross-origin"` pada `iframe` pembaca materi.
@@ -11,8 +19,9 @@ Catatan perubahan versi proyek dalam format Keep a Changelog.
 - Menambahkan penanda `(Nonaktif)` pada kategori dan materi di laporan STARKES, baris Total pada Tabel B dan C, dukungan logo kustom dari `settings['logo_path']` pada pratinjau dan PDF, aturan paginasi tabel PDF A4 (`thead`/`tfoot`/`tr`), peringatan saat `end_date < start_date`, serta format ribuan Indonesia (`number_format`).
 
 ### Diubah
-- Melengkapi pesan validasi Bahasa Indonesia pada `MaterialController`, `CategoryController` (menyatukan aturan ke `validateCategory()`), `InnovationController`, `UserController`, `ProfileController`, dan `SettingController`.
-- Menyempurnakan aksesibilitas dan UX form: `items-helper` terkait `aria-describedby`, penanda wajib `*` dan `aria-required` lampiran, tombol `Hapus Baris` berlabel unik `min-h-11`, pengingat pilih ulang berkas upload materi dan logo, `file:min-h-11 file:px-4`, helper `isYoutubeUrl()` berbasis `new URL()`, peringatan unggah video pada mode `upload`, `:aria-pressed` pada 5 tombol mata password, `autocapitalize="none"` pada `qr_code`/`username`/`target_url`, label `(Nonaktif)` pada dropdown kategori/inovasi, `aria-invalid` hanya saat error, `@pageshow.window="submitting = false"` di 13 form, serta `<caption class="sr-only">` dan `scope="col"` pada tabel laporan STARKES.
+- Melengkapi pesan validasi Bahasa Indonesia pada `MaterialController`, `CategoryController` (aturan disatukan ke `validateCategory()`), `InnovationController`, `UserController`, `ProfileController`, dan `SettingController`.
+- Memperbaiki aksesibilitas form: menghubungkan `items-helper` lewat `aria-describedby`, memberi tanda wajib `*` dan `aria-required` pada lampiran, menyamakan tombol `Hapus Baris` ke `min-h-11` dengan label unik, menambah `:aria-pressed` pada 5 tombol mata password, `autocapitalize="none"` pada `qr_code`/`username`/`target_url`, serta hanya memasang `aria-invalid="true"` saat field galat.
+- Memperbaiki UX form dan laporan: menambah pengingat pilih ulang berkas upload materi dan logo, tombol pilih berkas `file:min-h-11 file:px-4`, helper `isYoutubeUrl()` berbasis `new URL()`, peringatan unggah video pada mode `upload`, penanda `(Nonaktif)` pada dropdown kategori dan inovasi, `@pageshow.window="submitting = false"` di 13 form, serta `<caption class="sr-only">` dan `scope="col"` pada tabel laporan STARKES.
 - Menambahkan 3 pengujian validasi form materi, form admin lain, dan filter laporan ekstrem pada `tests/Feature/PortalAndAdminTest.php`.
 
 ## [1.1.8] - 2026-12-28
