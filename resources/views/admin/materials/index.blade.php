@@ -9,11 +9,12 @@
             <form action="{{ route('admin.materials.index') }}" method="GET"
                   class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-3 flex-1">
                 <label for="material-search" class="sr-only">Cari judul materi</label>
-                <input id="material-search" type="text" name="q" value="{{ $search }}"
+                <input id="material-search" type="search" name="q" value="{{ $search }}"
                        placeholder="Cari judul materi"
                        class="w-full lg:w-56 lg:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
 
-                <x-select name="category_id" wrapper-class="w-full lg:w-56">
+                <label for="material-category" class="sr-only">Filter kategori</label>
+                <x-select id="material-category" name="category_id" wrapper-class="w-full lg:w-56">
                     <option value="">Semua Kategori</option>
                     @foreach ($categories as $cat)
                         <option value="{{ $cat->id }}" @selected((string) $categoryId === (string) $cat->id)>
@@ -22,7 +23,8 @@
                     @endforeach
                 </x-select>
 
-                <x-select name="type" wrapper-class="w-full lg:w-36">
+                <label for="material-type" class="sr-only">Filter tipe</label>
+                <x-select id="material-type" name="type" wrapper-class="w-full lg:w-36">
                     <option value="">Semua Tipe</option>
                     <option value="leaflet" @selected($type === 'leaflet')>Leaflet</option>
                     <option value="video" @selected($type === 'video')>Video</option>
@@ -66,12 +68,16 @@
                                 <x-badge :variant="$material->type === 'video' ? 'info' : 'success'">
                                     {{ $material->type === 'video' ? 'Video' : 'Leaflet' }}
                                 </x-badge>
-                                <form action="{{ route('admin.materials.toggle-status', $material) }}" method="POST">
+                                <form action="{{ route('admin.materials.toggle-status', $material) }}" method="POST"
+                                      x-data="{ submitting: false }" @submit="submitting = true">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit"
+                                            x-bind:disabled="submitting"
+                                            x-bind:aria-busy="submitting.toString()"
+                                            title="{{ $material->is_active ? 'Klik untuk menonaktifkan' : 'Klik untuk mengaktifkan' }}"
                                             aria-label="{{ ($material->is_active ? 'Nonaktifkan' : 'Aktifkan') . ' materi ' . $material->title }}"
-                                            class="min-h-10 inline-flex items-center cursor-pointer">
+                                            class="min-h-10 inline-flex items-center disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
                                         <x-badge :variant="$material->is_active ? 'success' : 'neutral'">
                                             {{ $material->is_active ? 'Aktif' : 'Nonaktif' }}
                                         </x-badge>
@@ -132,12 +138,16 @@
                                     <td class="px-4 py-3 text-slate-700 tabular-nums">{{ $material->items_count }}</td>
                                     <td class="px-4 py-3 font-semibold text-slate-900 tabular-nums">{{ number_format($material->clicks_count, 0, ',', '.') }}</td>
                                     <td class="px-4 py-3">
-                                        <form action="{{ route('admin.materials.toggle-status', $material) }}" method="POST">
+                                        <form action="{{ route('admin.materials.toggle-status', $material) }}" method="POST"
+                                              x-data="{ submitting: false }" @submit="submitting = true">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit"
+                                                    x-bind:disabled="submitting"
+                                                    x-bind:aria-busy="submitting.toString()"
+                                                    title="{{ $material->is_active ? 'Klik untuk menonaktifkan' : 'Klik untuk mengaktifkan' }}"
                                                     aria-label="{{ ($material->is_active ? 'Nonaktifkan' : 'Aktifkan') . ' materi ' . $material->title }}"
-                                                    class="min-h-10 inline-flex items-center cursor-pointer">
+                                                    class="min-h-10 inline-flex items-center disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
                                                 <x-badge :variant="$material->is_active ? 'success' : 'neutral'">
                                                     {{ $material->is_active ? 'Aktif' : 'Nonaktif' }}
                                                 </x-badge>

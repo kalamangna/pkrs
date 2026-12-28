@@ -35,6 +35,11 @@ class CategoryController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        // Normalisasi sebelum validasi agar pengecekan unique konsisten di DB case-sensitive.
+        $request->merge([
+            'qr_code' => Str::lower(trim((string) $request->input('qr_code'))),
+        ]);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'qr_code' => ['required', 'string', 'max:60', 'alpha_dash', Rule::unique('categories', 'qr_code'), Rule::notIn(['portal'])],
@@ -74,6 +79,10 @@ class CategoryController extends Controller
 
     public function update(Request $request, Category $category): RedirectResponse
     {
+        $request->merge([
+            'qr_code' => Str::lower(trim((string) $request->input('qr_code'))),
+        ]);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'qr_code' => ['required', 'string', 'max:60', 'alpha_dash', Rule::unique('categories', 'qr_code')->ignore($category->id), Rule::notIn(['portal'])],

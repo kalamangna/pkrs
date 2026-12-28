@@ -9,7 +9,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <form action="{{ route('admin.innovations.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
                     <label for="innovation-search" class="sr-only">Cari nama inovasi</label>
-                    <input id="innovation-search" type="text" name="q" value="{{ $search }}"
+                    <input id="innovation-search" type="search" name="q" value="{{ $search }}"
                            placeholder="Cari nama inovasi"
                            class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                     <div class="flex items-center gap-2">
@@ -44,12 +44,16 @@
                                 <h3 class="text-sm font-semibold text-slate-900">{{ $innovation->title }}</h3>
                                 <p class="text-xs text-slate-500 break-all">{{ $innovation->target_url }}</p>
                             </div>
-                            <form action="{{ route('admin.innovations.toggle-status', $innovation) }}" method="POST">
+                            <form action="{{ route('admin.innovations.toggle-status', $innovation) }}" method="POST"
+                                  x-data="{ submitting: false }" @submit="submitting = true">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit"
+                                        x-bind:disabled="submitting"
+                                        x-bind:aria-busy="submitting.toString()"
+                                        title="{{ $innovation->is_active ? 'Klik untuk menonaktifkan' : 'Klik untuk mengaktifkan' }}"
                                         aria-label="{{ ($innovation->is_active ? 'Nonaktifkan' : 'Aktifkan') . ' inovasi ' . $innovation->title }}"
-                                        class="min-h-10 inline-flex items-center cursor-pointer">
+                                        class="min-h-10 inline-flex items-center disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
                                     <x-badge :variant="$innovation->is_active ? 'success' : 'neutral'">
                                         {{ $innovation->is_active ? 'Aktif' : 'Nonaktif' }}
                                     </x-badge>
@@ -95,16 +99,20 @@
                         <tbody class="divide-y divide-slate-200">
                             @foreach ($innovations as $innovation)
                                 <tr>
-                                    <td class="px-4 py-3 text-slate-500">{{ $innovation->sort_order }}</td>
+                                    <td class="px-4 py-3 text-slate-500 tabular-nums">{{ $innovation->sort_order }}</td>
                                     <td class="px-4 py-3 font-semibold text-slate-900">{{ $innovation->title }}</td>
                                     <td class="px-4 py-3 font-mono text-xs text-primary">{{ $innovation->target_url }}</td>
                                     <td class="px-4 py-3">
-                                        <form action="{{ route('admin.innovations.toggle-status', $innovation) }}" method="POST">
+                                        <form action="{{ route('admin.innovations.toggle-status', $innovation) }}" method="POST"
+                                              x-data="{ submitting: false }" @submit="submitting = true">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit"
+                                                    x-bind:disabled="submitting"
+                                                    x-bind:aria-busy="submitting.toString()"
+                                                    title="{{ $innovation->is_active ? 'Klik untuk menonaktifkan' : 'Klik untuk mengaktifkan' }}"
                                                     aria-label="{{ ($innovation->is_active ? 'Nonaktifkan' : 'Aktifkan') . ' inovasi ' . $innovation->title }}"
-                                                    class="min-h-10 inline-flex items-center cursor-pointer">
+                                                    class="min-h-10 inline-flex items-center disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
                                                 <x-badge :variant="$innovation->is_active ? 'success' : 'neutral'">
                                                     {{ $innovation->is_active ? 'Aktif' : 'Nonaktif' }}
                                                 </x-badge>

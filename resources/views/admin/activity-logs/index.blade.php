@@ -9,7 +9,7 @@
               class="bg-white border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="lg:col-span-2">
                 <label for="log-q" class="sr-only">Cari aktivitas</label>
-                <input id="log-q" type="text" name="q" value="{{ $search }}"
+                <input id="log-q" type="search" name="q" value="{{ $search }}"
                        placeholder="Nama petugas atau keterangan aktivitas"
                        class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
             </div>
@@ -28,7 +28,9 @@
 
             <div class="flex items-center gap-2">
                 <x-button variant="primary" type="submit" class="flex-1">Filter</x-button>
-                <x-button variant="secondary" :href="route('admin.activity-logs.index')" class="flex-1 sm:flex-none">Reset</x-button>
+                @if ($search !== '' || $targetType !== '')
+                    <x-button variant="secondary" :href="route('admin.activity-logs.index')" class="flex-1 sm:flex-none">Reset</x-button>
+                @endif
             </div>
         </form>
 
@@ -90,7 +92,7 @@
                                     };
                                 @endphp
                                 <tr class="hover:bg-slate-50/70">
-                                    <td class="px-5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                    <td class="px-5 py-3 text-xs text-slate-500 whitespace-nowrap tabular-nums">
                                         {{ $log->created_at?->locale('id')->translatedFormat('d M Y, H:i') }}
                                     </td>
                                     <td class="px-5 py-3 font-semibold text-slate-900 whitespace-nowrap">
@@ -102,7 +104,7 @@
                                     <td class="px-5 py-3 text-slate-700">
                                         {{ $log->description }}
                                     </td>
-                                    <td class="px-5 py-3 text-xs text-slate-500 whitespace-nowrap">
+                                    <td class="px-5 py-3 text-xs text-slate-500 whitespace-nowrap tabular-nums">
                                         {{ $log->ip_address ?: '-' }}
                                     </td>
                                 </tr>

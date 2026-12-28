@@ -33,24 +33,52 @@
             ['existing_id' => '', 'label' => '', 'input_mode' => 'external', 'external_url' => '', 'aspect_ratio' => 'auto', 'existing_file' => ''],
         ];
     }
+
+    $initialItems = collect($initialItems)
+        ->values()
+        ->map(fn ($row, $idx) => array_merge($row, ['_uid' => $idx + 1]))
+        ->toArray();
+
+    $itemFieldErrors = [];
+    foreach ($errors->getMessages() as $key => $messages) {
+        if (preg_match('/^items\.(\d+)\.([a-z_]+)$/', $key, $matches)) {
+            $itemFieldErrors[$matches[1]][$matches[2]] = $messages[0];
+        }
+    }
+    $unmappedItemErrors = collect($errors->getMessages())
+        ->filter(fn ($msgs, $key) => str_starts_with($key, 'items.') && ! preg_match('/^items\.\d+\.(label|external_url|file)$/', $key))
+        ->flatten()
+        ->values()
+        ->toArray();
 @endphp
 
 <div class="space-y-5" x-data="{
-    submitting: false,
-    materialType: '{{ old('type', $material->type ?? 'leaflet') }}',
+    materialType: {{ \Illuminate\Support\Js::from(old('type', $material->type ?? 'leaflet')) }},
+    nextUid: {{ count($initialItems) + 1 }},
     items: {{ \Illuminate\Support\Js::from($initialItems) }},
+    itemErrors: {{ \Illuminate\Support\Js::from($itemFieldErrors) }},
+    itemError(index, field) {
+        return this.itemErrors[index]?.[field] || '';
+    },
+    clearItemError(index, field) {
+        if (this.itemErrors[index]?.[field]) {
+            delete this.itemErrors[index][field];
+        }
+    },
     addItem() {
-        this.items.push({ existing_id: '', label: '', input_mode: 'external', external_url: '', aspect_ratio: 'auto', existing_file: '' });
+        this.items.push({ _uid: this.nextUid++, existing_id: '', label: '', input_mode: 'external', external_url: '', aspect_ratio: 'auto', existing_file: '' });
     },
     removeItem(index) {
         if (this.items.length > 1) {
             this.items.splice(index, 1);
+            this.itemErrors = {};
+            this.$nextTick(() => this.$refs.addItemBtn?.focus());
         }
     }
 }">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-2">
-            <label for="category_id" class="block text-sm font-semibold text-slate-800">Kategori Edukasi</label>
+            <label for="category_id" class="block text-sm font-semibold text-slate-800">Kategori Edukasi <span aria-hidden="true" class="text-red-600">*</span></label>
             <x-select id="category_id" name="category_id" required :has-error="$errors->has('category_id')"
                       aria-invalid="{{ $errors->has('category_id') ? 'true' : 'false' }}"
                       :aria-describedby="$errors->has('category_id') ? 'category-id-error' : null">
@@ -67,7 +95,7 @@
         </div>
 
         <div class="space-y-2">
-            <label for="type" class="block text-sm font-semibold text-slate-800">Tipe Materi</label>
+            <label for="type" class="block text-sm font-semibold text-slate-800">Tipe Materi <span aria-hidden="true" class="text-red-600">*</span></label>
             <x-select id="type" name="type" x-model="materialType" required :has-error="$errors->has('type')"
                       aria-invalid="{{ $errors->has('type') ? 'true' : 'false' }}"
                       :aria-describedby="$errors->has('type') ? 'type-error' : null">
@@ -81,7 +109,7 @@
     </div>
 
     <div class="space-y-2">
-        <label for="title" class="block text-sm font-semibold text-slate-800">Judul Materi</label>
+        <label for="title" class="block text-sm font-semibold text-slate-800">Judul Materi <span aria-hidden="true" class="text-red-600">*</span></label>
         <input id="title" name="title" type="text" value="{{ old('title', $material->title ?? '') }}" required
                aria-invalid="{{ $errors->has('title') ? 'true' : 'false' }}"
                @error('title') aria-describedby="title-error" @enderror
@@ -111,25 +139,23 @@
                 <h2 class="text-sm font-semibold text-slate-900">Daftar Lampiran Materi</h2>
                 <p class="text-xs text-slate-500">Unggah PDF, JPG, atau PNG maksimal 10 MB, atau tempel tautan Google Drive atau YouTube.</p>
             </div>
-            <x-button variant="secondary" type="button" @click="addItem()" class="w-full sm:w-auto">Tambah Lampiran</x-button>
+            <x-button variant="secondary" type="button" x-ref="addItemBtn" @click="addItem()" class="w-full sm:w-auto">Tambah Lampiran</x-button>
         </div>
 
         @error('items')
             <p role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
         @enderror
 
-        @if ($errors->has('items.*'))
+        @if (! empty($unmappedItemErrors))
             <div role="alert" class="rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700 space-y-1">
-                @foreach ($errors->get('items.*') as $messages)
-                    @foreach ($messages as $msg)
-                        <p>{{ $msg }}</p>
-                    @endforeach
+                @foreach ($unmappedItemErrors as $msg)
+                    <p>{{ $msg }}</p>
                 @endforeach
             </div>
         @endif
 
         <div class="space-y-4">
-            <template x-for="(item, index) in items" :key="index">
+            <template x-for="(item, index) in items" :key="item._uid">
                 <div class="border-t border-slate-200 pt-4 space-y-3">
                     <input type="hidden" :name="'items[' + index + '][existing_id]'" :value="item.existing_id || ''">
 
@@ -145,15 +171,21 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label :for="'item-label-' + index" class="block text-xs font-semibold text-slate-700">Judul Lampiran</label>
-                            <input :id="'item-label-' + index" type="text" :name="'items[' + index + '][label]'" x-model="item.label"
+                            <label :for="'item-label-' + item._uid" class="block text-xs font-semibold text-slate-700">Judul Lampiran</label>
+                            <input :id="'item-label-' + item._uid" type="text" :name="'items[' + index + '][label]'" x-model="item.label"
+                                   @input="clearItemError(index, 'label')"
+                                   :aria-invalid="itemError(index, 'label') ? 'true' : 'false'"
+                                   :aria-describedby="itemError(index, 'label') ? 'item-label-error-' + item._uid : null"
                                    placeholder="Halaman 1 atau Video Penjelasan"
-                                   class="w-full min-h-11 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                                   :class="itemError(index, 'label') ? 'border-red-500' : 'border-slate-300'"
+                                   class="w-full min-h-11 px-3 py-2 rounded-xl border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                            <p x-show="itemError(index, 'label')" x-cloak :id="'item-label-error-' + item._uid" role="alert"
+                               class="text-xs font-medium text-red-600" x-text="itemError(index, 'label')"></p>
                         </div>
 
                         <div class="space-y-1">
-                            <label :for="'item-mode-' + index" class="block text-xs font-semibold text-slate-700">Sumber Lampiran</label>
-                            <x-select x-bind:id="'item-mode-' + index" x-bind:name="'items[' + index + '][input_mode]'" x-model="item.input_mode">
+                            <label :for="'item-mode-' + item._uid" class="block text-xs font-semibold text-slate-700">Sumber Lampiran</label>
+                            <x-select x-bind:id="'item-mode-' + item._uid" x-bind:name="'items[' + index + '][input_mode]'" x-model="item.input_mode">
                                 <option value="external">Tautan Google Drive atau YouTube</option>
                                 <option value="upload">Unggah Berkas PDF atau Gambar</option>
                             </x-select>
@@ -163,14 +195,20 @@
                     <div x-show="item.input_mode === 'external'"
                          :class="(materialType === 'video' || (item.external_url && (item.external_url.includes('youtube') || item.external_url.includes('youtu.be')))) ? 'grid grid-cols-1 sm:grid-cols-3 gap-3' : 'space-y-1'">
                         <div :class="(materialType === 'video' || (item.external_url && (item.external_url.includes('youtube') || item.external_url.includes('youtu.be')))) ? 'sm:col-span-2 space-y-1' : 'space-y-1'">
-                            <label :for="'item-url-' + index" class="block text-xs font-semibold text-slate-700">Tautan Eksternal</label>
-                            <input :id="'item-url-' + index" type="url" :name="'items[' + index + '][external_url]'" x-model="item.external_url"
+                            <label :for="'item-url-' + item._uid" class="block text-xs font-semibold text-slate-700">Tautan Eksternal</label>
+                            <input :id="'item-url-' + item._uid" type="url" :name="'items[' + index + '][external_url]'" x-model="item.external_url"
+                                   @input="clearItemError(index, 'external_url')"
+                                   :aria-invalid="itemError(index, 'external_url') ? 'true' : 'false'"
+                                   :aria-describedby="itemError(index, 'external_url') ? 'item-url-error-' + item._uid : null"
                                    placeholder="https://drive.google.com/file/d/... atau https://youtu.be/..."
-                                   class="w-full min-h-11 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                                   :class="itemError(index, 'external_url') ? 'border-red-500' : 'border-slate-300'"
+                                   class="w-full min-h-11 px-3 py-2 rounded-xl border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                            <p x-show="itemError(index, 'external_url')" x-cloak :id="'item-url-error-' + item._uid" role="alert"
+                               class="text-xs font-medium text-red-600" x-text="itemError(index, 'external_url')"></p>
                         </div>
                         <div x-show="materialType === 'video' || (item.external_url && (item.external_url.includes('youtube') || item.external_url.includes('youtu.be')))" class="space-y-1">
-                            <label :for="'item-ratio-' + index" class="block text-xs font-semibold text-slate-700">Rasio Video</label>
-                            <x-select x-bind:id="'item-ratio-' + index" x-bind:name="'items[' + index + '][aspect_ratio]'" x-model="item.aspect_ratio">
+                            <label :for="'item-ratio-' + item._uid" class="block text-xs font-semibold text-slate-700">Rasio Video</label>
+                            <x-select x-bind:id="'item-ratio-' + item._uid" x-bind:name="'items[' + index + '][aspect_ratio]'" x-model="item.aspect_ratio">
                                 <option value="auto">Otomatis</option>
                                 <option value="landscape">Mendatar 16:9</option>
                                 <option value="portrait">Vertikal 9:16</option>
@@ -179,12 +217,17 @@
                     </div>
 
                     <div x-show="item.input_mode === 'upload'" class="space-y-1">
-                        <label :for="'item-file-' + index" class="block text-xs font-semibold text-slate-700">Berkas PDF atau Gambar</label>
-                        <input :id="'item-file-' + index" type="file" :name="'items[' + index + '][file]'" accept=".pdf,.jpg,.jpeg,.png"
-                               class="w-full text-sm text-slate-700 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark">
+                        <label :for="'item-file-' + item._uid" class="block text-xs font-semibold text-slate-700">Berkas PDF atau Gambar</label>
+                        <input :id="'item-file-' + item._uid" type="file" :name="'items[' + index + '][file]'" accept=".pdf,.jpg,.jpeg,.png"
+                               @change="clearItemError(index, 'file')"
+                               :aria-invalid="itemError(index, 'file') ? 'true' : 'false'"
+                               :aria-describedby="itemError(index, 'file') ? 'item-file-error-' + item._uid : null"
+                               class="w-full text-sm text-slate-700 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark">
                         <p x-show="item.existing_file" class="text-xs text-slate-600">
                             Berkas saat ini: <span class="font-semibold" x-text="item.existing_file"></span>
                         </p>
+                        <p x-show="itemError(index, 'file')" x-cloak :id="'item-file-error-' + item._uid" role="alert"
+                           class="text-xs font-medium text-red-600" x-text="itemError(index, 'file')"></p>
                     </div>
                 </div>
             </template>
@@ -192,7 +235,8 @@
     </div>
 
     <div class="pt-1">
-        <label class="flex items-center gap-2 text-sm font-semibold text-slate-800 cursor-pointer">
+        <input type="hidden" name="is_active" value="0">
+        <label class="inline-flex items-center gap-2 min-h-10 text-sm font-semibold text-slate-800 cursor-pointer">
             <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $material->is_active ?? true))
                    class="rounded border-slate-300 text-primary focus:ring-primary">
             <span>Tampilkan materi di portal publik</span>

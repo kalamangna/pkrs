@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T09:18:00Z",
+  "title": "Design System: Portal PKRS UPT RSUD Sinjai",
+  "extensions": {
+    "colorMeta": {
+      "rsud-emerald": {
+        "role": "primary",
+        "displayName": "Hijau Zamrud RSUD",
+        "canonical": "#065f46",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#059669", "#10b981", "#6ee7b7", "#ecfdf5"]
+      },
+      "pine-deep": {
+        "role": "primary-dark",
+        "displayName": "Hijau Gelap Pinus",
+        "canonical": "#041f14",
+        "tonalRamp": ["#020f0a", "#041f14", "#063523", "#0a4f34", "#126b47", "#1e875c", "#6eb898", "#e6f5ee"]
+      },
+      "sinjai-lime": {
+        "role": "accent",
+        "displayName": "Hijau Limau Sinjai",
+        "canonical": "#8cc63f",
+        "tonalRamp": ["#1f2d0d", "#344b15", "#4d6f1f", "#65a30d", "#8cc63f", "#a9d668", "#d4ebaf", "#f4fbe8"]
+      },
+      "sinjai-lime-deep": {
+        "role": "accent-dark",
+        "displayName": "Hijau Limau Dalam",
+        "canonical": "#65a30d",
+        "tonalRamp": ["#1a2e05", "#2d4c0a", "#3f6212", "#4d7c0f", "#65a30d", "#84cc16", "#bef264", "#f7fee7"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Permukaan Putih",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc", "#ffffff"]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Kanvas Slate",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#0f172a", "#1e293b", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc"]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Garis Halus",
+        "canonical": "#e2e8f0",
+        "tonalRamp": ["#0f172a", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9"]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Garis Tegas",
+        "canonical": "#cbd5e1",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Teks Utama",
+        "canonical": "#0f172a",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#e2e8f0"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Teks Sekunder",
+        "canonical": "#475569",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Teks Redup",
+        "canonical": "#64748b",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f8fafc"]
+      },
+      "success-bg": {
+        "role": "semantic",
+        "displayName": "Success Surface",
+        "canonical": "#ecfdf5",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#10b981", "#6ee7b7", "#a7f3d0", "#ecfdf5"]
+      },
+      "success-border": {
+        "role": "semantic",
+        "displayName": "Success Border",
+        "canonical": "#a7f3d0",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#10b981", "#34d399", "#a7f3d0", "#ecfdf5"]
+      },
+      "success-text": {
+        "role": "semantic",
+        "displayName": "Success Text",
+        "canonical": "#065f46",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#059669", "#34d399", "#a7f3d0", "#ecfdf5"]
+      },
+      "danger-bg": {
+        "role": "semantic",
+        "displayName": "Danger Surface",
+        "canonical": "#fef2f2",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#f87171", "#fecaca", "#fef2f2"]
+      },
+      "danger-border": {
+        "role": "semantic",
+        "displayName": "Danger Border",
+        "canonical": "#fecaca",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#ef4444", "#f87171", "#fecaca", "#fef2f2"]
+      },
+      "danger-text": {
+        "role": "semantic",
+        "displayName": "Danger Text",
+        "canonical": "#991b1b",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#f87171", "#fecaca", "#fef2f2"]
+      },
+      "danger-solid": {
+        "role": "semantic",
+        "displayName": "Danger Solid",
+        "canonical": "#dc2626",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#fca5a5", "#fef2f2"]
+      },
+      "danger-solid-hover": {
+        "role": "semantic",
+        "displayName": "Danger Solid Hover",
+        "canonical": "#b91c1c",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#fca5a5", "#fef2f2"]
+      },
+      "warning-bg": {
+        "role": "semantic",
+        "displayName": "Warning Surface",
+        "canonical": "#fffbeb",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#fbbf24", "#fde68a", "#fffbeb"]
+      },
+      "warning-border": {
+        "role": "semantic",
+        "displayName": "Warning Border",
+        "canonical": "#fde68a",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#f59e0b", "#fbbf24", "#fde68a", "#fffbeb"]
+      },
+      "warning-text": {
+        "role": "semantic",
+        "displayName": "Warning Text",
+        "canonical": "#92400e",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#fbbf24", "#fde68a", "#fffbeb"]
+      },
+      "info-bg": {
+        "role": "semantic",
+        "displayName": "Info Surface",
+        "canonical": "#f0f9ff",
+        "tonalRamp": ["#082f49", "#0c4a6e", "#075985", "#0369a1", "#0284c7", "#38bdf8", "#bae6fd", "#f0f9ff"]
+      },
+      "info-border": {
+        "role": "semantic",
+        "displayName": "Info Border",
+        "canonical": "#bae6fd",
+        "tonalRamp": ["#082f49", "#0c4a6e", "#075985", "#0369a1", "#0ea5e9", "#7dd3fc", "#bae6fd", "#f0f9ff"]
+      },
+      "info-text": {
+        "role": "semantic",
+        "displayName": "Info Text",
+        "canonical": "#075985",
+        "tonalRamp": ["#082f49", "#0c4a6e", "#075985", "#0369a1", "#0284c7", "#38bdf8", "#bae6fd", "#f0f9ff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Judul hero Portal PKRS dan IKAN LELE." },
+      "headline": { "displayName": "Headline", "purpose": "Judul halaman katalog dan detail materi." },
+      "title": { "displayName": "Title", "purpose": "Judul bagian, kartu inovasi, dan modal konfirmasi." },
+      "body": { "displayName": "Body", "purpose": "Deskripsi materi, ringkasan, dan isi tabel." },
+      "label": { "displayName": "Label", "purpose": "Label input, badge status, dan header tabel." }
+    },
+    "shadows": [
+      {
+        "name": "dialog-elevation",
+        "value": "0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1)",
+        "purpose": "Hanya untuk confirm-modal di atas backdrop gelap."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-colors",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Perubahan hover dan focus pada tombol, tautan, dan border kartu."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.08s",
+        "purpose": "Alternatif aman saat prefers-reduced-motion: reduce aktif."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tombol aksi utama seperti Simpan Materi atau Buka Inovasi.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Buka Inovasi</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 12px; background: #065f46; color: #ffffff; font: 600 14px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: #041f14; } .ds-btn-primary:focus-visible { outline: 2px solid #065f46; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Tombol aksi pendamping seperti Batal, Filter, atau Lihat QR.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Filter</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; color: #0f172a; font: 600 14px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background: #f8fafc; } .ds-btn-secondary:focus-visible { outline: 2px solid #94a3b8; outline-offset: 2px; } .ds-btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Tombol konfirmasi hapus permanen di dalam confirm-modal.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Hapus Materi</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 12px; background: #dc2626; color: #ffffff; font: 600 14px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-danger:hover { background: #b91c1c; } .ds-btn-danger:focus-visible { outline: 2px solid #dc2626; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Bidang teks dan pencarian dengan border tegas dan placeholder kontras AA.",
+      "html": "<input type=\"search\" class=\"ds-input\" placeholder=\"Katarak, cuci tangan, gizi bayi\" aria-label=\"Cari materi edukasi\">",
+      "css": ".ds-input { width: 100%; min-height: 44px; padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; color: #0f172a; font: 400 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; box-sizing: border-box; } .ds-input::placeholder { color: #64748b; } .ds-input:focus { outline: 2px solid #065f46; outline-offset: 0; border-color: #065f46; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Penanda status Aktif, Leaflet, Video, atau peran petugas.",
+      "html": "<span class=\"ds-badge-success\">Aktif</span>",
+      "css": ".ds-badge-success { display: inline-flex; align-items: center; padding: 4px 12px; border: 1px solid #a7f3d0; border-radius: 9999px; background: #ecfdf5; color: #065f46; font: 500 12px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Material Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Kartu datar berlapis untuk menampilkan satu materi edukasi atau inovasi.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-badge\">Leaflet</span><h3 class=\"ds-card-title\">Panduan Cuci Tangan</h3><p class=\"ds-card-meta\">Edukasi PPI</p></article>",
+      "css": ".ds-card { border: 1px solid #e2e8f0; border-radius: 16px; background: #ffffff; padding: 20px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-card:hover { border-color: rgba(6, 95, 70, 0.4); } .ds-badge { display: inline-flex; padding: 4px 12px; border: 1px solid #a7f3d0; border-radius: 9999px; background: #ecfdf5; color: #065f46; font-size: 12px; font-weight: 500; } .ds-card-title { margin: 12px 0 4px; color: #0f172a; font-size: 16px; font-weight: 600; line-height: 1.35; } .ds-card-meta { margin: 0; color: #065f46; font-size: 12px; font-weight: 500; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Klinik Digital yang Tenang",
+    "overview": "Portal PKRS UPT RSUD Sinjai melayani pasien, keluarga pasien, dan petugas rumah sakit dengan satu sistem visual datar. Tampilan publik memprioritaskan keterbacaan leaflet dan video di ponsel. Panel admin merapikan tabel, filter, dan formulir kerja harian.\n\nSetiap halaman menempatkan kartu putih di atas kanvas abu-abu muda dengan pembatas garis 1px. Anda dapat langsung mengenali tombol utama lewat hijau zamrud rumah sakit, sementara warna status bernada lembut membedakan kondisi data dan peringatan. Plus Jakarta Sans menjaga keterbacaan pada layar kecil, dilengkapi widget aksesibilitas a11y-sinjaikab di sudut kiri bawah halaman publik.",
+    "keyCharacteristics": [
+      "Datar berlapis dengan garis tepi 1px (#e2e8f0) tanpa bayangan kartu.",
+      "Kontras teks memenuhi WCAG AA pada layar ponsel dan desktop.",
+      "Target sentuh minimum 44px untuk tombol utama, input, dan kontrol navigasi.",
+      "Warna status semantik (success, danger, warning, info) terpusat pada token @theme.",
+      "Angka metrik, tabel laporan, dan paginasi memakai tabular-nums."
+    ],
+    "rules": [
+      {
+        "name": "The One Primary Action Rule",
+        "body": "Satu blok atau kartu hanya memuat satu tombol Hijau Zamrud RSUD (#065f46) untuk aksi utama; aksi pendamping memakai tombol sekunder putih atau ghost.",
+        "section": "colors"
+      },
+      {
+        "name": "The Toned Semantic Rule",
+        "body": "Seluruh badge dan alert menggunakan pasangan warna semantik di atas (bg, border, text) tanpa menciptakan kombinasi warna status baru di luar token @theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Canvas Rule",
+        "body": "Nyatakan elevasi satu kali lewat border 1px; hindari menggabungkan border 1px dengan bayangan lembut lebar pada kartu statis atau formulir.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do gunakan token warna @theme di resources/css/app.css untuk seluruh komponen UI dan warna grafik Chart.js.",
+      "Do pertahankan tinggi sentuh minimum 44px pada tombol aksi utama dan input, serta 40px pada tautan sekunder dan tombol ikon.",
+      "Do hubungkan setiap input dengan label (atau sr-only pada filter ringkas) dan setiap pesan galat dengan aria-invalid, aria-describedby, serta role=\"alert\".",
+      "Do gunakan tabular-nums pada angka kunjungan, metrik KPI, laporan STARKES, dan paginasi.",
+      "Do gunakan rel=\"noopener noreferrer\" pada seluruh tautan eksternal target=\"_blank\".",
+      "Do bedakan tampilan kosong awal dari hasil pencarian nihil, lengkap dengan tombol reset filter."
+    ],
+    "donts": [
+      "Don't tambahkan drop shadow pada kartu biasa, panel filter, atau formulir.",
+      "Don't gunakan placeholder-slate-400 di atas latar putih (kontras 2.6:1, di bawah AA).",
+      "Don't gunakan font-bold (700) secara luas; batasi bobot judul dan label di 500-600.",
+      "Don't buat kombinasi warna status baru di luar varian success, danger, warning, info, dan neutral.",
+      "Don't menanam tautan klikable ke endpoint /ikanlele/q/{code} di dalam halaman admin karena akan menggelembungkan statistik qr_scan.",
+      "Don't gunakan x-data=\"{ submitting: false }\" di dalam <form> ketika @submit=\"submitting = true\" terpasang pada <form>."
+    ]
+  }
+}

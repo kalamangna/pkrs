@@ -54,6 +54,10 @@
     <style>[x-cloak] { display: none !important; }</style>
 </head>
 <body class="min-h-screen min-h-dvh flex flex-col bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-primary focus:text-white focus:text-sm focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white">
+        Lewati ke konten utama
+    </a>
 
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print"
             x-data="{ menuOpen: false }"
@@ -144,7 +148,7 @@
         </nav>
     </header>
 
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main id="main-content" tabindex="-1" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 focus:outline-none">
         @yield('content')
     </main>
 
@@ -211,5 +215,12 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@34e27e2fa7a8aee93c9bafe207ffcd534f8af24b/dist/widget.min.js"
+            integrity="sha384-ACCkx6TTzTRNJDCzs5r2RUeaZQAthQjpbKYV54sparUqHHG7qaMpE4GUnu1UOFSf"
+            crossorigin="anonymous"
+            data-position="bottom-left"
+            data-color="#065f46"
+            data-lang="id"
+            defer></script>
 </body>
 </html>

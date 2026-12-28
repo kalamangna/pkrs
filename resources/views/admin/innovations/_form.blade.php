@@ -1,6 +1,6 @@
-<div class="space-y-4" x-data="{ submitting: false }">
+<div class="space-y-4">
     <div class="space-y-2">
-        <label for="title" class="block text-sm font-semibold text-slate-800">Nama Inovasi</label>
+        <label for="title" class="block text-sm font-semibold text-slate-800">Nama Inovasi <span aria-hidden="true" class="text-red-600">*</span></label>
         <input id="title" name="title" type="text"
                value="{{ old('title', $innovation->title ?? '') }}" required
                aria-invalid="{{ $errors->has('title') ? 'true' : 'false' }}"
@@ -45,7 +45,7 @@
     @if ($isSuperAdmin || ! $isInternalIkanLele)
         <div class="grid grid-cols-1 {{ $isSuperAdmin ? 'sm:grid-cols-2' : '' }} gap-4">
             <div class="space-y-2">
-                <label for="target_url" class="block text-sm font-semibold text-slate-800">Tautan Tujuan</label>
+                <label for="target_url" class="block text-sm font-semibold text-slate-800">Tautan Tujuan <span aria-hidden="true" class="text-red-600">*</span></label>
                 <input id="target_url" name="target_url" type="text"
                        value="{{ old('target_url', $innovation->target_url ?? '') }}" required
                        aria-invalid="{{ $errors->has('target_url') ? 'true' : 'false' }}"
@@ -62,10 +62,14 @@
                 <div class="space-y-2">
                     <label for="sort_order" class="block text-sm font-semibold text-slate-800">Urutan Tampil</label>
                     <input id="sort_order" name="sort_order" type="number" min="0"
-                           aria-describedby="sort-order-help"
+                           aria-invalid="{{ $errors->has('sort_order') ? 'true' : 'false' }}"
+                           aria-describedby="sort-order-help{{ $errors->has('sort_order') ? ' sort-order-error' : '' }}"
                            value="{{ old('sort_order', $innovation->sort_order ?? 0) }}"
-                           class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                           class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('sort_order') ? 'border-red-500' : 'border-slate-300' }}">
                     <p id="sort-order-help" class="text-xs text-slate-500">Angka lebih kecil tampil lebih awal.</p>
+                    @error('sort_order')
+                        <p id="sort-order-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
+                    @enderror
                 </div>
             @endif
         </div>
@@ -74,14 +78,16 @@
     @endif
 
     @if ($isSuperAdmin)
-        <div class="flex flex-col sm:flex-row gap-4 pt-1">
-            <label class="flex items-center gap-2 text-sm font-semibold text-slate-800 cursor-pointer">
+        <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 pt-1">
+            <label class="inline-flex items-center gap-2 min-h-10 text-sm font-semibold text-slate-800 cursor-pointer">
+                <input type="hidden" name="is_external" value="0">
                 <input type="checkbox" name="is_external" value="1" @checked(old('is_external', $innovation->is_external ?? false))
                        class="rounded border-slate-300 text-primary focus:ring-primary">
                 <span>Buka di tab baru untuk tautan luar</span>
             </label>
 
-            <label class="flex items-center gap-2 text-sm font-semibold text-slate-800 cursor-pointer">
+            <label class="inline-flex items-center gap-2 min-h-10 text-sm font-semibold text-slate-800 cursor-pointer">
+                <input type="hidden" name="is_active" value="0">
                 <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $innovation->is_active ?? true))
                        class="rounded border-slate-300 text-primary focus:ring-primary">
                 <span>Tampilkan di Portal PKRS</span>

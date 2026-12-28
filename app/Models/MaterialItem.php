@@ -57,11 +57,11 @@ class MaterialItem extends Model
             return null;
         }
 
-        if ($this->source_type === 'youtube' || str_contains($url, 'youtube.com') || str_contains($url, 'youtu.be') || str_contains($url, 'youtube-nocookie.com')) {
+        if ($this->source_type === 'youtube' || self::hasHost($url, ['youtube.com', 'youtu.be', 'youtube-nocookie.com'])) {
             return $this->normalizeYoutubeEmbedUrl($url);
         }
 
-        if ($this->source_type === 'drive_file' || str_contains($url, 'drive.google.com/file/d/')) {
+        if ($this->source_type === 'drive_file' || (self::hasHost($url, ['drive.google.com']) && str_contains($url, '/file/d/'))) {
             return $this->normalizeDrivePreviewUrl($url);
         }
 
@@ -94,7 +94,9 @@ class MaterialItem extends Model
             return true;
         }
 
-        return str_contains((string) $this->external_url, 'drive.google.com/drive/folders/');
+        $url = (string) $this->external_url;
+
+        return self::hasHost($url, ['drive.google.com']) && str_contains($url, '/drive/folders/');
     }
 
     public function isYoutube(): bool
@@ -103,9 +105,7 @@ class MaterialItem extends Model
             return true;
         }
 
-        $url = (string) $this->external_url;
-
-        return str_contains($url, 'youtube.com') || str_contains($url, 'youtu.be') || str_contains($url, 'youtube-nocookie.com');
+        return self::hasHost((string) $this->external_url, ['youtube.com', 'youtu.be', 'youtube-nocookie.com']);
     }
 
     public function isPortrait(): bool
@@ -126,19 +126,40 @@ class MaterialItem extends Model
      */
     public static function detectExternalSourceType(string $url): string
     {
-        if (str_contains($url, 'drive.google.com/drive/folders/')) {
+        if (self::hasHost($url, ['drive.google.com']) && str_contains($url, '/drive/folders/')) {
             return 'drive_folder';
         }
 
-        if (str_contains($url, 'drive.google.com/file/d/')) {
+        if (self::hasHost($url, ['drive.google.com']) && str_contains($url, '/file/d/')) {
             return 'drive_file';
         }
 
-        if (str_contains($url, 'youtube.com') || str_contains($url, 'youtu.be') || str_contains($url, 'youtube-nocookie.com')) {
+        if (self::hasHost($url, ['youtube.com', 'youtu.be', 'youtube-nocookie.com'])) {
             return 'youtube';
         }
 
         return 'external';
+    }
+
+    /**
+     * Pastikan pencocokan host tidak tertipu oleh query string atau path.
+     *
+     * @param  array<int, string>  $domains
+     */
+    protected static function hasHost(string $url, array $domains): bool
+    {
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        if ($host === '') {
+            return false;
+        }
+
+        foreach ($domains as $domain) {
+            if ($host === $domain || str_ends_with($host, '.'.$domain)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     protected function normalizeDrivePreviewUrl(string $url): string

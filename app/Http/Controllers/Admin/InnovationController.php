@@ -72,7 +72,10 @@ class InnovationController extends Controller
 
         $validated = $this->validateInnovation($request);
 
-        $slug = $innovation->title !== $validated['title']
+        $isLockedIkanLele = $innovation->slug === 'ikan-lele';
+
+        // Pertahankan slug ikan-lele agar kunci target_url tidak lepas saat judul diubah.
+        $slug = (! $isLockedIkanLele && $innovation->title !== $validated['title'])
             ? $this->generateUniqueSlug($validated['title'], $innovation->id)
             : $innovation->slug;
 
@@ -83,7 +86,7 @@ class InnovationController extends Controller
             'slug' => $slug,
             'subtitle' => $validated['subtitle'] ?? null,
             'description' => $validated['description'] ?? null,
-            'target_url' => (! $isSuperAdmin && $innovation->slug === 'ikan-lele') ? $innovation->target_url : $validated['target_url'],
+            'target_url' => (! $isSuperAdmin && $isLockedIkanLele) ? $innovation->target_url : $validated['target_url'],
             'is_external' => $isSuperAdmin ? $request->boolean('is_external') : $innovation->is_external,
             'is_active' => $isSuperAdmin ? $request->boolean('is_active') : $innovation->is_active,
             'sort_order' => $isSuperAdmin ? (int) ($validated['sort_order'] ?? 0) : $innovation->sort_order,

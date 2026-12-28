@@ -21,11 +21,12 @@
         <form action="{{ route('ikanlele.category', $category->slug) }}" method="GET"
               class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col md:flex-row gap-3">
             <label for="category-q" class="sr-only">Kata kunci</label>
-            <input id="category-q" type="text" name="q" value="{{ $search }}"
+            <input id="category-q" type="search" name="q" value="{{ $search }}"
                    placeholder="Katarak, cuci tangan, gizi bayi"
                    class="flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
 
-            <x-select name="type" wrapper-class="w-full md:w-44">
+            <label for="category-type" class="sr-only">Tipe materi</label>
+            <x-select id="category-type" name="type" wrapper-class="w-full md:w-44">
                 <option value="">Semua Tipe</option>
                 <option value="leaflet" @selected($type === 'leaflet')>Leaflet</option>
                 <option value="video" @selected($type === 'video')>Video</option>
@@ -33,7 +34,9 @@
 
             <div class="flex items-center gap-2">
                 <x-button variant="primary" type="submit" class="flex-1 md:flex-none">Filter</x-button>
-                <x-button variant="secondary" :href="route('ikanlele.category', $category->slug)" class="flex-1 md:flex-none">Reset</x-button>
+                @if ($search !== '' || $type !== '')
+                    <x-button variant="secondary" :href="route('ikanlele.category', $category->slug)" class="flex-1 md:flex-none">Reset</x-button>
+                @endif
             </div>
         </form>
 

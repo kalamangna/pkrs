@@ -14,7 +14,7 @@
               class="bg-white border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
                 <label for="catalog-q" class="sr-only">Kata kunci</label>
-                <input id="catalog-q" type="text" name="q" value="{{ $search }}"
+                <input id="catalog-q" type="search" name="q" value="{{ $search }}"
                        placeholder="Katarak, cuci tangan, gizi bayi"
                        class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
             </div>
@@ -42,7 +42,9 @@
 
             <div class="flex items-center gap-2">
                 <x-button variant="primary" type="submit" class="flex-1">Filter</x-button>
-                <x-button variant="secondary" :href="route('ikanlele.catalog')" class="flex-1 sm:flex-none">Reset</x-button>
+                @if ($search !== '' || $categorySlug !== '' || $type !== '')
+                    <x-button variant="secondary" :href="route('ikanlele.catalog')" class="flex-1 sm:flex-none">Reset</x-button>
+                @endif
             </div>
         </form>
 

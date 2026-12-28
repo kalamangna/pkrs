@@ -24,9 +24,6 @@ class AdminUserSeeder extends Seeder
         $innovationAccounts = [
             ['slug' => 'ikan-lele', 'username' => 'admin_ikanlele', 'name' => 'Admin IKAN LELE', 'password' => 'ikanlele123'],
             ['slug' => 'sapa-lansia', 'username' => 'admin_sapalansia', 'name' => 'Admin SAPA LANSIA', 'password' => 'sapalansia123'],
-            ['slug' => 'kopi-panas', 'username' => 'admin_kopipanas', 'name' => 'Admin KOPI PANAS', 'password' => 'kopipanas123'],
-            ['slug' => 'hai-sinta-and-syifa-on-care', 'username' => 'admin_sintasyifa', 'name' => 'Admin SINTA AND SYIFA', 'password' => 'sintasyifa123'],
-            ['slug' => 'bintang-ke-sinjai', 'username' => 'admin_bintang', 'name' => 'Admin BINTANG KE SINJAI', 'password' => 'bintang123'],
         ];
 
         foreach ($innovationAccounts as $account) {

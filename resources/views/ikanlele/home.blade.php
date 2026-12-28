@@ -22,9 +22,9 @@
 
                 <form action="{{ route('ikanlele.catalog') }}" method="GET" class="flex flex-col sm:flex-row gap-3 max-w-2xl">
                     <label for="home-search" class="sr-only">Cari materi edukasi</label>
-                    <input id="home-search" type="text" name="q"
+                    <input id="home-search" type="search" name="q"
                            placeholder="Katarak, cuci tangan, gizi bayi"
-                           class="flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary">
+                           class="flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary">
                     <x-button variant="primary" type="submit" class="w-full sm:w-auto">
                         Cari Materi
                     </x-button>
@@ -68,7 +68,7 @@
                             </div>
                             <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-medium">
                                 <span class="text-primary tabular-nums">{{ $category->materials_count }} materi tersedia</span>
-                                <span class="text-slate-400">&rarr;</span>
+                                <span class="text-slate-400" aria-hidden="true">&rarr;</span>
                             </div>
                         </a>
                     @endforeach

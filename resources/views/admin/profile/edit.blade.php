@@ -14,7 +14,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-2">
-                    <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas</label>
+                    <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas <span aria-hidden="true" class="text-red-600">*</span></label>
                     <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required
                            aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
                            @error('name') aria-describedby="name-error" @enderror
@@ -28,7 +28,9 @@
                 <div class="space-y-2">
                     <label for="username" class="block text-sm font-semibold text-slate-800">Username</label>
                     <input id="username" type="text" value="{{ $user->username }}" disabled
+                           aria-describedby="username-help"
                            class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-500 cursor-not-allowed">
+                    <p id="username-help" class="text-xs text-slate-500">Username tidak dapat diubah.</p>
                 </div>
             </div>
 
@@ -42,9 +44,10 @@
                     <label for="current_password" class="block text-sm font-semibold text-slate-800">Password Saat Ini</label>
                     <div class="relative">
                         <input id="current_password" name="current_password" :type="showCurrent ? 'text' : 'password'"
+                               autocomplete="current-password"
                                aria-invalid="{{ $errors->has('current_password') ? 'true' : 'false' }}"
                                @error('current_password') aria-describedby="current-password-error" @enderror
-                               placeholder="********"
+                               placeholder="Masukkan password saat ini"
                                class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('current_password') ? 'border-red-500' : 'border-slate-300' }}">
                         <button type="button"
                                 @click="showCurrent = !showCurrent"
@@ -69,10 +72,11 @@
                         <label for="password" class="block text-sm font-semibold text-slate-800">Password Baru</label>
                         <div class="relative">
                             <input id="password" name="password" :type="showNew ? 'text' : 'password'"
+                                   autocomplete="new-password"
                                    minlength="8"
                                    aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
                                    @error('password') aria-describedby="password-error" @enderror
-                                   placeholder="********"
+                                   placeholder="Minimal 8 karakter"
                                    class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
                             <button type="button"
                                     @click="showNew = !showNew"
@@ -96,8 +100,9 @@
                         <label for="password_confirmation" class="block text-sm font-semibold text-slate-800">Konfirmasi Password Baru</label>
                         <div class="relative">
                             <input id="password_confirmation" name="password_confirmation" :type="showConfirm ? 'text' : 'password'"
+                                   autocomplete="new-password"
                                    minlength="8"
-                                   placeholder="********"
+                                   placeholder="Ulangi password baru"
                                    class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                             <button type="button"
                                     @click="showConfirm = !showConfirm"

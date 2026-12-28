@@ -9,7 +9,7 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
                 <h2 class="text-base font-semibold text-slate-900">QR Code Portal Utama IKAN LELE</h2>
-                <p class="text-xs text-slate-600">Tujuan: {{ route('ikanlele.qr', ['code' => 'portal']) }}</p>
+                <p class="text-xs text-slate-600 break-all">Tautan QR: {{ route('ikanlele.qr', ['code' => 'portal']) }} &rarr; membuka {{ route('ikanlele.home') }}</p>
             </div>
             <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                 <x-button variant="secondary" :href="route('admin.qr.portal', ['format' => 'preview'])" class="w-full sm:w-auto">Lihat QR</x-button>
@@ -22,7 +22,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <form action="{{ route('admin.categories.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
                 <label for="category-search" class="sr-only">Cari nama kategori atau kode QR</label>
-                <input id="category-search" type="text" name="q" value="{{ $search }}"
+                <input id="category-search" type="search" name="q" value="{{ $search }}"
                        placeholder="Cari nama kategori atau kode QR"
                        class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                 <div class="flex items-center gap-2">
@@ -55,7 +55,7 @@
                         <div class="flex items-start justify-between gap-2">
                             <div class="space-y-1 min-w-0">
                                 <h3 class="text-sm font-semibold text-slate-900">{{ $category->name }}</h3>
-                                <p class="text-xs text-slate-500">
+                                <p class="text-xs text-slate-500 tabular-nums">
                                     Kode QR: <span class="font-mono text-primary">{{ $category->qr_code }}</span> &middot; {{ $category->materials_count }} materi
                                 </p>
                             </div>
@@ -66,6 +66,7 @@
 
                         <div class="grid grid-cols-3 gap-2 pt-1">
                             <a href="{{ route('admin.categories.qr', ['category' => $category, 'format' => 'preview']) }}"
+                               @if (! $category->is_active) title="Kategori nonaktif: QR akan menghasilkan 404 saat dipindai" @endif
                                class="min-h-10 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
                                 Lihat QR
                             </a>
@@ -105,10 +106,10 @@
                         <tbody class="divide-y divide-slate-200">
                             @foreach ($categories as $category)
                                 <tr>
-                                    <td class="px-4 py-3 text-slate-500">{{ $category->sort_order }}</td>
+                                    <td class="px-4 py-3 text-slate-500 tabular-nums">{{ $category->sort_order }}</td>
                                     <td class="px-4 py-3 font-semibold text-slate-900">{{ $category->name }}</td>
                                     <td class="px-4 py-3 font-mono text-xs text-primary">{{ $category->qr_code }}</td>
-                                    <td class="px-4 py-3 text-slate-700">{{ $category->materials_count }}</td>
+                                    <td class="px-4 py-3 text-slate-700 tabular-nums">{{ $category->materials_count }}</td>
                                     <td class="px-4 py-3">
                                         <x-badge :variant="$category->is_active ? 'success' : 'neutral'">
                                             {{ $category->is_active ? 'Aktif' : 'Nonaktif' }}
@@ -117,6 +118,7 @@
                                     <td class="px-4 py-3">
                                         <div class="flex items-center justify-end gap-2 whitespace-nowrap">
                                             <a href="{{ route('admin.categories.qr', ['category' => $category, 'format' => 'preview']) }}"
+                                               @if (! $category->is_active) title="Kategori nonaktif: QR akan menghasilkan 404 saat dipindai" @endif
                                                class="min-h-10 inline-flex items-center px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                                                 Lihat QR
                                             </a>

@@ -1,10 +1,13 @@
+@php
+    $isEditingSelf = isset($user) && auth()->id() === $user->id;
+@endphp
+
 <div class="space-y-4" x-data="{
-    submitting: false,
-    role: '{{ old('role', $user->role ?? 'innovation_admin') }}'
+    role: {{ \Illuminate\Support\Js::from(old('role', $user->role ?? 'innovation_admin')) }}
 }">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-2">
-            <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas</label>
+            <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas <span aria-hidden="true" class="text-red-600">*</span></label>
             <input id="name" name="name" type="text" value="{{ old('name', $user->name ?? '') }}" required
                    aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
                    @error('name') aria-describedby="name-error" @enderror
@@ -16,7 +19,7 @@
         </div>
 
         <div class="space-y-2">
-            <label for="username" class="block text-sm font-semibold text-slate-800">Username</label>
+            <label for="username" class="block text-sm font-semibold text-slate-800">Username <span aria-hidden="true" class="text-red-600">*</span></label>
             <input id="username" name="username" type="text" value="{{ old('username', $user->username ?? '') }}" required
                    aria-invalid="{{ $errors->has('username') ? 'true' : 'false' }}"
                    @error('username') aria-describedby="username-error" @enderror
@@ -30,21 +33,29 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-2">
-            <label for="role" class="block text-sm font-semibold text-slate-800">Peran Akun</label>
-            <x-select id="role" name="role" x-model="role" required :has-error="$errors->has('role')"
-                      aria-invalid="{{ $errors->has('role') ? 'true' : 'false' }}"
-                      :aria-describedby="$errors->has('role') ? 'role-error' : null">
-                <option value="innovation_admin">Admin Inovasi</option>
-                <option value="super_admin">Super Admin</option>
-            </x-select>
+            <label for="role" class="block text-sm font-semibold text-slate-800">Peran Akun <span aria-hidden="true" class="text-red-600">*</span></label>
+            @if ($isEditingSelf)
+                <input type="hidden" name="role" value="{{ $user->role }}">
+                <x-select id="role" disabled :aria-describedby="$errors->has('role') ? 'role-help role-error' : 'role-help'">
+                    <option value="super_admin" selected>Super Admin</option>
+                </x-select>
+                <p id="role-help" class="text-xs text-slate-500">Peran akun yang sedang login tidak dapat diubah.</p>
+            @else
+                <x-select id="role" name="role" x-model="role" required :has-error="$errors->has('role')"
+                          aria-invalid="{{ $errors->has('role') ? 'true' : 'false' }}"
+                          :aria-describedby="$errors->has('role') ? 'role-error' : null">
+                    <option value="innovation_admin">Admin Inovasi</option>
+                    <option value="super_admin">Super Admin</option>
+                </x-select>
+            @endif
             @error('role')
                 <p id="role-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
         <div class="space-y-2" x-show="role === 'innovation_admin'" x-cloak>
-            <label for="innovation_id" class="block text-sm font-semibold text-slate-800">Inovasi yang Dikelola</label>
-            <x-select id="innovation_id" name="innovation_id" :has-error="$errors->has('innovation_id')"
+            <label for="innovation_id" class="block text-sm font-semibold text-slate-800">Inovasi yang Dikelola <span aria-hidden="true" class="text-red-600">*</span></label>
+            <x-select id="innovation_id" name="innovation_id" x-bind:required="role === 'innovation_admin'" :has-error="$errors->has('innovation_id')"
                       aria-invalid="{{ $errors->has('innovation_id') ? 'true' : 'false' }}"
                       :aria-describedby="$errors->has('innovation_id') ? 'innovation-id-error' : null">
                 <option value="">Pilih Inovasi</option>
@@ -62,11 +73,12 @@
 
     <div class="space-y-2" x-data="{ showPassword: false }">
         <label for="password" class="block text-sm font-semibold text-slate-800">
-            {{ isset($user) ? 'Password Baru' : 'Password' }}
+            {{ isset($user) ? 'Password Baru' : 'Password' }}@unless(isset($user)) <span aria-hidden="true" class="text-red-600">*</span>@endunless
         </label>
         <div class="relative">
             <input id="password" name="password" :type="showPassword ? 'text' : 'password'"
                    {{ isset($user) ? '' : 'required' }}
+                   autocomplete="new-password"
                    minlength="8"
                    aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
                    aria-describedby="password-help{{ $errors->has('password') ? ' password-error' : '' }}"

@@ -68,11 +68,15 @@
 
                                 <div>
                                     @if ($innovation->is_external)
-                                        <x-button variant="primary" :href="$innovation->resolved_url" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto">
+                                        <x-button variant="primary" :href="$innovation->resolved_url" target="_blank" rel="noopener noreferrer"
+                                                  :aria-label="'Buka inovasi ' . $innovation->title . ' (tab baru)'"
+                                                  class="w-full sm:w-auto">
                                             Buka Inovasi
                                         </x-button>
                                     @else
-                                        <x-button variant="primary" :href="$innovation->resolved_url" class="w-full sm:w-auto">
+                                        <x-button variant="primary" :href="$innovation->resolved_url"
+                                                  :aria-label="'Buka inovasi ' . $innovation->title"
+                                                  class="w-full sm:w-auto">
                                             Buka Inovasi
                                         </x-button>
                                     @endif

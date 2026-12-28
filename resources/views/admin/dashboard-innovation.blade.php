@@ -25,7 +25,7 @@
             @endif
 
             <div class="text-xs text-slate-500">
-                Tautan tujuan: <span class="font-mono text-primary">{{ $innovation->target_url }}</span>
+                Tautan tujuan: <span class="font-mono text-primary break-all">{{ $innovation->target_url }}</span>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3 pt-2">

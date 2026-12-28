@@ -38,11 +38,15 @@ class ProfileController extends Controller
             'name' => $validated['name'],
         ];
 
-        if (! empty($validated['password'])) {
+        $passwordChanged = ! empty($validated['password']);
+        if ($passwordChanged) {
             $payload['password'] = Hash::make($validated['password']);
         }
 
         $user->update($payload);
+        if ($passwordChanged) {
+            $request->session()->regenerate();
+        }
         ActivityLog::record('updated', 'Profil', 'Memperbarui profil akun sendiri');
 
         return redirect()

@@ -8,7 +8,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <form action="{{ route('admin.users.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
                 <label for="user-search" class="sr-only">Cari nama atau username</label>
-                <input id="user-search" type="text" name="q" value="{{ $search }}"
+                <input id="user-search" type="search" name="q" value="{{ $search }}"
                        placeholder="Cari nama atau username"
                        class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                 <div class="flex items-center gap-2">

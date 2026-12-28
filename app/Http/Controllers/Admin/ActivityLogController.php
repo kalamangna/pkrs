@@ -16,8 +16,10 @@ class ActivityLogController extends Controller
 
         $logs = ActivityLog::query()
             ->when($search !== '', function ($q) use ($search) {
-                $q->where('actor_name', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
+                $q->where(function ($sub) use ($search) {
+                    $sub->where('actor_name', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
+                });
             })
             ->when($targetType !== '', fn ($q) => $q->where('target_type', $targetType))
             ->latest('id')

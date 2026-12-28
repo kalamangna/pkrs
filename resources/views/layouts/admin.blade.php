@@ -20,6 +20,10 @@
     <style>[x-cloak] { display: none !important; }</style>
 </head>
 <body x-data="{ sidebarOpen: false }" class="min-h-screen min-h-dvh bg-slate-50 text-slate-900 font-sans antialiased">
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-primary focus:text-white focus:text-sm focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white">
+        Lewati ke konten utama
+    </a>
 
     <div class="min-h-screen min-h-dvh flex">
         <!-- Mobile Drawer Backdrop -->
@@ -138,11 +142,14 @@
                         <span>&rarr;</span>
                     </a>
                 @endif
-                <form action="{{ route('logout') }}" method="POST">
+                <form action="{{ route('logout') }}" method="POST" x-data="{ submitting: false }" @submit="submitting = true">
                     @csrf
                     <button type="submit"
-                            class="w-full min-h-11 px-3 py-2 rounded-xl text-sm font-medium text-left text-red-700 hover:bg-red-50 transition-colors cursor-pointer">
-                        Logout
+                            x-bind:disabled="submitting"
+                            x-bind:aria-busy="submitting.toString()"
+                            class="w-full min-h-11 px-3 py-2 rounded-xl text-sm font-medium text-left text-red-700 hover:bg-red-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
+                        <span x-show="!submitting">Logout</span>
+                        <span x-show="submitting" x-cloak>Keluar...</span>
                     </button>
                 </form>
             </div>
@@ -175,7 +182,7 @@
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+            <main id="main-content" tabindex="-1" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 focus:outline-none">
                 @if (session('success'))
                     <x-alert variant="success" :message="session('success')" />
                 @endif

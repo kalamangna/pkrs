@@ -2,6 +2,26 @@
 
 Catatan perubahan versi proyek dalam format Keep a Changelog.
 
+## [1.1.7] - 2026-12-28
+### Ditambahkan
+- Memasang widget aksesibilitas `a11y-sinjaikab` di layout publik (`layouts/app.blade.php`) yang dipin ke commit `34e27e2fa7a8aee93c9bafe207ffcd534f8af24b` dengan SRI `sha384`, `crossorigin="anonymous"`, posisi `bottom-left`, warna `#065f46`, dan bahasa `id`.
+- Menambah skip-link `"Lewati ke konten utama"` menuju `#main-content` pada layout publik dan admin.
+- Menambah dokumentasi sistem desain `DESIGN.md` dan sidecar `.impeccable/design.json` yang menangkap token `@theme`, tipografi, bentuk, komponen, dan aturan elevasi.
+
+### Diperbaiki
+- Memperbaiki scope Alpine `submitting` yang mati pada `<form>` create/edit di `materials`, `innovations`, `categories`, dan `users`, serta menambah pencegahan klik ganda pada `confirm-modal`, tombol `toggle-status`, dan `logout`.
+- Mencegah injeksi JS pada `x-data` lewat `old('type')` di `materials/_form` dan `old('role')` di `users/_form` menggunakan `Js::from`.
+- Memetakan error lampiran `items.*` secara inline per baris dan kolom (`_uid`, `aria-invalid`, `aria-describedby`, `role="alert"`), memindahkan fokus ke `Tambah Lampiran` saat baris dihapus, serta memperbaiki checkbox `is_active`/`is_external` yang tercentang ulang saat validasi gagal lewat hidden input `0`.
+- Menjaga slug `ikan-lele` agar kunci `target_url` tidak lepas saat judul diubah admin inovasi, dan mengganti deteksi host `str_contains` di `MaterialItem` dengan `hasHost()` berbasis `parse_url`.
+- Menormalisasi `qr_code` ke huruf kecil sebelum validasi `unique` di `CategoryController`, menambah `session()->regenerate()` setelah ganti password di `ProfileController`, menangani tanggal invalid di `ReportController`, dan mengelompokkan `orWhere` di `ActivityLogController`.
+- Memperbaiki label aksesibel `<select>` filter materi admin dan kategori publik, `aria-describedby` pada `confirm-modal`, `autocomplete` password, `placeholder-slate-500` beranda IKAN LELE, dan `aria-label` unik pada tombol `Buka Inovasi`.
+
+### Diubah
+- Memperbarui pratinjau QR Code (`QrCodeController` dan `admin/qr/preview.blade.php`) dengan peringatan kategori nonaktif (`404`), teks tautan tujuan akhir, dan tombol salin tautan QR tanpa menambah statistik `qr_scan`.
+- Menyelaraskan `type="search"`, tombol `Reset` kondisional, `tabular-nums` pada angka/tanggal/IP/urutan, `break-all` pada URL dasbor inovasi, serta tanda wajib `*` dan `focus-visible:ring-2` input berkas.
+- Menyesuaikan `Content-Security-Policy-Report-Only` pada `SecurityHeaders` untuk `https://cdn.jsdelivr.net` (`script-src`, `font-src`) dan `https://sinjaikab.go.id` (`connect-src`).
+- Memperkecil `public/images/logo.png` dari `512×512` (`109 KB`) menjadi `256×256` (`44 KB`, `optipng -o7`), menghapus 3 inovasi dan 3 akun terkait dari `InnovationSeeder` dan `AdminUserSeeder`, menghapus referensi mati `images/ikanlele.png`, serta merapikan prosa `CHANGELOG.md` versi `1.0.0–1.1.0`.
+
 ## [1.1.6] - 2026-12-28
 ### Ditambahkan
 - Menambah focus trap, fokus awal ke tombol `Batal`, `aria-labelledby`, dan restore focus pada `resources/views/components/confirm-modal.blade.php`.
@@ -48,39 +68,39 @@ Catatan perubahan versi proyek dalam format Keep a Changelog.
 
 ## [1.1.0] - 2026-12-16
 ### Ditambahkan
-- Fitur: Halaman **Profil Akun** (`/admin/profile`) bagi Super Admin dan Admin Inovasi untuk memperbarui nama petugas serta mengganti kata sandi sendiri dengan verifikasi password saat ini.
-- Fitur: Modul **Log Aktivitas** (`/admin/activity-logs`) khusus Super Admin beserta tabel `activity_logs` yang mencatat penambahan, pembaruan, perubahan status, dan penghapusan data oleh seluruh admin.
+- Menambah halaman **Profil Akun** (`/admin/profile`) bagi Super Admin dan Admin Inovasi untuk memperbarui nama petugas serta mengganti kata sandi sendiri dengan verifikasi password saat ini.
+- Menambah modul **Log Aktivitas** (`/admin/activity-logs`) khusus Super Admin beserta tabel `activity_logs` yang mencatat penambahan, pembaruan, perubahan status, dan penghapusan data oleh admin.
 
 ### Diubah
-- Perbaikan: Menambahkan `sticky top-0 z-20` dan `min-w-0` pada topbar panel admin agar tombol menu dan judul halaman tetap rapi di ponsel dan tablet.
+- Menambah `sticky top-0 z-20` dan `min-w-0` pada topbar panel admin agar tombol menu dan judul halaman rapi di ponsel dan tablet.
 
 ## [1.0.5] - 2026-12-16
 ### Keamanan
-- Keamanan: Penambahan middleware `SecurityHeaders` (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS), pembatasan skema `url:http,https` pada tautan eksternal/media sosial, penolakan URL *protocol-relative* pada inovasi, pembatasan scope `existing_id` lampiran materi, dan panjang minimal kata sandi 8 karakter.
+- Menambah middleware `SecurityHeaders` (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS), membatasi skema `url:http,https` pada tautan eksternal/media sosial, menolak URL *protocol-relative* pada inovasi, membatasi scope `existing_id` lampiran materi, dan menetapkan panjang minimal kata sandi 8 karakter.
 
 ### Diubah
-- Diubah: Perapian footer mobile (statistik kunjungan, tombol login ringkas, `min-h-dvh`), penyederhanaan halaman login beserta meta tag, penyelarasan judul/meta publik, perapian kartu inovasi, hero/kartu IKAN LELE, katalog, detail materi, serta penyesuaian aset `public/images/` (`logo.png`, `ikanlele.png`, `meta.png`).
+- Merapikan footer mobile (statistik kunjungan, tombol login ringkas, `min-h-dvh`), menyederhanakan halaman login beserta meta tag, menyelaraskan judul/meta publik, merapikan kartu inovasi, hero/kartu IKAN LELE, katalog, detail materi, serta menyesuaikan aset `public/images/` (`logo.png`, `ikanlele.png`, `meta.png`).
 
 ## [1.0.4] - 2026-12-16
 ### Ditambahkan
-- Fitur: Tombol hamburger navigasi pada header publik untuk tampilan ponsel agar header tetap satu baris ringkas.
+- Menambah tombol hamburger navigasi pada header publik untuk layar ponsel agar header tetap satu baris.
 
 ## [1.0.3] - 2026-12-16
 ### Diubah
-- Perbaikan: Penyesuaian `og:image` dan `twitter:image` ke `meta.png` serta pemadatan `meta_description` pada halaman publik.
+- Menyesuaikan `og:image` dan `twitter:image` ke `meta.png` serta memadatkan `meta_description` pada halaman publik.
 
 ## [1.0.2] - 2026-12-16
 ### Diubah
-- Konfigurasi: Menyertakan aset terkompilasi `public/build` ke dalam repositori Git untuk deployment produksi.
+- Menyertakan aset terkompilasi `public/build` ke repositori Git untuk deployment produksi.
 
 ## [1.0.1] - 2026-12-16
 ### Diubah
-- Dokumentasi: Penghapusan kredensial awal admin serta penyesuaian judul dan deskripsi umum Portal PKRS UPT RSUD Sinjai pada `README.md`.
+- Menghapus kredensial awal admin serta menyesuaikan judul dan deskripsi umum Portal PKRS UPT RSUD Sinjai pada `README.md`.
 
 ## [1.0.0] - 2026-12-16
 ### Ditambahkan
-- Fitur: Halaman depan Portal PKRS UPT RSUD Sinjai pada rute utama dengan daftar inovasi RSUD Sinjai serta modul IKAN LELE pada awalan rute `/ikanlele`.
-- Fitur: Katalog publik materi edukasi dengan pencarian, filter kategori, filter tipe leaflet atau video, rasio video adaptif potret 9:16 dan lanskap 16:9, jumlah dibaca per materi, serta halaman pembaca detail multi-lampiran.
-- Fitur: Rute pendek QR Code `/ikanlele/q/{kode}` untuk portal utama dan tiap kategori beserta pencatatan kunjungan scan QR otomatis.
-- Fitur: Panel admin terautentikasi berbasis peran Super Admin dan Admin Inovasi di `/admin` mencakup dasbor statistik, manajemen inovasi, manajemen kategori dan unduh QR Code PNG serta SVG, manajemen materi dengan unggah berkas lokal atau tautan eksternal, manajemen pengguna, pengaturan portal, serta laporan resmi PKRS STARKES dengan pratinjau PDF berlogo Pemerintah Kabupaten Sinjai.
-- Fitur: Seeder awal berisi 5 inovasi aktif, 26 kategori edukasi kesehatan, 140 materi dengan 142 lampiran, pengaturan instansi, dan akun admin PKRS.
+- Membangun halaman depan Portal PKRS UPT RSUD Sinjai pada rute utama dengan daftar inovasi RSUD Sinjai serta modul IKAN LELE pada awalan rute `/ikanlele`.
+- Menyediakan katalog publik materi edukasi dengan pencarian, filter kategori, filter tipe leaflet atau video, rasio video adaptif potret 9:16 dan lanskap 16:9, jumlah dibaca per materi, serta pembaca detail multi-lampiran.
+- Menambah rute pendek QR Code `/ikanlele/q/{kode}` untuk portal utama dan tiap kategori beserta pencatatan kunjungan scan QR otomatis.
+- Membangun panel admin berbasis peran Super Admin dan Admin Inovasi di `/admin` mencakup dasbor statistik, manajemen inovasi, manajemen kategori dan unduh QR Code PNG serta SVG, manajemen materi (unggah lokal atau tautan eksternal), manajemen pengguna, pengaturan portal, serta laporan PKRS STARKES berpratinjau PDF.
+- Menyertakan seeder awal berisi 5 inovasi aktif, 26 kategori edukasi kesehatan, 140 materi dengan 142 lampiran, pengaturan instansi, dan akun admin PKRS.

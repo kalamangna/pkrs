@@ -52,9 +52,14 @@ class QrCodeController extends Controller
 
         $svgInline = $this->qrCode->generateSvg($targetUrl);
 
+        $destinationUrl = $category
+            ? route('ikanlele.category', $category->slug)
+            : route('ikanlele.home');
+
         return view('admin.qr.preview', [
             'title' => $title,
             'targetUrl' => $targetUrl,
+            'destinationUrl' => $destinationUrl,
             'svgInline' => $svgInline,
             'category' => $category,
             'downloadPngUrl' => $category

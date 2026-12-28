@@ -1,6 +1,6 @@
-<div class="space-y-4" x-data="{ submitting: false }">
+<div class="space-y-4">
     <div class="space-y-2">
-        <label for="name" class="block text-sm font-semibold text-slate-800">Nama Kategori</label>
+        <label for="name" class="block text-sm font-semibold text-slate-800">Nama Kategori <span aria-hidden="true" class="text-red-600">*</span></label>
         <input id="name" name="name" type="text" value="{{ old('name', $category->name ?? '') }}" required
                aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
                @error('name') aria-describedby="name-error" @enderror
@@ -12,7 +12,7 @@
     </div>
 
     <div class="space-y-2">
-        <label for="qr_code" class="block text-sm font-semibold text-slate-800">Kode Pendek QR</label>
+        <label for="qr_code" class="block text-sm font-semibold text-slate-800">Kode Pendek QR <span aria-hidden="true" class="text-red-600">*</span></label>
         <input id="qr_code" name="qr_code" type="text" value="{{ old('qr_code', $category->qr_code ?? '') }}" required
                aria-invalid="{{ $errors->has('qr_code') ? 'true' : 'false' }}"
                aria-describedby="qr-code-help{{ $errors->has('qr_code') ? ' qr-code-error' : '' }}"
@@ -40,14 +40,19 @@
         <div class="space-y-2">
             <label for="sort_order" class="block text-sm font-semibold text-slate-800">Urutan Tampil</label>
             <input id="sort_order" name="sort_order" type="number" min="0"
-                   aria-describedby="sort-order-help"
+                   aria-invalid="{{ $errors->has('sort_order') ? 'true' : 'false' }}"
+                   aria-describedby="sort-order-help{{ $errors->has('sort_order') ? ' sort-order-error' : '' }}"
                    value="{{ old('sort_order', $category->sort_order ?? 0) }}"
-                   class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                   class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('sort_order') ? 'border-red-500' : 'border-slate-300' }}">
             <p id="sort-order-help" class="text-xs text-slate-500">Angka lebih kecil tampil lebih awal.</p>
+            @error('sort_order')
+                <p id="sort-order-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="flex items-end pb-2">
-            <label class="flex items-center gap-2 text-sm font-semibold text-slate-800 cursor-pointer">
+        <div class="flex items-end pb-1">
+            <label class="inline-flex items-center gap-2 min-h-10 text-sm font-semibold text-slate-800 cursor-pointer">
+                <input type="hidden" name="is_active" value="0">
                 <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $category->is_active ?? true))
                        class="rounded border-slate-300 text-primary focus:ring-primary">
                 <span>Aktifkan kategori ini</span>

@@ -47,22 +47,30 @@ class ReportController extends Controller
 
     protected function resolvePeriod(Request $request): array
     {
-        $startInput = $request->string('start_date')->toString();
-        $endInput = $request->string('end_date')->toString();
+        $startInput = trim($request->string('start_date')->toString());
+        $endInput = trim($request->string('end_date')->toString());
 
-        $startDate = $startInput !== ''
-            ? Carbon::parse($startInput)->startOfDay()
-            : now()->startOfMonth()->startOfDay();
-
-        $endDate = $endInput !== ''
-            ? Carbon::parse($endInput)->endOfDay()
-            : now()->endOfDay();
+        $startDate = $this->parseDateOrDefault($startInput, now()->startOfMonth())->startOfDay();
+        $endDate = $this->parseDateOrDefault($endInput, now())->endOfDay();
 
         if ($endDate->lt($startDate)) {
             $endDate = $startDate->copy()->endOfDay();
         }
 
         return [$startDate, $endDate];
+    }
+
+    protected function parseDateOrDefault(string $input, Carbon $fallback): Carbon
+    {
+        if ($input === '') {
+            return $fallback->copy();
+        }
+
+        try {
+            return Carbon::parse($input);
+        } catch (\Throwable) {
+            return $fallback->copy();
+        }
     }
 
     protected function buildReportData(Carbon $startDate, Carbon $endDate): array
