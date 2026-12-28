@@ -29,14 +29,14 @@
             <form action="{{ route('login.attempt') }}" method="POST"
                   x-data="{ submitting: false }"
                   @submit="submitting = true"
+                  @pageshow.window="submitting = false"
                   class="space-y-4">
                 @csrf
 
                 <div class="space-y-2">
                     <label for="username" class="block text-sm font-medium text-slate-800">Username</label>
                     <input id="username" name="username" type="text" value="{{ old('username') }}" required autofocus autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"
-                           aria-invalid="{{ $errors->has('username') ? 'true' : 'false' }}"
-                           @error('username') aria-describedby="username-error" @enderror
+                           @error('username') aria-invalid="true" aria-describedby="username-error" @enderror
                            placeholder="Masukkan username"
                            class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('username') ? 'border-red-500' : 'border-slate-300' }}">
                     @error('username')
@@ -48,12 +48,12 @@
                     <label for="password" class="block text-sm font-medium text-slate-800">Password</label>
                     <div class="relative">
                         <input id="password" name="password" :type="showPassword ? 'text' : 'password'" required autocomplete="current-password" enterkeyhint="go"
-                               aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
-                               @error('password') aria-describedby="password-error" @enderror
+                               @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
                                placeholder="Masukkan password"
                                class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
                         <button type="button"
                                 @click="showPassword = !showPassword"
+                                :aria-pressed="showPassword.toString()"
                                 :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'"
                                 class="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary rounded-r-xl cursor-pointer">
                             <svg x-show="!showPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

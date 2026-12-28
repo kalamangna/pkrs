@@ -65,7 +65,8 @@ class MaterialItem extends Model
             return $this->normalizeDrivePreviewUrl($url);
         }
 
-        return $url;
+        // Blokir host di luar whitelist agar URL sembarang tidak dirender dalam iframe publik.
+        return self::isAllowedExternalUrl($url) ? $url : null;
     }
 
     public function isImage(): bool
@@ -139,6 +140,14 @@ class MaterialItem extends Model
         }
 
         return 'external';
+    }
+
+    /**
+     * Izinkan hanya tautan Google Drive dan YouTube untuk mencegah embed host sembarang.
+     */
+    public static function isAllowedExternalUrl(string $url): bool
+    {
+        return self::hasHost($url, ['drive.google.com', 'youtube.com', 'youtu.be', 'youtube-nocookie.com']);
     }
 
     /**

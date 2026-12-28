@@ -19,7 +19,12 @@ class CategoryController extends Controller
 
         $categories = Category::query()
             ->withCount('materials')
-            ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('qr_code', 'like', "%{$search}%"))
+            ->when($search !== '', function ($q) use ($search) {
+                $q->where(function ($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('qr_code', 'like', "%{$search}%");
+                });
+            })
             ->ordered()
             ->paginate(15)
             ->onEachSide(1)
@@ -35,24 +40,7 @@ class CategoryController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        // Normalisasi sebelum validasi agar pengecekan unique konsisten di DB case-sensitive.
-        $request->merge([
-            'qr_code' => Str::lower(trim((string) $request->input('qr_code'))),
-        ]);
-
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'qr_code' => ['required', 'string', 'max:60', 'alpha_dash', Rule::unique('categories', 'qr_code'), Rule::notIn(['portal'])],
-            'description' => ['nullable', 'string', 'max:500'],
-            'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
-            'is_active' => ['nullable', 'boolean'],
-        ], [
-            'name.required' => 'Nama kategori wajib diisi.',
-            'qr_code.required' => 'Kode QR wajib diisi.',
-            'qr_code.alpha_dash' => 'Kode QR hanya boleh berisi huruf, angka, tanda hubung, atau garis bawah.',
-            'qr_code.unique' => 'Kode QR sudah digunakan kategori lain. Gunakan kode yang berbeda.',
-            'qr_code.not_in' => 'Kode QR tidak boleh memakai kata portal.',
-        ]);
+        $validated = $this->validateCategory($request);
 
         $slug = $this->generateUniqueSlug($validated['name']);
 
@@ -79,23 +67,7 @@ class CategoryController extends Controller
 
     public function update(Request $request, Category $category): RedirectResponse
     {
-        $request->merge([
-            'qr_code' => Str::lower(trim((string) $request->input('qr_code'))),
-        ]);
-
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'qr_code' => ['required', 'string', 'max:60', 'alpha_dash', Rule::unique('categories', 'qr_code')->ignore($category->id), Rule::notIn(['portal'])],
-            'description' => ['nullable', 'string', 'max:500'],
-            'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
-            'is_active' => ['nullable', 'boolean'],
-        ], [
-            'name.required' => 'Nama kategori wajib diisi.',
-            'qr_code.required' => 'Kode QR wajib diisi.',
-            'qr_code.alpha_dash' => 'Kode QR hanya boleh berisi huruf, angka, tanda hubung, atau garis bawah.',
-            'qr_code.unique' => 'Kode QR sudah digunakan kategori lain. Gunakan kode yang berbeda.',
-            'qr_code.not_in' => 'Kode QR tidak boleh memakai kata portal.',
-        ]);
+        $validated = $this->validateCategory($request, $category);
 
         $slug = $category->name !== $validated['name']
             ? $this->generateUniqueSlug($validated['name'], $category->id)
@@ -130,6 +102,34 @@ class CategoryController extends Controller
         return redirect()
             ->route('admin.categories.index')
             ->with('success', 'Kategori edukasi berhasil dihapus.');
+    }
+
+    protected function validateCategory(Request $request, ?Category $category = null): array
+    {
+        // Normalisasi sebelum validasi agar pengecekan unique konsisten di DB case-sensitive.
+        $request->merge([
+            'qr_code' => Str::lower(trim((string) $request->input('qr_code'))),
+        ]);
+
+        return $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'qr_code' => ['required', 'string', 'max:60', 'alpha_dash:ascii', Rule::unique('categories', 'qr_code')->ignore($category?->id), Rule::notIn(['portal'])],
+            'description' => ['nullable', 'string', 'max:500'],
+            'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
+            'is_active' => ['nullable', 'boolean'],
+        ], [
+            'name.required' => 'Nama kategori wajib diisi.',
+            'name.max' => 'Nama kategori maksimal 120 karakter.',
+            'qr_code.required' => 'Kode QR wajib diisi.',
+            'qr_code.max' => 'Kode QR maksimal 60 karakter.',
+            'qr_code.alpha_dash' => 'Kode QR hanya boleh berisi huruf Latin, angka, tanda hubung, atau garis bawah.',
+            'qr_code.unique' => 'Kode QR sudah digunakan kategori lain. Gunakan kode yang berbeda.',
+            'qr_code.not_in' => 'Kode QR tidak boleh memakai kata portal.',
+            'description.max' => 'Deskripsi singkat maksimal 500 karakter.',
+            'sort_order.integer' => 'Urutan tampil harus berupa angka bulat.',
+            'sort_order.min' => 'Urutan tampil minimal 0.',
+            'sort_order.max' => 'Urutan tampil maksimal 9.999.',
+        ]);
     }
 
     protected function generateUniqueSlug(string $name, ?int $ignoreId = null): string

@@ -69,10 +69,10 @@ class AnalyticsService
         });
     }
 
-    public function getMetrics(?Carbon $startDate = null, ?Carbon $endDate = null): array
+    public function getMetrics(?Carbon $startDate = null, ?Carbon $endDate = null, bool $includeTrend = true): array
     {
-        $start = ($startDate ?? now()->subDays(13))->copy()->startOfDay();
-        $end = ($endDate ?? now())->copy()->endOfDay();
+        $start = ($startDate ?? now()->subDays(13))->copy();
+        $end = ($endDate ?? now())->copy();
 
         $visitsQuery = VisitLog::query()->whereBetween('visited_at', [$start, $end]);
         $clicksQuery = MaterialClick::query()->whereBetween('clicked_at', [$start, $end]);
@@ -88,41 +88,45 @@ class AnalyticsService
 
         $ctr = $totalVisits > 0 ? round(($periodClicks / $totalVisits) * 100, 1) : 0.0;
 
-        // Kelompokkan tren harian di PHP agar kompatibel penuh dengan SQLite maupun MySQL
-        $timezone = config('app.timezone', 'Asia/Makassar');
-        $visitsByDate = (clone $visitsQuery)
-            ->get(['visited_at'])
-            ->groupBy(fn ($row) => $row->visited_at->timezone($timezone)->format('Y-m-d'))
-            ->map->count();
-
-        $clicksByDate = (clone $clicksQuery)
-            ->get(['clicked_at'])
-            ->groupBy(fn ($row) => $row->clicked_at->timezone($timezone)->format('Y-m-d'))
-            ->map->count();
-
         $dailyLabels = [];
         $dailyVisits = [];
         $dailyClicks = [];
+        $topMaterials = collect();
+        $regions = collect();
 
-        foreach (CarbonPeriod::create($start->copy()->startOfDay(), $end->copy()->startOfDay()) as $date) {
-            $key = $date->format('Y-m-d');
-            $dailyLabels[] = $date->copy()->locale('id')->translatedFormat('d M');
-            $dailyVisits[] = (int) ($visitsByDate[$key] ?? 0);
-            $dailyClicks[] = (int) ($clicksByDate[$key] ?? 0);
+        if ($includeTrend) {
+            // Kelompokkan tren harian di PHP agar kompatibel penuh dengan SQLite maupun MySQL
+            $timezone = config('app.timezone', 'Asia/Makassar');
+            $visitsByDate = (clone $visitsQuery)
+                ->get(['visited_at'])
+                ->groupBy(fn ($row) => $row->visited_at->timezone($timezone)->format('Y-m-d'))
+                ->map->count();
+
+            $clicksByDate = (clone $clicksQuery)
+                ->get(['clicked_at'])
+                ->groupBy(fn ($row) => $row->clicked_at->timezone($timezone)->format('Y-m-d'))
+                ->map->count();
+
+            foreach (CarbonPeriod::create($start->copy()->startOfDay(), $end->copy()->startOfDay()) as $date) {
+                $key = $date->format('Y-m-d');
+                $dailyLabels[] = $date->copy()->locale('id')->translatedFormat('d M');
+                $dailyVisits[] = (int) ($visitsByDate[$key] ?? 0);
+                $dailyClicks[] = (int) ($clicksByDate[$key] ?? 0);
+            }
+
+            $topMaterials = Material::query()
+                ->with('category')
+                ->orderByDesc('clicks_count')
+                ->limit(8)
+                ->get();
+
+            $regions = (clone $visitsQuery)
+                ->select('region', DB::raw('COUNT(*) as total'))
+                ->groupBy('region')
+                ->orderByDesc('total')
+                ->limit(10)
+                ->get();
         }
-
-        $topMaterials = Material::query()
-            ->with('category')
-            ->orderByDesc('clicks_count')
-            ->limit(8)
-            ->get();
-
-        $regions = (clone $visitsQuery)
-            ->select('region', DB::raw('COUNT(*) as total'))
-            ->groupBy('region')
-            ->orderByDesc('total')
-            ->limit(10)
-            ->get();
 
         return [
             'total_visits' => $totalVisits,

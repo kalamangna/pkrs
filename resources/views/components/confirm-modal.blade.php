@@ -7,8 +7,8 @@
         submitting: false,
         lastTrigger: null,
         close() {
+            if (this.submitting) return;
             this.open = false;
-            this.submitting = false;
             this.$nextTick(() => this.lastTrigger?.focus());
         },
         trapFocus(event) {
@@ -49,7 +49,7 @@
         <p id="confirm-modal-message" class="text-sm text-slate-600 leading-relaxed" x-text="message"></p>
         <div class="flex items-center justify-end gap-3 pt-2">
             <x-button variant="secondary" type="button" x-ref="cancelBtn" @click="close()" x-bind:disabled="submitting">Batal</x-button>
-            <form :action="actionUrl" method="POST" @submit="submitting = true">
+            <form :action="actionUrl" method="POST" @submit="submitting = true" @pageshow.window="submitting = false">
                 @csrf
                 @method('DELETE')
                 <x-button variant="danger" type="submit" x-bind:disabled="submitting" x-bind:aria-busy="submitting.toString()"

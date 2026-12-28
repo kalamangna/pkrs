@@ -8,6 +8,8 @@ use App\Models\Material;
 use App\Models\User;
 use App\Models\VisitLog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PortalAndAdminTest extends TestCase
@@ -166,5 +168,97 @@ class PortalAndAdminTest extends TestCase
             ->get('/admin/reports/pdf')
             ->assertOk()
             ->assertHeader('Content-Type', 'application/pdf');
+    }
+
+    public function test_material_store_validates_external_hosts_and_uploads(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::query()->where('username', 'kalamangna')->firstOrFail();
+        $category = Category::query()->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post('/admin/materials', [
+                'category_id' => $category->id,
+                'title' => 'Uji Validasi Lampiran',
+                'type' => 'leaflet',
+                'items' => [
+                    ['input_mode' => 'external', 'external_url' => 'https://example.com/jahat'],
+                    ['input_mode' => 'upload'],
+                ],
+            ])
+            ->assertSessionHasErrors(['items.0.external_url', 'items.1.file']);
+
+        $this->actingAs($admin)
+            ->post('/admin/materials', [
+                'category_id' => $category->id,
+                'title' => 'Leaflet PDF Uji',
+                'type' => 'leaflet',
+                'is_active' => 1,
+                'items' => [
+                    [
+                        'label' => 'Halaman 1',
+                        'input_mode' => 'upload',
+                        'aspect_ratio' => 'portrait',
+                        'file' => UploadedFile::fake()->create('leaflet.pdf', 100, 'application/pdf'),
+                    ],
+                ],
+            ])
+            ->assertRedirect(route('admin.materials.index'));
+
+        $material = Material::query()->where('title', 'Leaflet PDF Uji')->with('items')->firstOrFail();
+        $this->assertSame('upload', $material->items->first()->source_type);
+        $this->assertSame('auto', $material->items->first()->aspect_ratio);
+        Storage::disk('public')->assertExists($material->items->first()->file_path);
+    }
+
+    public function test_other_admin_forms_enforce_strict_validation(): void
+    {
+        $admin = User::query()->where('username', 'kalamangna')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post('/admin/innovations', [
+                'title' => 'Inovasi Uji',
+                'target_url' => 'https://',
+            ])
+            ->assertSessionHasErrors('target_url');
+
+        $this->actingAs($admin)
+            ->post('/admin/categories', [
+                'name' => 'Kategori Uji',
+                'qr_code' => 'edukasi-é',
+            ])
+            ->assertSessionHasErrors('qr_code');
+
+        $this->actingAs($admin)
+            ->post('/admin/users', [
+                'name' => 'User Uji',
+                'username' => 'user_é',
+                'password' => 'rahasia123',
+                'role' => 'super_admin',
+            ])
+            ->assertSessionHasErrors('username');
+
+        $this->actingAs($admin)
+            ->put('/admin/profile', [
+                'name' => $admin->name,
+                'current_password' => 'password-lama',
+            ])
+            ->assertSessionHasErrors('password');
+    }
+
+    public function test_reports_handle_reversed_and_extreme_dates(): void
+    {
+        $admin = User::query()->where('username', 'kalamangna')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/admin/reports?start_date=2026-12-20&end_date=2026-12-10')
+            ->assertOk()
+            ->assertSee('Tanggal selesai lebih awal dari tanggal mulai');
+
+        $this->actingAs($admin)
+            ->get('/admin/reports?start_date=1900-01-01&end_date=2026-12-28')
+            ->assertOk()
+            ->assertSee('Total');
     }
 }

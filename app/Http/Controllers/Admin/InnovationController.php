@@ -140,12 +140,44 @@ class InnovationController extends Controller
             'title' => ['required', 'string', 'max:120'],
             'subtitle' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:500'],
-            'target_url' => ['required', 'string', 'max:500', 'regex:#^(https?://|/(?!/))#'],
+            'target_url' => [
+                'required',
+                'string',
+                'max:500',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    $url = (string) $value;
+                    if (preg_match('/\s/', $url)) {
+                        $fail('Tautan tujuan tidak boleh mengandung spasi atau baris baru.');
+
+                        return;
+                    }
+
+                    if (str_starts_with($url, '/')) {
+                        if (str_starts_with($url, '//')) {
+                            $fail('Tautan tujuan harus diawali /, http://, atau https://.');
+                        }
+
+                        return;
+                    }
+
+                    $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+                    $host = parse_url($url, PHP_URL_HOST);
+                    if (! filter_var($url, FILTER_VALIDATE_URL) || ! in_array($scheme, ['http', 'https'], true) || ! $host) {
+                        $fail('Tautan tujuan harus diawali /, http://, atau https:// dengan alamat valid.');
+                    }
+                },
+            ],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
         ], [
             'title.required' => 'Nama inovasi wajib diisi.',
+            'title.max' => 'Nama inovasi maksimal 120 karakter.',
+            'subtitle.max' => 'Subjudul singkat maksimal 160 karakter.',
+            'description.max' => 'Deskripsi singkat maksimal 500 karakter.',
             'target_url.required' => 'Tautan tujuan inovasi wajib diisi.',
-            'target_url.regex' => 'Tautan tujuan harus diawali /, http://, atau https://.',
+            'target_url.max' => 'Tautan tujuan maksimal 500 karakter.',
+            'sort_order.integer' => 'Urutan tampil harus berupa angka bulat.',
+            'sort_order.min' => 'Urutan tampil minimal 0.',
+            'sort_order.max' => 'Urutan tampil maksimal 9.999.',
         ]);
     }
 

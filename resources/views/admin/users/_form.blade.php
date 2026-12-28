@@ -9,8 +9,7 @@
         <div class="space-y-2">
             <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas <span aria-hidden="true" class="text-red-600">*</span></label>
             <input id="name" name="name" type="text" value="{{ old('name', $user->name ?? '') }}" required
-                   aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
-                   @error('name') aria-describedby="name-error" @enderror
+                   @error('name') aria-invalid="true" aria-describedby="name-error" @enderror
                    placeholder="Petugas Inovasi PKRS"
                    class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('name') ? 'border-red-500' : 'border-slate-300' }}">
             @error('name')
@@ -21,8 +20,8 @@
         <div class="space-y-2">
             <label for="username" class="block text-sm font-semibold text-slate-800">Username <span aria-hidden="true" class="text-red-600">*</span></label>
             <input id="username" name="username" type="text" value="{{ old('username', $user->username ?? '') }}" required
-                   aria-invalid="{{ $errors->has('username') ? 'true' : 'false' }}"
-                   @error('username') aria-describedby="username-error" @enderror
+                   autocapitalize="none" autocorrect="off" spellcheck="false"
+                   @error('username') aria-invalid="true" aria-describedby="username-error" @enderror
                    placeholder="Contoh: admin_sapa"
                    class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('username') ? 'border-red-500' : 'border-slate-300' }}">
             @error('username')
@@ -42,7 +41,7 @@
                 <p id="role-help" class="text-xs text-slate-500">Peran akun yang sedang login tidak dapat diubah.</p>
             @else
                 <x-select id="role" name="role" x-model="role" required :has-error="$errors->has('role')"
-                          aria-invalid="{{ $errors->has('role') ? 'true' : 'false' }}"
+                          :aria-invalid="$errors->has('role') ? 'true' : null"
                           :aria-describedby="$errors->has('role') ? 'role-error' : null">
                     <option value="innovation_admin">Admin Inovasi</option>
                     <option value="super_admin">Super Admin</option>
@@ -56,12 +55,12 @@
         <div class="space-y-2" x-show="role === 'innovation_admin'" x-cloak>
             <label for="innovation_id" class="block text-sm font-semibold text-slate-800">Inovasi yang Dikelola <span aria-hidden="true" class="text-red-600">*</span></label>
             <x-select id="innovation_id" name="innovation_id" x-bind:required="role === 'innovation_admin'" :has-error="$errors->has('innovation_id')"
-                      aria-invalid="{{ $errors->has('innovation_id') ? 'true' : 'false' }}"
+                      :aria-invalid="$errors->has('innovation_id') ? 'true' : null"
                       :aria-describedby="$errors->has('innovation_id') ? 'innovation-id-error' : null">
                 <option value="">Pilih Inovasi</option>
                 @foreach ($innovations as $innovation)
                     <option value="{{ $innovation->id }}" @selected((string) old('innovation_id', $user->innovation_id ?? '') === (string) $innovation->id)>
-                        {{ $innovation->title }}
+                        {{ $innovation->title }}{{ $innovation->is_active ? '' : ' (Nonaktif)' }}
                     </option>
                 @endforeach
             </x-select>
@@ -80,12 +79,13 @@
                    {{ isset($user) ? '' : 'required' }}
                    autocomplete="new-password"
                    minlength="8"
-                   aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
+                   @error('password') aria-invalid="true" @enderror
                    aria-describedby="password-help{{ $errors->has('password') ? ' password-error' : '' }}"
                    placeholder="Minimal 8 karakter"
                    class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
             <button type="button"
                     @click="showPassword = !showPassword"
+                    :aria-pressed="showPassword.toString()"
                     :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'"
                     class="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary rounded-r-xl cursor-pointer">
                 <svg x-show="!showPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

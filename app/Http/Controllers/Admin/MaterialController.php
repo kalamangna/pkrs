@@ -148,12 +148,27 @@ class MaterialController extends Controller
             'items.*.file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
         ], [
             'category_id.required' => 'Kategori edukasi wajib dipilih.',
+            'category_id.exists' => 'Kategori edukasi yang dipilih tidak ditemukan.',
             'title.required' => 'Judul materi wajib diisi.',
+            'title.max' => 'Judul materi maksimal 180 karakter.',
+            'type.required' => 'Tipe materi wajib dipilih.',
+            'type.in' => 'Tipe materi harus berupa Leaflet atau Video.',
+            'description.max' => 'Ringkasan materi maksimal 1.000 karakter.',
             'items.required' => 'Minimal harus ada satu lampiran materi.',
+            'items.array' => 'Format daftar lampiran tidak valid.',
+            'items.min' => 'Minimal harus ada satu lampiran materi.',
+            'items.*.label.max' => 'Judul lampiran maksimal 120 karakter.',
+            'items.*.input_mode.required' => 'Sumber lampiran wajib dipilih.',
+            'items.*.input_mode.in' => 'Sumber lampiran tidak valid.',
             'items.*.external_url.url' => 'Tautan eksternal harus berupa URL yang valid.',
+            'items.*.external_url.max' => 'Tautan eksternal maksimal 1.000 karakter.',
+            'items.*.aspect_ratio.in' => 'Pilihan rasio video tidak valid.',
+            'items.*.file.file' => 'Berkas lampiran tidak valid.',
             'items.*.file.mimes' => 'Format berkas tidak didukung. Gunakan PDF, JPG, atau PNG.',
             'items.*.file.max' => 'Berkas gagal diunggah. Ukuran maksimal 10 MB.',
         ]);
+
+        $itemErrors = [];
 
         foreach ($request->input('items', []) as $index => $row) {
             $mode = $row['input_mode'] ?? 'external';
@@ -166,16 +181,21 @@ class MaterialController extends Controller
                 ->exists();
 
             if ($mode === 'upload' && ! $hasFile && ! $hasExistingFile) {
-                throw ValidationException::withMessages([
-                    "items.{$index}.file" => 'Pilih berkas PDF atau gambar untuk diunggah.',
-                ]);
+                $itemErrors["items.{$index}.file"] = 'Pilih berkas PDF atau gambar untuk diunggah.';
             }
 
-            if ($mode === 'external' && empty(trim((string) ($row['external_url'] ?? '')))) {
-                throw ValidationException::withMessages([
-                    "items.{$index}.external_url" => 'Masukkan tautan Google Drive atau YouTube.',
-                ]);
+            if ($mode === 'external') {
+                $externalUrl = trim((string) ($row['external_url'] ?? ''));
+                if ($externalUrl === '') {
+                    $itemErrors["items.{$index}.external_url"] = 'Masukkan tautan Google Drive atau YouTube.';
+                } elseif (! MaterialItem::isAllowedExternalUrl($externalUrl)) {
+                    $itemErrors["items.{$index}.external_url"] = 'Tautan eksternal harus berasal dari Google Drive atau YouTube.';
+                }
             }
+        }
+
+        if (! empty($itemErrors)) {
+            throw ValidationException::withMessages($itemErrors);
         }
 
         return $validated;
@@ -214,13 +234,15 @@ class MaterialController extends Controller
                 }
             }
 
+            $aspectRatio = $sourceType === 'youtube' ? ($row['aspect_ratio'] ?? 'auto') : 'auto';
+
             if ($existing) {
                 $existing->update([
                     'label' => $label,
                     'source_type' => $sourceType,
                     'file_path' => $filePath,
                     'external_url' => $externalUrl,
-                    'aspect_ratio' => $row['aspect_ratio'] ?? 'auto',
+                    'aspect_ratio' => $aspectRatio,
                     'sort_order' => $index + 1,
                 ]);
                 $keptIds[] = $existing->id;
@@ -230,7 +252,7 @@ class MaterialController extends Controller
                     'source_type' => $sourceType,
                     'file_path' => $filePath,
                     'external_url' => $externalUrl,
-                    'aspect_ratio' => $row['aspect_ratio'] ?? 'auto',
+                    'aspect_ratio' => $aspectRatio,
                     'sort_order' => $index + 1,
                 ]);
                 $keptIds[] = $created->id;

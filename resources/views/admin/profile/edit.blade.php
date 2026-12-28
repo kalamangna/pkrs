@@ -8,6 +8,7 @@
         <form action="{{ route('admin.profile.update') }}" method="POST"
               x-data="{ submitting: false }"
               @submit="submitting = true"
+              @pageshow.window="submitting = false"
               class="space-y-5">
             @csrf
             @method('PUT')
@@ -16,8 +17,7 @@
                 <div class="space-y-2">
                     <label for="name" class="block text-sm font-semibold text-slate-800">Nama Petugas <span aria-hidden="true" class="text-red-600">*</span></label>
                     <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required
-                           aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
-                           @error('name') aria-describedby="name-error" @enderror
+                           @error('name') aria-invalid="true" aria-describedby="name-error" @enderror
                            placeholder="Petugas Inovasi PKRS"
                            class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('name') ? 'border-red-500' : 'border-slate-300' }}">
                     @error('name')
@@ -45,12 +45,12 @@
                     <div class="relative">
                         <input id="current_password" name="current_password" :type="showCurrent ? 'text' : 'password'"
                                autocomplete="current-password"
-                               aria-invalid="{{ $errors->has('current_password') ? 'true' : 'false' }}"
-                               @error('current_password') aria-describedby="current-password-error" @enderror
+                               @error('current_password') aria-invalid="true" aria-describedby="current-password-error" @enderror
                                placeholder="Masukkan password saat ini"
                                class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('current_password') ? 'border-red-500' : 'border-slate-300' }}">
                         <button type="button"
                                 @click="showCurrent = !showCurrent"
+                                :aria-pressed="showCurrent.toString()"
                                 :aria-label="showCurrent ? 'Sembunyikan password saat ini' : 'Tampilkan password saat ini'"
                                 class="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary rounded-r-xl cursor-pointer">
                             <svg x-show="!showCurrent" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -74,12 +74,13 @@
                             <input id="password" name="password" :type="showNew ? 'text' : 'password'"
                                    autocomplete="new-password"
                                    minlength="8"
-                                   aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
-                                   @error('password') aria-describedby="password-error" @enderror
+                                   @error('password') aria-invalid="true" @enderror
+                                   aria-describedby="password-help{{ $errors->has('password') ? ' password-error' : '' }}"
                                    placeholder="Minimal 8 karakter"
                                    class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }}">
                             <button type="button"
                                     @click="showNew = !showNew"
+                                    :aria-pressed="showNew.toString()"
                                     :aria-label="showNew ? 'Sembunyikan password baru' : 'Tampilkan password baru'"
                                     class="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary rounded-r-xl cursor-pointer">
                                 <svg x-show="!showNew" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -91,6 +92,7 @@
                                 </svg>
                             </button>
                         </div>
+                        <p id="password-help" class="text-xs text-slate-500">Minimal 8 karakter.</p>
                         @error('password')
                             <p id="password-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
                         @enderror
@@ -106,6 +108,7 @@
                                    class="w-full min-h-11 pl-4 pr-12 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                             <button type="button"
                                     @click="showConfirm = !showConfirm"
+                                    :aria-pressed="showConfirm.toString()"
                                     :aria-label="showConfirm ? 'Sembunyikan konfirmasi password' : 'Tampilkan konfirmasi password'"
                                     class="absolute inset-y-0 right-0 min-w-11 px-3 flex items-center justify-center text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary rounded-r-xl cursor-pointer">
                                 <svg x-show="!showConfirm" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

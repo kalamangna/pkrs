@@ -2,6 +2,19 @@
 
 Catatan perubahan versi proyek dalam format Keep a Changelog.
 
+## [1.1.9] - 2026-12-28
+### Diperbaiki
+- Menolak URL eksternal di luar Google Drive dan YouTube pada `MaterialController`, memblokir embed host sembarang di `MaterialItem::getEmbedUrlAttribute()`, serta menambah `referrerpolicy="strict-origin-when-cross-origin"` pada `iframe` pembaca materi.
+- Mengumpulkan seluruh error lampiran `items.*` sebelum melempar `ValidationException`, memetakan state error di `materials/_form.blade.php` dengan `_uid` agar `removeItem()` tidak menghapus error baris lain, dan mereset `aspect_ratio` ke `auto` untuk lampiran non-YouTube.
+- Memperketat validasi `target_url` inovasi terhadap spasi, baris baru, dan URL `http/https` tanpa host; mengganti `alpha_dash` ke `alpha_dash:ascii` untuk `qr_code` dan `username`; menambahkan `trim()` username; mengelompokkan `orWhere` pada pencarian kategori dan akun; mewajibkan password baru saat `current_password` terisi di profil; serta mencegah penutupan `confirm-modal` saat request hapus berjalan.
+- Memperbaiki jam cetak PDF STARKES ke zona `Asia/Makassar` (`WITA`) tanpa mengubah timestamp UTC lama, membatasi tahun filter laporan (`2020` hingga tahun depan), dan melewati loop tren harian pada `AnalyticsService::getMetrics(..., false)` agar laporan tidak timeout pada rentang panjang.
+- Menambahkan penanda `(Nonaktif)` pada kategori dan materi di laporan STARKES, baris Total pada Tabel B dan C, dukungan logo kustom dari `settings['logo_path']` pada pratinjau dan PDF, aturan paginasi tabel PDF A4 (`thead`/`tfoot`/`tr`), peringatan saat `end_date < start_date`, serta format ribuan Indonesia (`number_format`).
+
+### Diubah
+- Melengkapi pesan validasi Bahasa Indonesia pada `MaterialController`, `CategoryController` (menyatukan aturan ke `validateCategory()`), `InnovationController`, `UserController`, `ProfileController`, dan `SettingController`.
+- Menyempurnakan aksesibilitas dan UX form: `items-helper` terkait `aria-describedby`, penanda wajib `*` dan `aria-required` lampiran, tombol `Hapus Baris` berlabel unik `min-h-11`, pengingat pilih ulang berkas upload materi dan logo, `file:min-h-11 file:px-4`, helper `isYoutubeUrl()` berbasis `new URL()`, peringatan unggah video pada mode `upload`, `:aria-pressed` pada 5 tombol mata password, `autocapitalize="none"` pada `qr_code`/`username`/`target_url`, label `(Nonaktif)` pada dropdown kategori/inovasi, `aria-invalid` hanya saat error, `@pageshow.window="submitting = false"` di 13 form, serta `<caption class="sr-only">` dan `scope="col"` pada tabel laporan STARKES.
+- Menambahkan 3 pengujian validasi form materi, form admin lain, dan filter laporan ekstrem pada `tests/Feature/PortalAndAdminTest.php`.
+
 ## [1.1.8] - 2026-12-28
 ### Diubah
 - Menyesuaikan tata letak responsif dan safe-area pada 8 tahap halaman (`adapt`): notch header dan footer publik dengan ruang bawah widget `a11y-sinjaikab`, `width`/`height` anti-CLS pada logo dan SVG hero, strip geser horizontal `snap-x` multi-lampiran dan `max-h-[75dvh]` di pembaca materi, `autocapitalize="none"` serta `enterkeyhint` pada pencarian/login, `Escape` drawer sidebar admin, `min-w-0` grid filter katalog, kop laporan `flex-col sm:flex-row`, dan tombol kartu mobile admin seragam `min-h-11`.

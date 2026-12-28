@@ -21,8 +21,10 @@ class UserController extends Controller
         $users = User::query()
             ->with('innovation')
             ->when($search !== '', function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('username', 'like', "%{$search}%");
+                $q->where(function ($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('username', 'like', "%{$search}%");
+                });
             })
             ->orderBy('role')
             ->orderBy('name')
@@ -111,22 +113,31 @@ class UserController extends Controller
 
     protected function validateUser(Request $request, ?User $user = null): array
     {
+        $request->merge([
+            'username' => trim((string) $request->input('username')),
+        ]);
+
         $passwordRules = $user ? ['nullable', 'string', 'min:8'] : ['required', 'string', 'min:8'];
 
         return $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'username' => ['required', 'string', 'max:60', 'alpha_dash', Rule::unique('users', 'username')->ignore($user?->id)],
+            'username' => ['required', 'string', 'max:60', 'alpha_dash:ascii', Rule::unique('users', 'username')->ignore($user?->id)],
             'password' => $passwordRules,
             'role' => ['required', Rule::in(['super_admin', 'innovation_admin'])],
             'innovation_id' => ['nullable', 'required_if:role,innovation_admin', 'exists:innovations,id'],
         ], [
             'name.required' => 'Nama petugas wajib diisi.',
+            'name.max' => 'Nama petugas maksimal 120 karakter.',
             'username.required' => 'Username wajib diisi.',
-            'username.alpha_dash' => 'Username hanya boleh berisi huruf, angka, tanda hubung, atau garis bawah.',
+            'username.max' => 'Username maksimal 60 karakter.',
+            'username.alpha_dash' => 'Username hanya boleh berisi huruf Latin, angka, tanda hubung, atau garis bawah.',
             'username.unique' => 'Username sudah digunakan akun lain.',
             'password.required' => 'Password wajib diisi.',
             'password.min' => 'Password minimal 8 karakter.',
+            'role.required' => 'Peran akun wajib dipilih.',
+            'role.in' => 'Peran akun tidak valid.',
             'innovation_id.required_if' => 'Pilih inovasi yang dikelola untuk akun admin inovasi.',
+            'innovation_id.exists' => 'Inovasi yang dipilih tidak ditemukan.',
         ]);
     }
 }

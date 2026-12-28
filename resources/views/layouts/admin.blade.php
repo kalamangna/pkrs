@@ -148,7 +148,7 @@
                         <span aria-hidden="true" class="shrink-0">&rarr;</span>
                     </a>
                 @endif
-                <form action="{{ route('logout') }}" method="POST" x-data="{ submitting: false }" @submit="submitting = true">
+                <form action="{{ route('logout') }}" method="POST" x-data="{ submitting: false }" @submit="submitting = true" @pageshow.window="submitting = false">
                     @csrf
                     <button type="submit"
                             x-bind:disabled="submitting"

@@ -132,6 +132,7 @@
                              class="rounded-xl overflow-hidden border border-slate-200 bg-white">
                             <iframe :src="current.embed_url"
                                     :title="current.label"
+                                    referrerpolicy="strict-origin-when-cross-origin"
                                     class="w-full h-full border-0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                                     allowfullscreen></iframe>
