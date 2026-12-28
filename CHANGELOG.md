@@ -2,6 +2,12 @@
 
 Catatan perubahan versi proyek dalam format Keep a Changelog.
 
+## [1.1.8] - 2026-12-28
+### Diubah
+- Menyesuaikan tata letak responsif dan safe-area pada 8 tahap halaman (`adapt`): notch header dan footer publik dengan ruang bawah widget `a11y-sinjaikab`, `width`/`height` anti-CLS pada logo dan SVG hero, strip geser horizontal `snap-x` multi-lampiran dan `max-h-[75dvh]` di pembaca materi, `autocapitalize="none"` serta `enterkeyhint` pada pencarian/login, `Escape` drawer sidebar admin, `min-w-0` grid filter katalog, kop laporan `flex-col sm:flex-row`, dan tombol kartu mobile admin seragam `min-h-11`.
+- Memperjelas microcopy pada 8 tahap halaman (`clarify`): subjudul Portal PKRS, tombol `Login Petugas`, `kali ditonton` untuk video dan `kali dibaca` untuk leaflet, tombol dinamis `Buka Video`/`Buka Dokumen`, `Reset Filter`, `aria-live="polite"`, judul `Login Petugas PKRS`, label periode KPI 14 hari vs kumulatif di dasbor admin, langkah pemulihan akun inovasi kosong, `aria-label` `(tab baru)` dan tombol mobile materi, pesan halaman tidak ditemukan `(404)` QR Code, serta awalan `Contoh:` pada placeholder.
+- Menghapus adverbia `secara luas` dan `secara` pada `DESIGN.md`, `.impeccable/design.json`, dan `CHANGELOG.md`.
+
 ## [1.1.7] - 2026-12-28
 ### Ditambahkan
 - Memasang widget aksesibilitas `a11y-sinjaikab` di layout publik (`layouts/app.blade.php`) yang dipin ke commit `34e27e2fa7a8aee93c9bafe207ffcd534f8af24b` dengan SRI `sha384`, `crossorigin="anonymous"`, posisi `bottom-left`, warna `#065f46`, dan bahasa `id`.
@@ -11,7 +17,7 @@ Catatan perubahan versi proyek dalam format Keep a Changelog.
 ### Diperbaiki
 - Memperbaiki scope Alpine `submitting` yang mati pada `<form>` create/edit di `materials`, `innovations`, `categories`, dan `users`, serta menambah pencegahan klik ganda pada `confirm-modal`, tombol `toggle-status`, dan `logout`.
 - Mencegah injeksi JS pada `x-data` lewat `old('type')` di `materials/_form` dan `old('role')` di `users/_form` menggunakan `Js::from`.
-- Memetakan error lampiran `items.*` secara inline per baris dan kolom (`_uid`, `aria-invalid`, `aria-describedby`, `role="alert"`), memindahkan fokus ke `Tambah Lampiran` saat baris dihapus, serta memperbaiki checkbox `is_active`/`is_external` yang tercentang ulang saat validasi gagal lewat hidden input `0`.
+- Memetakan error lampiran `items.*` inline per baris dan kolom (`_uid`, `aria-invalid`, `aria-describedby`, `role="alert"`), memindahkan fokus ke `Tambah Lampiran` saat baris dihapus, serta memperbaiki checkbox `is_active`/`is_external` yang tercentang ulang saat validasi gagal lewat hidden input `0`.
 - Menjaga slug `ikan-lele` agar kunci `target_url` tidak lepas saat judul diubah admin inovasi, dan mengganti deteksi host `str_contains` di `MaterialItem` dengan `hasHost()` berbasis `parse_url`.
 - Menormalisasi `qr_code` ke huruf kecil sebelum validasi `unique` di `CategoryController`, menambah `session()->regenerate()` setelah ganti password di `ProfileController`, menangani tanggal invalid di `ReportController`, dan mengelompokkan `orWhere` di `ActivityLogController`.
 - Memperbaiki label aksesibel `<select>` filter materi admin dan kategori publik, `aria-describedby` pada `confirm-modal`, `autocomplete` password, `placeholder-slate-500` beranda IKAN LELE, dan `aria-label` unik pada tombol `Buka Inovasi`.

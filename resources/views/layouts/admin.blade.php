@@ -19,7 +19,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak] { display: none !important; }</style>
 </head>
-<body x-data="{ sidebarOpen: false }" class="min-h-screen min-h-dvh bg-slate-50 text-slate-900 font-sans antialiased">
+<body x-data="{ sidebarOpen: false }" @keydown.escape.window="if (sidebarOpen) sidebarOpen = false" class="min-h-screen min-h-dvh bg-slate-50 text-slate-900 font-sans antialiased">
     <a href="#main-content"
        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-primary focus:text-white focus:text-sm focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white">
         Lewati ke konten utama
@@ -39,10 +39,14 @@
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
                         @if ($logoPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($logoPath))
                             <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($logoPath) }}"
+                                 width="36"
+                                 height="36"
                                  alt="Logo {{ $institutionName }}"
                                  class="h-9 w-9 object-contain rounded-lg shrink-0">
                         @else
                             <img src="{{ asset('images/logo.png') }}"
+                                 width="36"
+                                 height="36"
                                  alt="Logo {{ $institutionName }}"
                                  class="h-9 w-9 object-contain shrink-0">
                         @endif
@@ -52,7 +56,7 @@
                         </div>
                     </a>
                     <button type="button" @click="sidebarOpen = false" aria-label="Tutup menu"
-                            class="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100">
+                            class="lg:hidden h-11 w-11 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                         </svg>
@@ -131,15 +135,17 @@
 
             <div class="shrink-0 p-4 border-t border-slate-200 space-y-1 bg-white">
                 <a href="{{ route('portal.index') }}" target="_blank" rel="noopener noreferrer"
-                   class="min-h-10 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between">
+                   aria-label="Buka Portal PKRS (tab baru)"
+                   class="min-h-11 sm:min-h-10 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between">
                     <span>Buka Portal PKRS</span>
-                    <span>&rarr;</span>
+                    <span aria-hidden="true">&rarr;</span>
                 </a>
                 @if (! auth()->user()->isSuperAdmin() && auth()->user()->innovation)
                     <a href="{{ auth()->user()->innovation->resolved_url }}" target="_blank" rel="noopener noreferrer"
-                       class="min-h-10 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between">
-                        <span>Buka {{ auth()->user()->innovation->title }}</span>
-                        <span>&rarr;</span>
+                       aria-label="Buka {{ auth()->user()->innovation->title }} (tab baru)"
+                       class="min-h-11 sm:min-h-10 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between">
+                        <span class="truncate">Buka {{ auth()->user()->innovation->title }}</span>
+                        <span aria-hidden="true" class="shrink-0">&rarr;</span>
                     </a>
                 @endif
                 <form action="{{ route('logout') }}" method="POST" x-data="{ submitting: false }" @submit="submitting = true">
@@ -149,7 +155,7 @@
                             x-bind:aria-busy="submitting.toString()"
                             class="w-full min-h-11 px-3 py-2 rounded-xl text-sm font-medium text-left text-red-700 hover:bg-red-50 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
                         <span x-show="!submitting">Logout</span>
-                        <span x-show="submitting" x-cloak>Keluar...</span>
+                        <span x-show="submitting" x-cloak>Logout...</span>
                     </button>
                 </form>
             </div>
@@ -157,12 +163,12 @@
 
         <!-- Main Area -->
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
+            <header class="min-h-16 pt-[env(safe-area-inset-top)] bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20 no-print">
                 <div class="flex items-center gap-3 min-w-0">
                     <button type="button" @click="sidebarOpen = true" aria-label="Buka menu"
                             aria-controls="admin-sidebar"
                             :aria-expanded="sidebarOpen.toString()"
-                            class="lg:hidden min-h-10 min-w-10 p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
+                            class="lg:hidden min-h-11 min-w-11 p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -182,7 +188,7 @@
                 </div>
             </header>
 
-            <main id="main-content" tabindex="-1" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 focus:outline-none">
+            <main id="main-content" tabindex="-1" class="flex-1 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 focus:outline-none">
                 @if (session('success'))
                     <x-alert variant="success" :message="session('success')" />
                 @endif

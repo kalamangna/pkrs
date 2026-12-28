@@ -16,7 +16,7 @@
         <input id="qr_code" name="qr_code" type="text" value="{{ old('qr_code', $category->qr_code ?? '') }}" required
                aria-invalid="{{ $errors->has('qr_code') ? 'true' : 'false' }}"
                aria-describedby="qr-code-help{{ $errors->has('qr_code') ? ' qr-code-error' : '' }}"
-               placeholder="mata"
+               placeholder="Contoh: mata"
                class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('qr_code') ? 'border-red-500' : 'border-slate-300' }}">
         <p id="qr-code-help" class="text-xs text-slate-500">Gunakan huruf kecil, angka, atau tanda hubung tanpa spasi.</p>
         @error('qr_code')

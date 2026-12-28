@@ -9,7 +9,7 @@
             <form action="{{ route('admin.materials.index') }}" method="GET"
                   class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-3 flex-1">
                 <label for="material-search" class="sr-only">Cari judul materi</label>
-                <input id="material-search" type="search" name="q" value="{{ $search }}"
+                <input id="material-search" type="search" name="q" value="{{ $search }}" enterkeyhint="search"
                        placeholder="Cari judul materi"
                        class="w-full lg:w-56 lg:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
 
@@ -88,21 +88,24 @@
 
                         <div class="grid grid-cols-3 gap-2 pt-1">
                             <a href="{{ route('ikanlele.show', $material->slug) }}" target="_blank" rel="noopener noreferrer"
-                               class="min-h-10 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
+                               aria-label="Lihat materi {{ $material->title }} (tab baru)"
+                               class="min-h-11 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
                                 Lihat
                             </a>
                             <a href="{{ route('admin.materials.edit', $material) }}"
-                               class="min-h-10 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
+                               aria-label="Ubah materi {{ $material->title }}"
+                               class="min-h-11 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
                                 Ubah
                             </a>
                             <button type="button"
+                                    aria-label="Hapus materi {{ $material->title }}"
                                     @click="$dispatch('open-confirm', {
                                         title: {{ \Illuminate\Support\Js::from('Hapus materi "' . $material->title . '"?') }},
                                         message: 'Seluruh lampiran dan riwayat akses materi akan dihapus permanen.',
                                         actionUrl: '{{ route('admin.materials.destroy', $material) }}',
                                         confirmLabel: 'Hapus Materi'
                                     })"
-                                    class="min-h-10 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50 cursor-pointer">
+                                    class="min-h-11 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50 cursor-pointer">
                                 Hapus
                             </button>
                         </div>
@@ -157,6 +160,7 @@
                                     <td class="px-4 py-3">
                                         <div class="flex items-center justify-end gap-2 whitespace-nowrap">
                                             <a href="{{ route('ikanlele.show', $material->slug) }}" target="_blank" rel="noopener noreferrer"
+                                               aria-label="Lihat materi {{ $material->title }} (tab baru)"
                                                class="min-h-10 inline-flex items-center px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                                                 Lihat Materi
                                             </a>

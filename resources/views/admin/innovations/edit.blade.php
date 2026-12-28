@@ -4,7 +4,7 @@
 @section('heading', 'Ubah Inovasi PKRS')
 
 @section('content')
-    <div class="bg-white border border-slate-200 rounded-2xl p-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
         <form action="{{ route('admin.innovations.update', $innovation) }}" method="POST"
               x-data="{ submitting: false }"
               @submit="submitting = true">

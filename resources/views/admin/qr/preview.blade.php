@@ -4,7 +4,7 @@
 @section('heading', 'Pratinjau QR Code')
 
 @section('content')
-    <div class="max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 text-center space-y-5"
+    <div class="max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 text-center space-y-5"
          x-data="{
              copied: false,
              copyUrl(url) {
@@ -16,7 +16,7 @@
          }">
         @if ($category && ! $category->is_active)
             <div class="text-left">
-                <x-alert variant="warning" message="Kategori ini sedang nonaktif. QR Code akan menampilkan halaman 404 saat dipindai sampai kategori diaktifkan kembali." />
+                <x-alert variant="warning" message="Kategori ini sedang nonaktif. Saat dipindai, QR Code membuka halaman tidak ditemukan (404) sampai kategori diaktifkan kembali." />
             </div>
         @endif
 
@@ -28,7 +28,7 @@
         </div>
 
         <div class="inline-block p-4 bg-white border border-slate-200 rounded-2xl">
-            <div class="w-56 h-56 mx-auto [&>svg]:w-full [&>svg]:h-full">
+            <div class="w-48 h-48 sm:w-56 sm:h-56 max-w-full mx-auto [&>svg]:w-full [&>svg]:h-full">
                 {!! $svgInline !!}
             </div>
         </div>

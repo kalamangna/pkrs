@@ -22,7 +22,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <form action="{{ route('admin.categories.index') }}" method="GET" class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1 sm:max-w-md">
                 <label for="category-search" class="sr-only">Cari nama kategori atau kode QR</label>
-                <input id="category-search" type="search" name="q" value="{{ $search }}"
+                <input id="category-search" type="search" name="q" value="{{ $search }}" enterkeyhint="search"
                        placeholder="Cari nama kategori atau kode QR"
                        class="w-full sm:flex-1 min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
                 <div class="flex items-center gap-2">
@@ -66,12 +66,12 @@
 
                         <div class="grid grid-cols-3 gap-2 pt-1">
                             <a href="{{ route('admin.categories.qr', ['category' => $category, 'format' => 'preview']) }}"
-                               @if (! $category->is_active) title="Kategori nonaktif: QR akan menghasilkan 404 saat dipindai" @endif
-                               class="min-h-10 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
+                               @if (! $category->is_active) title="Kategori nonaktif: QR membuka halaman tidak ditemukan (404)" @endif
+                               class="min-h-11 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
                                 Lihat QR
                             </a>
                             <a href="{{ route('admin.categories.edit', $category) }}"
-                               class="min-h-10 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
+                               class="min-h-11 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 text-center">
                                 Ubah
                             </a>
                             <button type="button"
@@ -81,7 +81,7 @@
                                         actionUrl: '{{ route('admin.categories.destroy', $category) }}',
                                         confirmLabel: 'Hapus Kategori'
                                     })"
-                                    class="min-h-10 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50 cursor-pointer">
+                                    class="min-h-11 inline-flex items-center justify-center px-2 py-2 rounded-xl border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-50 cursor-pointer">
                                 Hapus
                             </button>
                         </div>
@@ -118,7 +118,7 @@
                                     <td class="px-4 py-3">
                                         <div class="flex items-center justify-end gap-2 whitespace-nowrap">
                                             <a href="{{ route('admin.categories.qr', ['category' => $category, 'format' => 'preview']) }}"
-                                               @if (! $category->is_active) title="Kategori nonaktif: QR akan menghasilkan 404 saat dipindai" @endif
+                                               @if (! $category->is_active) title="Kategori nonaktif: QR membuka halaman tidak ditemukan (404)" @endif
                                                class="min-h-10 inline-flex items-center px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                                                 Lihat QR
                                             </a>

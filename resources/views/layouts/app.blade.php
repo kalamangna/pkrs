@@ -59,7 +59,7 @@
         Lewati ke konten utama
     </a>
 
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print"
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 pt-[env(safe-area-inset-top)] no-print"
             x-data="{ menuOpen: false }"
             @click.outside="menuOpen = false"
             @keydown.escape.window="menuOpen = false">
@@ -67,10 +67,14 @@
             <a href="{{ $isPortalPage ? route('portal.index') : route('ikanlele.home') }}" class="flex items-center gap-3 min-w-0">
                 @if ($logoPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($logoPath))
                     <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($logoPath) }}"
+                         width="40"
+                         height="40"
                          alt="Logo {{ $institutionName }}"
                          class="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-lg shrink-0">
                 @else
                     <img src="{{ asset('images/logo.png') }}"
+                         width="40"
+                         height="40"
                          alt="Logo {{ $institutionName }}"
                          class="h-9 w-9 sm:h-10 sm:w-10 object-contain shrink-0">
                 @endif
@@ -124,7 +128,7 @@
         <nav id="mobile-navigation"
              x-show="menuOpen"
              x-cloak
-             aria-label="Navigasi ponsel"
+             aria-label="Navigasi utama"
              class="sm:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
             @if ($isPortalPage)
                 <a href="{{ route('portal.index') }}"
@@ -152,7 +156,7 @@
         @yield('content')
     </main>
 
-    <footer class="bg-primary-dark text-slate-200 mt-8 sm:mt-12 pb-[env(safe-area-inset-bottom)] no-print">
+    <footer class="bg-primary-dark text-slate-200 mt-8 sm:mt-12 pb-[calc(4.5rem+env(safe-area-inset-bottom))] xl:pb-[env(safe-area-inset-bottom)] no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
                 <div class="space-y-1">
@@ -167,24 +171,28 @@
                     <div class="flex flex-wrap items-center gap-2 text-xs font-medium w-full md:w-auto">
                         @if (!empty($siteSettings['youtube_url']))
                             <a href="{{ $siteSettings['youtube_url'] }}" target="_blank" rel="noopener noreferrer"
+                               aria-label="YouTube {{ $institutionName }} (tab baru)"
                                class="min-h-10 inline-flex items-center px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
                                 YouTube
                             </a>
                         @endif
                         @if (!empty($siteSettings['instagram_url']))
                             <a href="{{ $siteSettings['instagram_url'] }}" target="_blank" rel="noopener noreferrer"
+                               aria-label="Instagram {{ $institutionName }} (tab baru)"
                                class="min-h-10 inline-flex items-center px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
                                 Instagram
                             </a>
                         @endif
                         @if (!empty($siteSettings['facebook_url']))
                             <a href="{{ $siteSettings['facebook_url'] }}" target="_blank" rel="noopener noreferrer"
+                               aria-label="Facebook {{ $institutionName }} (tab baru)"
                                class="min-h-10 inline-flex items-center px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
                                 Facebook
                             </a>
                         @endif
                         @if (!empty($siteSettings['tiktok_url']))
                             <a href="{{ $siteSettings['tiktok_url'] }}" target="_blank" rel="noopener noreferrer"
+                               aria-label="TikTok {{ $institutionName }} (tab baru)"
                                class="min-h-10 inline-flex items-center px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
                                 TikTok
                             </a>
@@ -202,13 +210,13 @@
 
                 @auth
                     <a href="{{ route('admin.dashboard') }}"
-                       class="min-h-10 inline-flex items-center px-3 py-2 rounded-lg text-xs font-semibold bg-accent text-primary-dark hover:bg-accent-dark hover:text-white transition-colors">
+                       class="min-h-11 sm:min-h-10 inline-flex items-center px-3 py-2 rounded-lg text-xs font-semibold bg-accent text-primary-dark hover:bg-accent-dark hover:text-white transition-colors">
                         Panel Admin
                     </a>
                 @else
                     <a href="{{ route('login') }}"
-                       class="min-h-10 inline-flex items-center px-3 py-2 rounded-lg text-xs font-medium border border-white/20 text-slate-200 hover:bg-white/10 hover:text-white transition-colors">
-                        Login
+                       class="min-h-11 sm:min-h-10 inline-flex items-center px-3 py-2 rounded-lg text-xs font-medium border border-white/20 text-slate-200 hover:bg-white/10 hover:text-white transition-colors">
+                        Login Petugas
                     </a>
                 @endauth
             </div>

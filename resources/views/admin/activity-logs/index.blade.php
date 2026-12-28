@@ -9,7 +9,7 @@
               class="bg-white border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="lg:col-span-2">
                 <label for="log-q" class="sr-only">Cari aktivitas</label>
-                <input id="log-q" type="search" name="q" value="{{ $search }}"
+                <input id="log-q" type="search" name="q" value="{{ $search }}" enterkeyhint="search"
                        placeholder="Nama petugas atau keterangan aktivitas"
                        class="w-full min-h-11 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
             </div>

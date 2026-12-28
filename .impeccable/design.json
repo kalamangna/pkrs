@@ -275,7 +275,7 @@
     "donts": [
       "Don't tambahkan drop shadow pada kartu biasa, panel filter, atau formulir.",
       "Don't gunakan placeholder-slate-400 di atas latar putih (kontras 2.6:1, di bawah AA).",
-      "Don't gunakan font-bold (700) secara luas; batasi bobot judul dan label di 500-600.",
+      "Don't gunakan font-bold (700); batasi bobot judul dan label di 500-600.",
       "Don't buat kombinasi warna status baru di luar varian success, danger, warning, info, dan neutral.",
       "Don't menanam tautan klikable ke endpoint /ikanlele/q/{code} di dalam halaman admin karena akan menggelembungkan statistik qr_scan.",
       "Don't gunakan x-data=\"{ submitting: false }\" di dalam <form> ketika @submit=\"submitting = true\" terpasang pada <form>."

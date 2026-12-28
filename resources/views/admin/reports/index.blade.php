@@ -29,16 +29,18 @@
             </form>
 
             <div class="w-full lg:w-auto">
-                <x-button variant="primary" :href="route('admin.reports.pdf', ['start_date' => $startDate->format('Y-m-d'), 'end_date' => $endDate->format('Y-m-d')])" target="_blank" rel="noopener noreferrer" class="w-full lg:w-auto">
+                <x-button variant="primary" :href="route('admin.reports.pdf', ['start_date' => $startDate->format('Y-m-d'), 'end_date' => $endDate->format('Y-m-d')])" target="_blank" rel="noopener noreferrer" aria-label="Lihat laporan PDF (tab baru)" class="w-full lg:w-auto">
                     Lihat PDF
                 </x-button>
             </div>
         </div>
 
         <!-- Pratinjau Laporan Resmi -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-6 print:border-0 print:rounded-none print:p-0">
-            <div class="border-b-2 border-slate-900 pb-4 flex items-center justify-center gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 space-y-6 print:border-0 print:rounded-none print:p-0">
+            <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
                 <img src="{{ asset('images/logo.png') }}"
+                     width="56"
+                     height="56"
                      alt="Logo Kabupaten Sinjai"
                      class="w-14 h-14 object-contain shrink-0">
                 <div class="text-center space-y-0.5">

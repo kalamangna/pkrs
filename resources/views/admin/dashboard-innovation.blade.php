@@ -5,9 +5,9 @@
 
 @section('content')
     @if (! $innovation)
-        <x-empty-state message="Akun Anda belum terhubung ke inovasi PKRS" />
+        <x-empty-state message="Akun Anda belum terhubung ke inovasi PKRS. Hubungi Super Admin untuk menetapkan inovasi." />
     @else
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
             <div class="space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
                     <x-badge :variant="$innovation->is_active ? 'success' : 'neutral'">
@@ -32,7 +32,9 @@
                 <x-button variant="primary" :href="route('admin.innovations.edit', $innovation)" class="w-full sm:w-auto">
                     Ubah Inovasi
                 </x-button>
-                <x-button variant="secondary" :href="$innovation->resolved_url" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto">
+                <x-button variant="secondary" :href="$innovation->resolved_url" target="_blank" rel="noopener noreferrer"
+                          :aria-label="'Buka ' . $innovation->title . ' (tab baru)'"
+                          class="w-full sm:w-auto">
                     Buka {{ $innovation->title }}
                 </x-button>
             </div>

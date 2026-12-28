@@ -35,7 +35,7 @@
     }">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <a href="{{ $backUrl }}"
-               class="min-h-10 inline-flex items-center text-sm font-semibold text-primary hover:underline">
+               class="min-h-11 sm:min-h-10 inline-flex items-center text-sm font-semibold text-primary hover:underline">
                 &larr; {{ $backLabel }}
             </a>
         </div>
@@ -54,11 +54,11 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                     </svg>
-                    <span class="tabular-nums">{{ number_format($material->clicks_count ?? 0, 0, ',', '.') }} kali dibaca</span>
+                    <span class="tabular-nums">{{ number_format($material->clicks_count ?? 0, 0, ',', '.') }} {{ $material->type === 'video' ? 'kali ditonton' : 'kali dibaca' }}</span>
                 </span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900">{{ $material->title }}</h1>
+            <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900 break-words">{{ $material->title }}</h1>
 
             @if ($material->description)
                 <p class="text-sm text-slate-600 leading-relaxed">{{ $material->description }}</p>
@@ -74,7 +74,7 @@
             <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                 <!-- Toolbar Pembaca -->
                 <div class="px-4 sm:px-6 py-3 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
-                    <div class="text-sm font-semibold text-slate-800">
+                    <div aria-live="polite" class="text-sm font-semibold text-slate-800 min-w-0 break-words">
                         <span x-text="current ? current.label : ''"></span>
                         <template x-if="items.length > 1">
                             <span class="text-slate-500 font-medium tabular-nums">
@@ -97,8 +97,9 @@
 
                         <template x-if="current && current.open_url">
                             <a :href="current.open_url" target="_blank" rel="noopener noreferrer"
-                               class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl text-sm font-semibold bg-primary text-white hover:bg-primary-dark transition-colors">
-                                Buka Dokumen
+                               :aria-label="(current.is_youtube ? 'Buka video ' : 'Buka dokumen ') + current.label + ' (tab baru)'"
+                               class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl text-sm font-semibold bg-primary text-white hover:bg-primary-dark transition-colors"
+                               x-text="current.is_youtube ? 'Buka Video' : 'Buka Dokumen'">
                             </a>
                         </template>
                     </div>
@@ -109,16 +110,17 @@
                     <template x-if="current && current.is_image">
                         <div class="flex justify-center">
                             <img :src="current.embed_url" :alt="current.label"
-                                 class="max-h-[75vh] w-auto rounded-xl border border-slate-200 bg-white">
+                                 class="max-h-[75dvh] w-auto rounded-xl border border-slate-200 bg-white">
                         </div>
                     </template>
 
                     <template x-if="current && !current.is_image && current.is_drive_folder">
-                        <div class="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-4">
+                        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 text-center space-y-4">
                             <p class="text-sm text-slate-700 font-medium">
                                 Lampiran ini berupa folder dokumen pada Google Drive
                             </p>
                             <a :href="current.open_url" target="_blank" rel="noopener noreferrer"
+                               aria-label="Buka folder dokumen di Google Drive (tab baru)"
                                class="inline-flex items-center justify-center min-h-11 px-5 py-2 rounded-xl text-sm font-semibold bg-primary text-white hover:bg-primary-dark transition-colors">
                                 Buka Folder Dokumen
                             </a>
@@ -139,12 +141,14 @@
 
                 <!-- Navigasi Cepat Multi-Lampiran -->
                 <template x-if="items.length > 1">
-                    <div class="px-4 sm:px-6 py-3 border-t border-slate-200 flex flex-wrap gap-2">
+                    <div role="group" aria-label="Pilih bagian lampiran"
+                         class="px-4 sm:px-6 py-3 border-t border-slate-200 flex overflow-x-auto sm:flex-wrap sm:overflow-visible gap-2 snap-x">
                         <template x-for="(item, idx) in items" :key="idx">
                             <button type="button"
                                     @click="activeIndex = idx"
+                                    :aria-pressed="(activeIndex === idx).toString()"
                                     :class="activeIndex === idx ? 'bg-primary text-white border-primary' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'"
-                                    class="min-h-10 px-4 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer"
+                                    class="shrink-0 snap-start whitespace-nowrap min-h-11 sm:min-h-10 px-4 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer"
                                     x-text="item.label">
                             </button>
                         </template>
@@ -156,7 +160,7 @@
         @if ($relatedMaterials->isNotEmpty())
             <section class="space-y-4 pt-4">
                 <h2 class="text-lg sm:text-xl font-semibold text-slate-900">Materi Terkait</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     @foreach ($relatedMaterials as $related)
                         <x-material-card :material="$related" />
                     @endforeach

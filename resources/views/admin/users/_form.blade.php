@@ -23,7 +23,7 @@
             <input id="username" name="username" type="text" value="{{ old('username', $user->username ?? '') }}" required
                    aria-invalid="{{ $errors->has('username') ? 'true' : 'false' }}"
                    @error('username') aria-describedby="username-error" @enderror
-                   placeholder="admin_sapa"
+                   placeholder="Contoh: admin_sapa"
                    class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('username') ? 'border-red-500' : 'border-slate-300' }}">
             @error('username')
                 <p id="username-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>

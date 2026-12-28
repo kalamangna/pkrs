@@ -5,7 +5,7 @@
                value="{{ old('title', $innovation->title ?? '') }}" required
                aria-invalid="{{ $errors->has('title') ? 'true' : 'false' }}"
                @error('title') aria-describedby="title-error" @enderror
-               placeholder="SAPA LANSIA"
+               placeholder="Contoh: SAPA LANSIA"
                class="w-full min-h-11 px-4 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-primary {{ $errors->has('title') ? 'border-red-500' : 'border-slate-300' }}">
         @error('title')
             <p id="title-error" role="alert" class="text-xs font-medium text-red-600">{{ $message }}</p>
