@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Login PKRS — UPT RSUD Sinjai</title>
-    <meta name="description" content="Halaman login pengelola Portal PKRS UPT RSUD Sinjai.">
+    <title>Login Petugas PKRS — UPT RSUD Sinjai</title>
+    <meta name="description" content="Halaman masuk pengelola Portal PKRS UPT RSUD Sinjai.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#065f46">
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">

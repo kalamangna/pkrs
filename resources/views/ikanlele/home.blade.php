@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'IKAN LELE — PKRS RSUD Sinjai')
-@section('meta_description', 'Leaflet dan video edukasi kesehatan UPT RSUD Sinjai.')
+@section('title', 'IKAN LELE — PKRS UPT RSUD Sinjai')
+@section('meta_description', 'Leaflet dan video edukasi pasien pada layanan Informasi Kesehatan Melalui Leaflet Elektronik (IKAN LELE) UPT RSUD Sinjai.')
 
 @section('content')
     <div class="space-y-8 sm:space-y-10">

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $material->title . ' — IKAN LELE RSUD Sinjai')
-@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($material->description ?: 'Materi edukasi ' . $material->title . ' UPT RSUD Sinjai.'), 155))
+@section('title', $material->title . ' — IKAN LELE UPT RSUD Sinjai')
+@section('meta_description', \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $material->description)) ?: ($material->type === 'video' ? 'Video' : 'Leaflet') . ' edukasi kesehatan ' . $material->title . ' untuk pasien dan keluarga dari UPT RSUD Sinjai.', 155))
 @section('og_type', 'article')
 
 @section('content')
@@ -67,7 +67,7 @@
 
         <!-- Pembaca Materi -->
         @if ($itemsPayload->isEmpty())
-            <x-empty-state message="Materi ini belum memiliki berkas atau tautan lampiran"
+            <x-empty-state message="Materi ini belum memiliki lampiran"
                            actionLabel="Lihat Semua Materi"
                            :actionHref="route('ikanlele.catalog')" />
         @else
@@ -78,7 +78,7 @@
                         <span x-text="current ? current.label : ''"></span>
                         <template x-if="items.length > 1">
                             <span class="text-slate-500 font-medium tabular-nums">
-                                &mdash; Bagian <span x-text="activeIndex + 1"></span> dari <span x-text="items.length"></span>
+                                &middot; Bagian <span x-text="activeIndex + 1"></span> dari <span x-text="items.length"></span>
                             </span>
                         </template>
                     </div>
@@ -117,7 +117,7 @@
                     <template x-if="current && !current.is_image && current.is_drive_folder">
                         <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 text-center space-y-4">
                             <p class="text-sm text-slate-700 font-medium">
-                                Lampiran ini berupa folder dokumen pada Google Drive
+                                Lampiran berupa folder Google Drive
                             </p>
                             <a :href="current.open_url" target="_blank" rel="noopener noreferrer"
                                aria-label="Buka folder dokumen di Google Drive (tab baru)"

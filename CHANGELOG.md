@@ -2,6 +2,16 @@
 
 Catatan perubahan versi proyek dalam format Keep a Changelog.
 
+## [1.1.11] - 2026-12-30
+### Diubah
+- Memperbarui `public/images/meta.png` menjadi kartu Open Graph `1200x630` PNG (`89,6 KB`, turun dari `1640x924` `205 KB`) dengan lambang resmi Kabupaten Sinjai, judul `Portal PKRS`, subjudul `Edukasi Kesehatan Digital`, domain `pkrs.rsud.sinjaikab.go.id`, dan ilustrasi flat sesuai token warna `DESIGN.md`.
+- Menyelaraskan `og:image:width` (`1200`) dan `og:image:height` (`630`) pada `resources/views/layouts/app.blade.php`.
+- Merapikan `title` dan `meta_description` pada `portal/index`, `ikanlele/home`, `ikanlele/catalog`, `ikanlele/category`, `ikanlele/show`, `layouts/app`, dan `auth/login` agar memakai format `UPT RSUD Sinjai` yang konsisten dan panjang proporsional per halaman.
+- Merapikan copy publik dan dokumentasi `DESIGN.md`: mengganti `&mdash;` menjadi `&middot;` pada toolbar multi-lampiran pembaca materi, meringkas pesan *empty state* `ikanlele/show` dan `ikanlele/category`, serta mengubah tiga kalimat pasif di `DESIGN.md` ke bentuk aktif.
+
+### Diperbaiki
+- Memindahkan fallback `?:` setelah `Str::squish(strip_tags((string) ...))` pada `meta_description` di `ikanlele/category.blade.php` dan `ikanlele/show.blade.php` agar nilai berisi spasi atau tag kosong tidak menghasilkan deskripsi kosong.
+
 ## [1.1.10] - 2026-12-28
 ### Diubah
 - Memisahkan validasi domain sumber lampiran berdasarkan tipe materi pada `MaterialItem` (`isYoutubeUrl()`, `isDriveUrl()`) dan `MaterialController`: `video` menerima tautan YouTube saja (menolak `upload` dan Google Drive), sedangkan `leaflet` menerima unggah PDF/JPG/PNG atau tautan Google Drive (menolak YouTube).

@@ -121,7 +121,7 @@ components:
 
 Portal PKRS UPT RSUD Sinjai melayani pasien, keluarga pasien, dan petugas rumah sakit dengan satu sistem visual datar. Tampilan publik memprioritaskan keterbacaan leaflet dan video di ponsel. Panel admin merapikan tabel, filter, dan formulir kerja harian.
 
-Setiap halaman menempatkan kartu putih di atas kanvas abu-abu muda dengan pembatas garis 1px. Anda dapat langsung mengenali tombol utama lewat hijau zamrud rumah sakit, sementara warna status bernada lembut membedakan kondisi data dan peringatan. Plus Jakarta Sans menjaga keterbacaan pada layar kecil, dilengkapi widget aksesibilitas `a11y-sinjaikab` di sudut kiri bawah halaman publik.
+Setiap halaman menempatkan kartu putih di atas kanvas abu-abu muda dengan pembatas garis 1px. Kenali tombol utama lewat hijau zamrud rumah sakit. Warna status bernada lembut membedakan kondisi data dan peringatan. Plus Jakarta Sans terbaca jelas di layar kecil, dan widget aksesibilitas `a11y-sinjaikab` berada di sudut kiri bawah halaman publik.
 
 **Key Characteristics:**
 - Datar berlapis dengan garis tepi 1px (`#e2e8f0`) tanpa bayangan kartu.
@@ -132,7 +132,7 @@ Setiap halaman menempatkan kartu putih di atas kanvas abu-abu muda dengan pembat
 
 ## Colors
 
-Palet menggabungkan hijau identitas UPT RSUD Sinjai dengan netral dingin agar teks edukasi nyaman dibaca.
+Palet menggabungkan hijau identitas UPT RSUD Sinjai dengan netral dingin agar pasien mudah membaca teks edukasi.
 
 ### Primary
 - **Hijau Zamrud RSUD** (`#065f46`): tombol aksi utama, status navigasi aktif, tautan teks aksen, garis utama grafik tren, fokus kontrol formulir, dan warna tombol widget aksesibilitas.
@@ -181,7 +181,7 @@ Kontainer publik dan admin memakai lebar maksimal `1152px` (`max-w-6xl`) dengan 
 
 ## Elevation & Depth
 
-Antarmuka memakai pendekatan **datar berlapis**. Pemisahan ruang mengandalkan kontras antara kanvas (`#f8fafc`), permukaan putih (`#ffffff`), dan garis tepi 1px (`#e2e8f0`). Kartu tidak memakai drop shadow saat diam maupun saat hover; perubahan hover cukup menggeser warna border menuju `#065f46` dengan transparansi rendah.
+Antarmuka memakai pendekatan **datar berlapis**. Pemisahan ruang mengandalkan kontras antara kanvas (`#f8fafc`), permukaan putih (`#ffffff`), dan garis tepi 1px (`#e2e8f0`). Kartu tidak memakai drop shadow. Saat hover, border berganti ke `#065f46` beropasitas rendah.
 
 ### Shadow Vocabulary
 - **Dialog Elevation** (`0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1)`): hanya dipakai pada `confirm-modal` di atas backdrop gelap (`rgba(15, 23, 42, 0.5)`).

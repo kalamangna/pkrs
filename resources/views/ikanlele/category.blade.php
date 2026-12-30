@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $category->name . ' — IKAN LELE RSUD Sinjai')
-@section('meta_description', \Illuminate\Support\Str::limit(strip_tags($category->description ?: 'Materi edukasi ' . $category->name . ' UPT RSUD Sinjai.'), 155))
+@section('title', $category->name . ' — IKAN LELE UPT RSUD Sinjai')
+@section('meta_description', \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish(strip_tags((string) $category->description)) ?: 'Leaflet dan video edukasi kesehatan kategori ' . $category->name . ' dari UPT RSUD Sinjai.', 155))
 
 @section('content')
     <div class="space-y-6">
@@ -42,7 +42,7 @@
 
         @if ($materials->isEmpty())
             @if ($search !== '' || $type !== '')
-                <x-empty-state message="Tidak ada materi di kategori ini yang sesuai pencarian atau filter"
+                <x-empty-state message="Tidak ada materi yang sesuai pencarian atau filter"
                                actionLabel="Reset Filter"
                                :actionHref="route('ikanlele.category', $category->slug)" />
             @else
